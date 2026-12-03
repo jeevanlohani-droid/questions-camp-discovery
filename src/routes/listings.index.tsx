@@ -1,75 +1,80 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { ListingCard } from "@/components/listing-card";
-import { CATEGORIES, FORMATS, listingsQuery } from "@/lib/marketplace";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { ladderQuery } from "@/lib/program";
+import { formatDates, formatPrice } from "@/lib/marketplace";
 
-type Search = { q?: string; category?: string; format?: string };
+const sessionsQuery = queryOptions({
+  queryKey: ["listings", "by-course"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("listings")
+      .select("id, title, course_id, start_date, end_date, price_cents, price_unit, location, provider:profiles!listings_provider_id_fkey(display_name)")
+      .eq("status", "published").not("course_id", "is", null).order("start_date", { ascending: true, nullsFirst: false });
+    if (error) throw error;
+    return (data ?? []) as unknown as { id: string; title: string; course_id: string; start_date: string | null; end_date: string | null; price_cents: number | null; price_unit: string; location: string | null; provider: { display_name: string } | null }[];
+  },
+});
 
 export const Route = createFileRoute("/listings/")({
-  validateSearch: (s: Record<string, unknown>): Search => {
-    const out: Search = {};
-    for (const k of ["q", "category", "format"] as const) {
-      const v = s[k];
-      if (typeof v === "string" && v) out[k] = v;
-    }
-    return out;
-  },
-  loaderDeps: ({ search }) => search,
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(listingsQuery(deps)),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(ladderQuery), context.queryClient.ensureQueryData(sessionsQuery)]),
   head: () => ({
     meta: [
-      { title: "Browse classes & camps — QuestionsCamp Marketplace" },
-      { name: "description", content: "Search classes and camps by topic, age and format." },
-      { property: "og:title", content: "Browse classes & camps — QuestionsCamp" },
-      { property: "og:description", content: "Search classes and camps by topic, age and format." },
+      { title: "The Program Ladder — QuestionsCamp Marketplace" },
+      { name: "description", content: "15 courses across 5 colour levels, from Curious Minds to Innovate & Lead." },
+      { property: "og:title", content: "The QuestionsCamp Program Ladder" },
+      { property: "og:description", content: "15 courses across 5 colour levels, from Curious Minds to Innovate & Lead." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  errorComponent: () => <p className="p-10 text-center">Couldn't load listings. Please refresh.</p>,
+  errorComponent: () => <p className="p-10 text-center">Couldn't load the program. Please refresh.</p>,
   notFoundComponent: () => <p className="p-10 text-center">Not found.</p>,
   component: Browse,
 });
 
-const selectCls = "h-10 rounded-md border border-input bg-card px-3 text-sm";
-
 function Browse() {
-  const search = Route.useSearch();
-  const navigate = Route.useNavigate();
-  const { data } = useSuspenseQuery(listingsQuery(search));
+  const { data: { levels, courses } } = useSuspenseQuery(ladderQuery);
+  const { data: sessions } = useSuspenseQuery(sessionsQuery);
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-4xl font-semibold">Browse classes & camps</h1>
-      <form
-        key={JSON.stringify(search)}
-        className="mt-6 grid gap-2 sm:grid-cols-[1fr_auto_auto_auto]"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const fd = new FormData(e.currentTarget);
-          const next: Search = {};
-          for (const k of ["q", "category", "format"] as const) { const v = String(fd.get(k) ?? "").trim(); if (v) next[k] = v; }
-          navigate({ search: next });
-        }}
-      >
-        <Input name="q" aria-label="Search" defaultValue={search.q ?? ""} placeholder="Search by topic or place" className="h-10" />
-        <select name="category" aria-label="Category" className={selectCls} defaultValue={search.category ?? ""}>
-          <option value="">All categories</option>
-          {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
-        </select>
-        <select name="format" aria-label="Format" className={selectCls} defaultValue={search.format ?? ""}>
-          <option value="">Any format</option>
-          {FORMATS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
-        </select>
-        <Button type="submit" className="h-10">Apply</Button>
-      </form>
-      <p className="mt-6 text-sm text-muted-foreground">{data.length} {data.length === 1 ? "listing" : "listings"}</p>
-      {data.length === 0 ? (
-        <div className="mt-4 rounded-xl border border-dashed border-border p-10 text-center text-muted-foreground">No listings match yet. Try a broader search.</div>
-      ) : (
-        <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{data.map((l) => <ListingCard key={l.id} listing={l} />)}</div>
-      )}
+      <h1 className="text-4xl font-semibold">The Program Ladder</h1>
+      <p className="mt-2 max-w-2xl text-muted-foreground">Five colour levels, three courses each. Pick a course to see sessions offered by teachers and centers near you.</p>
+      <div className="mt-10 space-y-12">
+        {levels.map((lv) => (
+          <section key={lv.number} aria-labelledby={`level-${lv.number}`}>
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full font-semibold text-primary-foreground" style={{ backgroundColor: lv.color }}>L{lv.number}</span>
+              <h2 id={`level-${lv.number}`} className="text-2xl font-semibold" style={{ color: lv.color }}>Level {lv.number} · {lv.name}</h2>
+            </div>
+            <div className="mt-5 grid gap-5 md:grid-cols-3">
+              {courses.filter((c) => c.level_number === lv.number).map((c) => {
+                const s = sessions.filter((x) => x.course_id === c.id);
+                return (
+                  <article key={c.id} className="flex flex-col rounded-xl border border-border border-t-4 bg-card p-5" style={{ borderTopColor: c.level_color }}>
+                    <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Course {(c.level_number - 1) * 3 + c.position} of 15</p>
+                    <h3 className="mt-1 text-xl font-semibold">{c.title}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{c.summary}</p>
+                    <div className="mt-4 border-t border-border pt-3 text-sm">
+                      {s.length === 0 ? (
+                        <p className="text-muted-foreground">No sessions scheduled yet.</p>
+                      ) : (
+                        <ul className="space-y-2">
+                          {s.map((x) => (
+                            <li key={x.id}>
+                              <Link to="/listings/$id" params={{ id: x.id }} className="font-medium hover:underline" style={{ color: c.level_color }}>{x.provider?.display_name ?? x.title}</Link>
+                              <p className="text-muted-foreground">{formatDates(x.start_date, x.end_date)} · {formatPrice(x.price_cents, x.price_unit)}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

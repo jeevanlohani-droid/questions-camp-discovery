@@ -60,7 +60,7 @@ function Index() {
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="flex items-end justify-between gap-4">
           <h2 className="text-3xl font-semibold">Latest listings</h2>
-          <Link to="/listings" className="text-sm font-medium text-primary hover:underline">See all</Link>
+          <Link to="/listings" className="text-sm font-medium text-primary hover:underline">See the program ladder</Link>
         </div>
         {data.length === 0 ? (
           <div className="mt-8 rounded-xl border border-dashed border-border p-10 text-center">

@@ -33,3 +33,7 @@ use the editor.
 - Data access uses the browser Supabase client with RLS; public pages load published listings in loaders, signed-in pages live under src/routes/_authenticated (ssr: false). Why: no privileged server work needed yet.
 - booking_requests integrity (provider_id, allowed status transitions) is enforced by the booking_guard DB trigger, not the UI. Why: clients are untrusted.
 - Account type (family/teacher/center) on profiles is display-only, never a permission. Why: privileges must not come from user-editable columns.
+- The program ladder (levels, courses) is fixed seed data read-only to the app; listings optionally link to a course via course_id. Why: the catalogue is a fixed 15-course ladder.
+- Level unlock/progress logic lives only in computeJourney (src/lib/program.ts), covered by src/test/journey.test.ts. Why: one source of truth for the unlock-in-order rule.
+- profiles.preview_role is a view preference for the top-bar switcher, never a permission. Why: real roles must live in user_roles.
+- course_completions has no client write policy yet; completions are recorded server-side only. Why: students must not mark their own courses done.

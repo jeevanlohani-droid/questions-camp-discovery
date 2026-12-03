@@ -82,12 +82,108 @@ export type Database = {
           },
         ]
       }
+      course_completions: {
+        Row: {
+          completed_at: string
+          course_id: string
+          id: string
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string
+          course_id: string
+          id?: string
+          student_id: string
+        }
+        Update: {
+          completed_at?: string
+          course_id?: string
+          id?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_completions_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_completions_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      courses: {
+        Row: {
+          id: string
+          level_color: string
+          level_number: number
+          position: number
+          slug: string
+          summary: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          level_color: string
+          level_number: number
+          position: number
+          slug: string
+          summary?: string
+          title: string
+        }
+        Update: {
+          id?: string
+          level_color?: string
+          level_number?: number
+          position?: number
+          slug?: string
+          summary?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "courses_level_number_fkey"
+            columns: ["level_number"]
+            isOneToOne: false
+            referencedRelation: "levels"
+            referencedColumns: ["number"]
+          },
+        ]
+      }
+      levels: {
+        Row: {
+          color: string
+          name: string
+          number: number
+        }
+        ComputedFields: never
+        Insert: {
+          color: string
+          name: string
+          number: number
+        }
+        Update: {
+          color?: string
+          name?: string
+          number?: number
+        }
+        Relationships: []
+      }
       listings: {
         Row: {
           age_max: number | null
           age_min: number | null
           capacity: number | null
           category: string
+          course_id: string | null
           created_at: string
           description: string
           end_date: string | null
@@ -109,6 +205,7 @@ export type Database = {
           age_min?: number | null
           capacity?: number | null
           category?: string
+          course_id?: string | null
           created_at?: string
           description?: string
           end_date?: string | null
@@ -129,6 +226,7 @@ export type Database = {
           age_min?: number | null
           capacity?: number | null
           category?: string
+          course_id?: string | null
           created_at?: string
           description?: string
           end_date?: string | null
@@ -146,6 +244,13 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "listings_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "listings_provider_id_fkey"
             columns: ["provider_id"]
             isOneToOne: false
@@ -162,6 +267,7 @@ export type Database = {
           created_at: string
           display_name: string
           id: string
+          preview_role: string
         }
         ComputedFields: never
         Insert: {
@@ -171,6 +277,7 @@ export type Database = {
           created_at?: string
           display_name?: string
           id: string
+          preview_role?: string
         }
         Update: {
           account_type?: string
@@ -179,6 +286,7 @@ export type Database = {
           created_at?: string
           display_name?: string
           id?: string
+          preview_role?: string
         }
         Relationships: []
       }

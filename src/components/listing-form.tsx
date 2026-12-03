@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { ladderQuery } from "@/lib/program";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,6 +16,7 @@ export function ListingForm({ initial, submitting, onSubmit, submitLabel }: {
   initial?: Listing; submitting: boolean; submitLabel: string; onSubmit: (v: ListingInput) => void;
 }) {
   const [error, setError] = useState<string | null>(null);
+  const { data: ladder } = useQuery(ladderQuery);
 
   function handle(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,6 +33,7 @@ export function ListingForm({ initial, submitting, onSubmit, submitLabel }: {
     setError(null);
     onSubmit({
       title,
+      course_id: s("course_id") || null,
       description: s("description"),
       category: s("category"),
       format: s("format"),
@@ -48,6 +52,16 @@ export function ListingForm({ initial, submitting, onSubmit, submitLabel }: {
 
   return (
     <form onSubmit={handle} className="space-y-5">
+      <div className="space-y-2"><Label htmlFor="course_id">Program course</Label>
+        <select key={ladder ? "ready" : "loading"} id="course_id" name="course_id" className={selectCls} defaultValue={initial?.course_id ?? ""}>
+          <option value="">Not part of the ladder</option>
+          {ladder?.levels.map((lv) => (
+            <optgroup key={lv.number} label={`Level ${lv.number} · ${lv.name}`}>
+              {ladder.courses.filter((c) => c.level_number === lv.number).map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+            </optgroup>
+          ))}
+        </select>
+        <p className="text-xs text-muted-foreground">Sessions tied to a course appear under its level on the Browse page.</p></div>
       <div className="space-y-2"><Label htmlFor="title">Title</Label><Input id="title" name="title" required defaultValue={initial?.title} placeholder="Summer Robotics Camp" /></div>
       <div className="space-y-2"><Label htmlFor="description">Description</Label><Textarea id="description" name="description" rows={5} defaultValue={initial?.description} placeholder="What will kids learn and do?" /></div>
       <div className="grid gap-4 sm:grid-cols-2">

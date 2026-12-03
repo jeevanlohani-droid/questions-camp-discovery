@@ -14,10 +14,12 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedJourneyRouteImport } from './routes/_authenticated/journey'
 import { Route as ListingsIndexRouteImport } from './routes/listings.index'
 import { Route as ListingsIdRouteImport } from './routes/listings.$id'
 import { Route as AuthenticatedManageIdRouteImport } from './routes/_authenticated/manage/$id'
 import { Route as AuthenticatedManageNewRouteImport } from './routes/_authenticated/manage/new'
+import { Route as AuthenticatedViewsRoleRouteImport } from './routes/_authenticated/views/$role'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -43,6 +45,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedJourneyRoute = AuthenticatedJourneyRouteImport.update({
+  id: '/journey',
+  path: '/journey',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ListingsIndexRoute = ListingsIndexRouteImport.update({
   id: '/listings/',
   path: '/listings/',
@@ -63,26 +70,35 @@ const AuthenticatedManageNewRoute = AuthenticatedManageNewRouteImport.update({
   path: '/manage/new',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedViewsRoleRoute = AuthenticatedViewsRoleRouteImport.update({
+  id: '/views/$role',
+  path: '/views/$role',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/journey': typeof AuthenticatedJourneyRoute
   '/listings/$id': typeof ListingsIdRoute
   '/listings/': typeof ListingsIndexRoute
   '/manage/$id': typeof AuthenticatedManageIdRoute
   '/manage/new': typeof AuthenticatedManageNewRoute
+  '/views/$role': typeof AuthenticatedViewsRoleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/journey': typeof AuthenticatedJourneyRoute
   '/listings/$id': typeof ListingsIdRoute
   '/listings': typeof ListingsIndexRoute
   '/manage/$id': typeof AuthenticatedManageIdRoute
   '/manage/new': typeof AuthenticatedManageNewRoute
+  '/views/$role': typeof AuthenticatedViewsRoleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -91,10 +107,12 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/journey': typeof AuthenticatedJourneyRoute
   '/listings/$id': typeof ListingsIdRoute
   '/listings/': typeof ListingsIndexRoute
   '/_authenticated/manage/$id': typeof AuthenticatedManageIdRoute
   '/_authenticated/manage/new': typeof AuthenticatedManageNewRoute
+  '/_authenticated/views/$role': typeof AuthenticatedViewsRoleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -103,20 +121,24 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/dashboard'
+    | '/journey'
     | '/listings/$id'
     | '/listings/'
     | '/manage/$id'
     | '/manage/new'
+    | '/views/$role'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/reset-password'
     | '/dashboard'
+    | '/journey'
     | '/listings/$id'
     | '/listings'
     | '/manage/$id'
     | '/manage/new'
+    | '/views/$role'
   id:
     | '__root__'
     | '/'
@@ -124,10 +146,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/_authenticated/dashboard'
+    | '/_authenticated/journey'
     | '/listings/$id'
     | '/listings/'
     | '/_authenticated/manage/$id'
     | '/_authenticated/manage/new'
+    | '/_authenticated/views/$role'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -176,6 +200,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/journey': {
+      id: '/_authenticated/journey'
+      path: '/journey'
+      fullPath: '/journey'
+      preLoaderRoute: typeof AuthenticatedJourneyRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/listings/': {
       id: '/listings/'
       path: '/listings'
@@ -204,19 +235,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedManageNewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/views/$role': {
+      id: '/_authenticated/views/$role'
+      path: '/views/$role'
+      fullPath: '/views/$role'
+      preLoaderRoute: typeof AuthenticatedViewsRoleRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedJourneyRoute: typeof AuthenticatedJourneyRoute
   AuthenticatedManageIdRoute: typeof AuthenticatedManageIdRoute
   AuthenticatedManageNewRoute: typeof AuthenticatedManageNewRoute
+  AuthenticatedViewsRoleRoute: typeof AuthenticatedViewsRoleRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedJourneyRoute: AuthenticatedJourneyRoute,
   AuthenticatedManageIdRoute: AuthenticatedManageIdRoute,
   AuthenticatedManageNewRoute: AuthenticatedManageNewRoute,
+  AuthenticatedViewsRoleRoute: AuthenticatedViewsRoleRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

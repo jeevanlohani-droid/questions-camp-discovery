@@ -1,14 +1,37 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Tent } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { authUserQuery } from "@/lib/marketplace";
+import { authUserQuery, myProfileQuery } from "@/lib/marketplace";
+
+const ROLES = [
+  { value: "parent", label: "Parent / Family" },
+  { value: "student", label: "Student" },
+  { value: "teacher", label: "Teacher" },
+  { value: "center", label: "Center" },
+  { value: "admin", label: "Admin" },
+] as const;
 
 export function SiteHeader() {
   const { data: user } = useQuery(authUserQuery);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+
+  const { data: profile } = useQuery(myProfileQuery(user?.id));
+  const setRole = useMutation({
+    mutationFn: async (role: string) => {
+      const { error } = await supabase.from("profiles").update({ preview_role: role }).eq("id", user!.id);
+      if (error) throw error;
+      return role;
+    },
+    onSuccess: (role) => {
+      queryClient.invalidateQueries({ queryKey: ["profile", user?.id] });
+      if (role === "parent") navigate({ to: "/dashboard" });
+      else if (role === "student") navigate({ to: "/journey" });
+      else navigate({ to: "/views/$role", params: { role } });
+    },
+  });
 
   async function signOut() {
     await queryClient.cancelQueries();
@@ -30,7 +53,15 @@ export function SiteHeader() {
           <Button variant="ghost" size="sm" asChild><Link to="/listings">Browse</Link></Button>
           {user ? (
             <>
-              <Button variant="ghost" size="sm" asChild><Link to="/dashboard">Dashboard</Link></Button>
+              <select
+                aria-label="Preview view as"
+                className="h-8 rounded-md border border-input bg-card px-2 text-sm"
+                value={profile?.preview_role ?? "parent"}
+                onChange={(e) => setRole.mutate(e.target.value)}
+              >
+                {ROLES.map((r) => <option key={r.value} value={r.value}>View: {r.label}</option>)}
+              </select>
+              <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex"><Link to="/dashboard">Dashboard</Link></Button>
               <Button variant="outline" size="sm" onClick={signOut}>Sign out</Button>
             </>
           ) : (
