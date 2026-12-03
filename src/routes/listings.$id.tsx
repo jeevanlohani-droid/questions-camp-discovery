@@ -1,0 +1,135 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { CalendarDays, Clock, MapPin, Users, Armchair } from "lucide-react";
+import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { supabase } from "@/integrations/supabase/client";
+import { ACCOUNT_TYPES, CATEGORIES, FORMATS, authUserQuery, formatAges, formatDates, formatPrice, labelFor, listingQuery } from "@/lib/marketplace";
+
+export const Route = createFileRoute("/listings/$id")({
+  loader: async ({ context, params }) => {
+    const l = await context.queryClient.ensureQueryData(listingQuery(params.id));
+    if (!l) throw notFound();
+    return { title: l.title, description: l.description.slice(0, 160) };
+  },
+  head: ({ loaderData }) => ({
+    meta: loaderData
+      ? [
+          { title: `${loaderData.title} — QuestionsCamp Marketplace` },
+          { name: "description", content: loaderData.description || loaderData.title },
+          { property: "og:title", content: loaderData.title },
+          { property: "og:description", content: loaderData.description || loaderData.title },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
+        ]
+      : [{ title: "Listing not found — QuestionsCamp" }, { name: "robots", content: "noindex" }],
+  }),
+  errorComponent: () => <p className="p-10 text-center">Couldn't load this listing. Please refresh.</p>,
+  notFoundComponent: () => (
+    <div className="p-16 text-center">
+      <h1 className="text-3xl font-semibold">Listing not found</h1>
+      <p className="mt-2 text-muted-foreground">It may have been closed or removed.</p>
+      <Button asChild className="mt-4"><Link to="/listings">Browse listings</Link></Button>
+    </div>
+  ),
+  component: ListingPage,
+});
+
+function ListingPage() {
+  const { id } = Route.useParams();
+  const { data: l } = useSuspenseQuery(listingQuery(id));
+  if (!l) return null;
+  return (
+    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 lg:grid-cols-[1fr_380px]">
+      <article>
+        <div className="flex flex-wrap gap-2">
+          <Badge variant="secondary">{labelFor(CATEGORIES, l.category)}</Badge>
+          <Badge variant="outline">{labelFor(FORMATS, l.format)}</Badge>
+        </div>
+        <h1 className="mt-3 text-4xl font-semibold leading-tight">{l.title}</h1>
+        <p className="mt-2 text-muted-foreground">
+          Offered by <span className="font-medium text-foreground">{l.provider?.display_name || "Provider"}</span>
+          {l.provider && ` · ${labelFor(ACCOUNT_TYPES, l.provider.account_type)}`}
+          {l.provider?.city && ` · ${l.provider.city}`}
+        </p>
+        <dl className="mt-6 grid gap-3 rounded-xl border border-border bg-card p-5 text-sm sm:grid-cols-2">
+          <Fact icon={Users} label="Ages" value={formatAges(l.age_min, l.age_max)} />
+          <Fact icon={CalendarDays} label="Dates" value={formatDates(l.start_date, l.end_date)} />
+          {l.schedule && <Fact icon={Clock} label="Schedule" value={l.schedule} />}
+          {l.location && <Fact icon={MapPin} label="Location" value={l.location} />}
+          {l.capacity && <Fact icon={Armchair} label="Spots" value={String(l.capacity)} />}
+        </dl>
+        <div className="mt-8 whitespace-pre-line leading-relaxed">{l.description || "No description yet."}</div>
+      </article>
+      <aside className="lg:sticky lg:top-24 lg:self-start">
+        <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
+          <p className="text-2xl font-semibold text-primary">{formatPrice(l.price_cents, l.price_unit)}</p>
+          <p className="mt-1 text-sm text-muted-foreground">Send a request — the provider confirms and arranges payment with you directly.</p>
+          <RequestForm listingId={l.id} providerId={l.provider_id} open={l.status === "published"} />
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+function Fact({ icon: Icon, label, value }: { icon: typeof Users; label: string; value: string }) {
+  return (
+    <div className="flex gap-3">
+      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+      <div><dt className="text-muted-foreground">{label}</dt><dd className="font-medium">{value}</dd></div>
+    </div>
+  );
+}
+
+function RequestForm({ listingId, providerId, open }: { listingId: string; providerId: string; open: boolean }) {
+  const { data: user, isPending } = useQuery(authUserQuery);
+  const qc = useQueryClient();
+  const [sent, setSent] = useState(false);
+  const mutation = useMutation({
+    mutationFn: async (v: { child_name: string; child_age: number | null; contact_email: string; message: string }) => {
+      const { error } = await supabase.from("booking_requests").insert({ ...v, listing_id: listingId, family_id: user!.id, provider_id: providerId });
+      if (error) throw error;
+    },
+    onSuccess: () => { setSent(true); toast.success("Request sent!"); qc.invalidateQueries({ queryKey: ["my-requests"] }); },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  if (!open) return <p className="mt-4 text-sm font-medium">This listing isn't accepting requests.</p>;
+  if (isPending) return null;
+  if (!user) return <Button asChild className="mt-5 w-full"><Link to="/auth">Sign in to request a spot</Link></Button>;
+  if (user.id === providerId) return <Button asChild variant="outline" className="mt-5 w-full"><Link to="/manage/$id" params={{ id: listingId }}>Edit your listing</Link></Button>;
+  if (sent) return (
+    <div className="mt-5 rounded-lg bg-secondary p-4 text-sm">
+      <p className="font-medium">Your request is in.</p>
+      <p className="mt-1 text-muted-foreground">Track its status on your <Link to="/dashboard" className="text-primary underline">dashboard</Link>.</p>
+    </div>
+  );
+
+  return (
+    <form
+      className="mt-5 space-y-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        const age = String(fd.get("child_age") ?? "");
+        mutation.mutate({
+          child_name: String(fd.get("child_name") ?? "").trim(),
+          child_age: age ? Number(age) : null,
+          contact_email: String(fd.get("contact_email") ?? "").trim(),
+          message: String(fd.get("message") ?? "").trim(),
+        });
+      }}
+    >
+      <div className="space-y-1.5"><Label htmlFor="child_name">Child's first name</Label><Input id="child_name" name="child_name" required maxLength={80} /></div>
+      <div className="space-y-1.5"><Label htmlFor="child_age">Child's age</Label><Input id="child_age" name="child_age" type="number" min={0} max={99} /></div>
+      <div className="space-y-1.5"><Label htmlFor="contact_email">Contact email</Label><Input id="contact_email" name="contact_email" type="email" required defaultValue={user.email ?? ""} /></div>
+      <div className="space-y-1.5"><Label htmlFor="message">Message (optional)</Label><Textarea id="message" name="message" rows={3} placeholder="Anything the teacher should know?" /></div>
+      <Button type="submit" className="w-full" disabled={mutation.isPending}>{mutation.isPending ? "Sending…" : "Request a spot"}</Button>
+    </form>
+  );
+}

@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Data access uses the browser Supabase client with RLS; public pages load published listings in loaders, signed-in pages live under src/routes/_authenticated (ssr: false). Why: no privileged server work needed yet.
+- booking_requests integrity (provider_id, allowed status transitions) is enforced by the booking_guard DB trigger, not the UI. Why: clients are untrusted.
+- Account type (family/teacher/center) on profiles is display-only, never a permission. Why: privileges must not come from user-editable columns.
