@@ -13,3 +13,10 @@
 - [x] Verify booking fallback and desktop/mobile presentation
 - [x] Course availability follows published sessions only
 - [x] Curiosity Compass included on every course tier
+
+# Own-account Stripe switch
+- [x] Keep official course and Compass amounts unchanged
+- [x] Collect the publishable key through a secure field
+- [ ] Switch embedded checkout to the existing Stripe account — blocked on verified own-account access, browser-usable publishable-key configuration, and matching price links
+- [ ] Configure and verify the own-account payment webhook — blocked on its signing secret
+- [ ] Verify checkout and payment read-back; preserve booking requests
