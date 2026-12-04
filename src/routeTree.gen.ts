@@ -17,6 +17,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedJourneyRouteImport } from './routes/_authenticated/journey'
 import { Route as ListingsIndexRouteImport } from './routes/listings.index'
 import { Route as ListingsIdRouteImport } from './routes/listings.$id'
+import { Route as AuthenticatedChildrenIdRouteImport } from './routes/_authenticated/children/$id'
 import { Route as AuthenticatedManageIdRouteImport } from './routes/_authenticated/manage/$id'
 import { Route as AuthenticatedManageNewRouteImport } from './routes/_authenticated/manage/new'
 import { Route as AuthenticatedViewsRoleRouteImport } from './routes/_authenticated/views/$role'
@@ -60,6 +61,11 @@ const ListingsIdRoute = ListingsIdRouteImport.update({
   path: '/listings/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedChildrenIdRoute = AuthenticatedChildrenIdRouteImport.update({
+  id: '/children/$id',
+  path: '/children/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedManageIdRoute = AuthenticatedManageIdRouteImport.update({
   id: '/manage/$id',
   path: '/manage/$id',
@@ -84,6 +90,7 @@ export interface FileRoutesByFullPath {
   '/journey': typeof AuthenticatedJourneyRoute
   '/listings/$id': typeof ListingsIdRoute
   '/listings/': typeof ListingsIndexRoute
+  '/children/$id': typeof AuthenticatedChildrenIdRoute
   '/manage/$id': typeof AuthenticatedManageIdRoute
   '/manage/new': typeof AuthenticatedManageNewRoute
   '/views/$role': typeof AuthenticatedViewsRoleRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/journey': typeof AuthenticatedJourneyRoute
   '/listings/$id': typeof ListingsIdRoute
   '/listings': typeof ListingsIndexRoute
+  '/children/$id': typeof AuthenticatedChildrenIdRoute
   '/manage/$id': typeof AuthenticatedManageIdRoute
   '/manage/new': typeof AuthenticatedManageNewRoute
   '/views/$role': typeof AuthenticatedViewsRoleRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/_authenticated/journey': typeof AuthenticatedJourneyRoute
   '/listings/$id': typeof ListingsIdRoute
   '/listings/': typeof ListingsIndexRoute
+  '/_authenticated/children/$id': typeof AuthenticatedChildrenIdRoute
   '/_authenticated/manage/$id': typeof AuthenticatedManageIdRoute
   '/_authenticated/manage/new': typeof AuthenticatedManageNewRoute
   '/_authenticated/views/$role': typeof AuthenticatedViewsRoleRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/journey'
     | '/listings/$id'
     | '/listings/'
+    | '/children/$id'
     | '/manage/$id'
     | '/manage/new'
     | '/views/$role'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/journey'
     | '/listings/$id'
     | '/listings'
+    | '/children/$id'
     | '/manage/$id'
     | '/manage/new'
     | '/views/$role'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/_authenticated/journey'
     | '/listings/$id'
     | '/listings/'
+    | '/_authenticated/children/$id'
     | '/_authenticated/manage/$id'
     | '/_authenticated/manage/new'
     | '/_authenticated/views/$role'
@@ -221,6 +233,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ListingsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/children/$id': {
+      id: '/_authenticated/children/$id'
+      path: '/children/$id'
+      fullPath: '/children/$id'
+      preLoaderRoute: typeof AuthenticatedChildrenIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/manage/$id': {
       id: '/_authenticated/manage/$id'
       path: '/manage/$id'
@@ -248,6 +267,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedJourneyRoute: typeof AuthenticatedJourneyRoute
+  AuthenticatedChildrenIdRoute: typeof AuthenticatedChildrenIdRoute
   AuthenticatedManageIdRoute: typeof AuthenticatedManageIdRoute
   AuthenticatedManageNewRoute: typeof AuthenticatedManageNewRoute
   AuthenticatedViewsRoleRoute: typeof AuthenticatedViewsRoleRoute
@@ -256,6 +276,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedJourneyRoute: AuthenticatedJourneyRoute,
+  AuthenticatedChildrenIdRoute: AuthenticatedChildrenIdRoute,
   AuthenticatedManageIdRoute: AuthenticatedManageIdRoute,
   AuthenticatedManageNewRoute: AuthenticatedManageNewRoute,
   AuthenticatedViewsRoleRoute: AuthenticatedViewsRoleRoute,

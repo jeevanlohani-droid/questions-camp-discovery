@@ -22,6 +22,27 @@
       "when": 1796309536250,
       "tag": "0002_program_ladder",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796356097269,
+      "tag": "0003_role_dashboards_and_student_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796356217111,
+      "tag": "0004_self_journey_and_center_teacher_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796356350274,
+      "tag": "0005_booking_child_validation_and_trigger_hardening",
+      "breakpoints": true
     }
   ]
 }

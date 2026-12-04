@@ -36,4 +36,8 @@ use the editor.
 - The program ladder (levels, courses) is fixed seed data read-only to the app; listings optionally link to a course via course_id. Why: the catalogue is a fixed 15-course ladder.
 - Level unlock/progress logic lives only in computeJourney (src/lib/program.ts), covered by src/test/journey.test.ts. Why: one source of truth for the unlock-in-order rule.
 - profiles.preview_role is a view preference for the top-bar switcher, never a permission. Why: real roles must live in user_roles.
-- course_completions has no client write policy yet; completions are recorded server-side only. Why: students must not mark their own courses done.
+- Student records support children with optional login links; student_course_completions is the progress source for all journeys. Why: children need not have accounts.
+- Completion writes use mark_student_complete with database-validated teacher assignment or admin role and prior-level completion. Why: clients and preview roles are untrusted.
+- Approved teacher/center/admin access lives in user_roles; role dashboards use RLS-scoped queries and admin-controlled assignment. Why: editable profile fields never grant permissions.
+- Accepted child-linked booking requests create enrollments; cancelled/declined requests remove active enrollment. Why: the roster and completion authorization follow real accepted requests.
+- Center teacher links require an existing approved teacher account; branch ownership is checked by a listing trigger. Why: centers cannot claim arbitrary accounts or locations.

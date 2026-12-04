@@ -1,0 +1,4 @@
+REVOKE EXECUTE ON FUNCTION public.enroll_accepted_request() FROM PUBLIC,anon,authenticated;
+CREATE FUNCTION public.validate_booking_child() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF TG_OP='UPDATE' THEN new.child_name:=old.child_name; new.child_age:=old.child_age; ELSE IF trim(new.child_name)='' THEN RAISE EXCEPTION 'Enter a child name or select an existing child'; END IF; END IF; RETURN new; END $$;
+REVOKE ALL ON FUNCTION public.validate_booking_child() FROM PUBLIC,anon,authenticated;
+CREATE TRIGGER zz_validate_booking_child BEFORE INSERT OR UPDATE ON public.booking_requests FOR EACH ROW EXECUTE FUNCTION public.validate_booking_child();

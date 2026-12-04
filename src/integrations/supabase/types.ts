@@ -27,6 +27,7 @@ export type Database = {
           provider_id: string
           provider_note: string | null
           status: string
+          student_record_id: string | null
           updated_at: string
         }
         ComputedFields: never
@@ -42,6 +43,7 @@ export type Database = {
           provider_id: string
           provider_note?: string | null
           status?: string
+          student_record_id?: string | null
           updated_at?: string
         }
         Update: {
@@ -56,6 +58,7 @@ export type Database = {
           provider_id?: string
           provider_note?: string | null
           status?: string
+          student_record_id?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -76,6 +79,83 @@ export type Database = {
           {
             foreignKeyName: "booking_requests_provider_id_fkey"
             columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "booking_requests_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      center_branches: {
+        Row: {
+          address: string
+          center_id: string
+          created_at: string
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          center_id: string
+          created_at?: string
+          id?: string
+          name: string
+        }
+        Update: {
+          address?: string
+          center_id?: string
+          created_at?: string
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "center_branches_center_id_fkey"
+            columns: ["center_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      center_teachers: {
+        Row: {
+          center_id: string
+          created_at: string
+          id: string
+          teacher_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          center_id: string
+          created_at?: string
+          id?: string
+          teacher_id: string
+        }
+        Update: {
+          center_id?: string
+          created_at?: string
+          id?: string
+          teacher_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "center_teachers_center_id_fkey"
+            columns: ["center_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "center_teachers_teacher_id_fkey"
+            columns: ["teacher_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -158,6 +238,43 @@ export type Database = {
           },
         ]
       }
+      enrollments: {
+        Row: {
+          created_at: string
+          id: string
+          listing_id: string
+          student_record_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          listing_id: string
+          student_record_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          listing_id?: string
+          student_record_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enrollments_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollments_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       levels: {
         Row: {
           color: string
@@ -181,6 +298,7 @@ export type Database = {
         Row: {
           age_max: number | null
           age_min: number | null
+          branch_id: string | null
           capacity: number | null
           category: string
           course_id: string | null
@@ -203,6 +321,7 @@ export type Database = {
         Insert: {
           age_max?: number | null
           age_min?: number | null
+          branch_id?: string | null
           capacity?: number | null
           category?: string
           course_id?: string | null
@@ -224,6 +343,7 @@ export type Database = {
         Update: {
           age_max?: number | null
           age_min?: number | null
+          branch_id?: string | null
           capacity?: number | null
           category?: string
           course_id?: string | null
@@ -243,6 +363,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "listings_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "center_branches"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "listings_course_id_fkey"
             columns: ["course_id"]
@@ -290,15 +417,146 @@ export type Database = {
         }
         Relationships: []
       }
+      student_course_completions: {
+        Row: {
+          completed_at: string
+          course_id: string
+          id: string
+          recorded_by: string | null
+          student_record_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string
+          course_id: string
+          id?: string
+          recorded_by?: string | null
+          student_record_id: string
+        }
+        Update: {
+          completed_at?: string
+          course_id?: string
+          id?: string
+          recorded_by?: string | null
+          student_record_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_course_completions_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_course_completions_recorded_by_fkey"
+            columns: ["recorded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_course_completions_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      student_records: {
+        Row: {
+          age: number | null
+          created_at: string
+          id: string
+          name: string
+          parent_id: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          age?: number | null
+          created_at?: string
+          id?: string
+          name: string
+          parent_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          age?: number | null
+          created_at?: string
+          id?: string
+          name?: string
+          parent_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_records_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_records_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      add_center_teacher: { Args: { _email: string }; Returns: undefined }
+      admin_set_role: {
+        Args: {
+          _enabled: boolean
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
+      can_read_student: { Args: { _id: string }; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      mark_student_complete: {
+        Args: { _course_id: string; _student_id: string }
+        Returns: undefined
+      }
+      remove_center_teacher: { Args: { _id: string }; Returns: undefined }
+      start_my_journey: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "teacher" | "center" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -425,6 +683,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["teacher", "center", "admin"],
+    },
   },
 } as const

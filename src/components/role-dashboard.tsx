@@ -1,0 +1,624 @@
+import { Link } from "@tanstack/react-router";
+import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { CheckCircle2, GraduationCap, MapPin, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { supabase } from "@/integrations/supabase/client";
+import type { Tables } from "@/integrations/supabase/types";
+import { roleDataQuery, type Role } from "@/lib/role-data";
+import { computeJourney, ladderQuery } from "@/lib/program";
+
+type Data = {
+  listings: Tables<"listings">[];
+  requests: Tables<"booking_requests">[];
+  students: Tables<"student_records">[];
+  completions: Tables<"student_course_completions">[];
+  enrollments: Tables<"enrollments">[];
+  branches: Tables<"center_branches">[];
+  teachers: Tables<"center_teachers">[];
+  profiles: Tables<"profiles">[];
+  roles: Tables<"user_roles">[];
+};
+function useSave() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (action: () => PromiseLike<{ error: { message: string } | null }>) => {
+      const result = await action();
+      if (result.error) throw new Error(result.error.message);
+    },
+    onSuccess: async () => {
+      await qc.invalidateQueries();
+      toast.success("Saved");
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+}
+const selectClass = "h-9 max-w-full rounded-md border border-input bg-card px-3 text-sm";
+export function RoleDashboard({ userId, role }: { userId: string; role: Role }) {
+  const { data } = useSuspenseQuery(roleDataQuery(userId, role));
+  if (!data)
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-10">
+        <h1 className="text-3xl font-semibold">
+          {role[0]?.toUpperCase()}
+          {role.slice(1)} dashboard
+        </h1>
+        <p className="mt-4 text-muted-foreground">
+          Your account does not have approved {role} access.
+        </p>
+        <Button variant="outline" className="mt-5" asChild>
+          <Link to="/dashboard">Return to family dashboard</Link>
+        </Button>
+      </div>
+    );
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="text-sm text-muted-foreground">QuestionsCamp Marketplace</p>
+          <h1 className="mt-1 text-4xl font-semibold">
+            {role === "teacher" ? "Teacher" : role === "center" ? "Center" : "Admin"} dashboard
+          </h1>
+        </div>
+        {role !== "admin" && (
+          <Button asChild>
+            <Link to="/manage/new">New listing</Link>
+          </Button>
+        )}
+      </div>
+      <div className="my-8 grid grid-cols-2 gap-5 border-y border-border py-5 md:grid-cols-4">
+        {[
+          { icon: GraduationCap, label: "Classes", n: data.listings.length },
+          {
+            icon: Users,
+            label: role === "admin" ? "Users" : "Students",
+            n: role === "admin" ? data.profiles.length : data.students.length,
+          },
+          {
+            icon: CheckCircle2,
+            label: "Pending requests",
+            n: data.requests.filter((r) => r.status === "pending").length,
+          },
+          {
+            icon: MapPin,
+            label: role === "center" ? "Branches" : "Completions",
+            n: role === "center" ? data.branches.length : data.completions.length,
+          },
+        ].map((x) => (
+          <div key={x.label}>
+            <x.icon className="size-5 text-primary" />
+            <p className="mt-2 text-3xl font-semibold">{x.n}</p>
+            <p className="text-sm text-muted-foreground">{x.label}</p>
+          </div>
+        ))}
+      </div>
+      <Tabs
+        key={role}
+        defaultValue={role === "center" ? "teachers" : role === "admin" ? "users" : "requests"}
+      >
+        <TabsList className="mb-5 flex h-auto flex-wrap justify-start">
+          {role === "admin" && <TabsTrigger value="users">Users</TabsTrigger>}
+          {role === "center" && <TabsTrigger value="teachers">Teachers</TabsTrigger>}
+          {role === "center" && <TabsTrigger value="branches">Branches</TabsTrigger>}
+          <TabsTrigger value="listings">Listings</TabsTrigger>
+          <TabsTrigger value="requests">Requests</TabsTrigger>
+          {role !== "center" && <TabsTrigger value="students">Students & progress</TabsTrigger>}
+          {role === "admin" && <TabsTrigger value="courses">Courses</TabsTrigger>}
+        </TabsList>
+        <TabsContent value="listings">
+          <Listings data={data} role={role} />
+        </TabsContent>
+        <TabsContent value="requests">
+          <Requests data={data} admin={role === "admin"} />
+        </TabsContent>
+        <TabsContent value="students">
+          <Roster data={data} admin={role === "admin"} />
+        </TabsContent>
+        {role === "center" && (
+          <>
+            <TabsContent value="teachers">
+              <Teachers data={data} />
+            </TabsContent>
+            <TabsContent value="branches">
+              <Branches data={data} userId={userId} />
+            </TabsContent>
+          </>
+        )}
+        {role === "admin" && (
+          <>
+            <TabsContent value="users">
+              <UserManagement data={data} />
+            </TabsContent>
+            <TabsContent value="courses">
+              <CourseManagement />
+            </TabsContent>
+          </>
+        )}
+      </Tabs>
+    </div>
+  );
+}
+function Requests({ data, admin }: { data: Data; admin: boolean }) {
+  const save = useSave();
+  return (
+    <div className="space-y-3">
+      {!data.requests.length && <p className="text-muted-foreground">No requests yet.</p>}
+      {data.requests.map((r) => (
+        <article key={r.id} className="rounded-lg border border-border bg-card p-5">
+          <div className="flex flex-wrap justify-between gap-3">
+            <div>
+              <h2 className="font-semibold">{r.child_name}</h2>
+              <p className="text-sm text-muted-foreground">
+                {data.listings.find((l) => l.id === r.listing_id)?.title ?? "Class"} ·{" "}
+                {r.contact_email}
+              </p>
+              {r.message && <p className="mt-2 text-sm">{r.message}</p>}
+            </div>
+            {admin ? (
+              <select
+                className={selectClass}
+                aria-label={`Request status for ${r.child_name}`}
+                value={r.status}
+                disabled={save.isPending}
+                onChange={(e) => {
+                  const status = e.target.value;
+                  save.mutate(() =>
+                    supabase
+                      .from("booking_requests")
+                      .update({ status })
+                      .eq("id", r.id),
+                  );
+                }}
+              >
+                {["pending", "accepted", "declined", "cancelled"].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+            ) : (
+              <span className="capitalize font-medium">{r.status}</span>
+            )}
+          </div>
+          {r.status === "pending" && (
+            <div className="mt-4 flex gap-2">
+              <Button
+                size="sm"
+                disabled={save.isPending}
+                onClick={() =>
+                  save.mutate(() =>
+                    supabase.from("booking_requests").update({ status: "accepted" }).eq("id", r.id),
+                  )
+                }
+              >
+                Accept
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={save.isPending}
+                onClick={() =>
+                  save.mutate(() =>
+                    supabase.from("booking_requests").update({ status: "declined" }).eq("id", r.id),
+                  )
+                }
+              >
+                Decline
+              </Button>
+            </div>
+          )}
+          <form
+            className="mt-3 flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              save.mutate(() =>
+                supabase
+                  .from("booking_requests")
+                  .update({ provider_note: String(f.get("note") ?? "") })
+                  .eq("id", r.id),
+              );
+            }}
+          >
+            <Input
+              aria-label={`Note for ${r.child_name}`}
+              name="note"
+              defaultValue={r.provider_note ?? ""}
+              placeholder="Provider note"
+            />
+            <Button size="sm" variant="outline" disabled={save.isPending}>
+              Save note
+            </Button>
+          </form>
+        </article>
+      ))}
+    </div>
+  );
+}
+function Listings({ data, role }: { data: Data; role: Role }) {
+  const save = useSave();
+  return (
+    <div className="space-y-3">
+      {!data.listings.length && <p>No listings yet.</p>}
+      {data.listings.map((l) => (
+        <article
+          key={l.id}
+          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-5"
+        >
+          <div>
+            <h2 className="font-semibold">{l.title}</h2>
+            <p className="text-sm capitalize text-muted-foreground">
+              {l.status} · {l.location ?? "No location"}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {role === "center" && (
+              <select
+                className={selectClass}
+                aria-label={`Branch for ${l.title}`}
+                value={l.branch_id ?? ""}
+                onChange={(e) => {
+                  const b = data.branches.find((b) => b.id === e.target.value);
+                  save.mutate(() =>
+                    supabase
+                      .from("listings")
+                      .update({ branch_id: b?.id ?? null, location: b?.address ?? l.location })
+                      .eq("id", l.id),
+                  );
+                }}
+              >
+                <option value="">No branch</option>
+                {data.branches.map((b) => (
+                  <option value={b.id} key={b.id}>
+                    {b.name}
+                  </option>
+                ))}
+              </select>
+            )}
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/manage/$id" params={{ id: l.id }}>
+                Edit
+              </Link>
+            </Button>
+            {role === "admin" && (
+              <select
+                className={selectClass}
+                aria-label={`Status for ${l.title}`}
+                value={l.status}
+                onChange={(e) => {
+                  const status = e.target.value;
+                  save.mutate(() =>
+                    supabase.from("listings").update({ status }).eq("id", l.id),
+                  );
+                }}
+              >
+                {["published", "draft", "archived"].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+function Roster({ data, admin }: { data: Data; admin: boolean }) {
+  const { data: ladder } = useSuspenseQuery(ladderQuery);
+  const save = useSave();
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      {!data.students.length && (
+        <p className="text-muted-foreground">
+          Accept a booking request to add a student to your roster.
+        </p>
+      )}
+      {data.students.map((s) => {
+        const completed = new Set(
+          data.completions.filter((c) => c.student_record_id === s.id).map((c) => c.course_id),
+        );
+        const j = computeJourney(ladder.levels, ladder.courses, completed);
+        const allowed = admin
+          ? ladder.courses.filter(
+              (c) => !completed.has(c.id) && c.level_number === j.current?.level.number,
+            )
+          : data.enrollments
+              .filter((e) => e.student_record_id === s.id)
+              .flatMap((e) => {
+                const l = data.listings.find((l) => l.id === e.listing_id);
+                return ladder.courses.filter((c) => c.id === l?.course_id && !completed.has(c.id));
+              });
+        const unique = [...new Map(allowed.map((c) => [c.id, c])).values()];
+        return (
+          <article key={s.id} className="rounded-lg border border-border bg-card p-5">
+            <h2 className="text-2xl font-semibold">{s.name}</h2>
+            <p className="mt-1 text-primary">
+              {j.totalDone} of 15 courses ·{" "}
+              {j.current ? `Level ${j.current.level.number}` : "All levels complete"}
+            </p>
+            <div className="my-3 space-y-1">
+              {data.enrollments
+                .filter((e) => e.student_record_id === s.id)
+                .map((e) => (
+                  <p key={e.id} className="text-sm text-muted-foreground">
+                    {data.listings.find((l) => l.id === e.listing_id)?.title ?? "Enrolled class"}
+                  </p>
+                ))}
+            </div>
+            <Button size="sm" variant="outline" asChild>
+              <Link to="/children/$id" params={{ id: s.id }}>
+                View journey
+              </Link>
+            </Button>
+            {unique.length > 0 && (
+              <form
+                className="mt-4 space-y-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const course = String(new FormData(e.currentTarget).get("course"));
+                  save.mutate(() =>
+                    supabase.rpc("mark_student_complete", {
+                      _student_id: s.id,
+                      _course_id: course,
+                    }),
+                  );
+                }}
+              >
+                <Label htmlFor={`course-${s.id}`}>Completed course</Label>
+                <select id={`course-${s.id}`} name="course" className={`${selectClass} w-full`}>
+                  {unique.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.title}
+                    </option>
+                  ))}
+                </select>
+                <Button disabled={save.isPending} className="w-full">
+                  <CheckCircle2 className="size-4" />
+                  Mark course complete
+                </Button>
+              </form>
+            )}
+            {!unique.length && (
+              <p className="mt-4 text-sm text-muted-foreground">No outstanding assigned courses</p>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+function Teachers({ data }: { data: Data }) {
+  const save = useSave();
+  return (
+    <section>
+      <h2 className="text-2xl font-semibold">Center teachers</h2>
+      <form
+        className="my-5 flex flex-wrap gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const email = String(new FormData(e.currentTarget).get("email"));
+          save.mutate(() => supabase.rpc("add_center_teacher", { _email: email }));
+        }}
+      >
+        <Input
+          className="max-w-sm"
+          name="email"
+          type="email"
+          required
+          aria-label="Teacher email"
+          placeholder="Teacher's account email"
+        />
+        <Button disabled={save.isPending}>Add teacher</Button>
+      </form>
+      <div className="space-y-3">
+        {data.teachers.map((t) => (
+          <div
+            key={t.id}
+            className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card p-5"
+          >
+            <p className="font-medium">
+              {data.profiles.find((p) => p.id === t.teacher_id)?.display_name ?? "Teacher"}
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={save.isPending}
+              onClick={() =>
+                save.mutate(() => supabase.rpc("remove_center_teacher", { _id: t.id }))
+              }
+            >
+              Remove
+            </Button>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+function Branches({ data, userId }: { data: Data; userId: string }) {
+  const save = useSave();
+  return (
+    <section>
+      <h2 className="text-2xl font-semibold">Locations & branches</h2>
+      <form
+        className="my-5 flex flex-wrap gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const f = new FormData(e.currentTarget);
+          save.mutate(() =>
+            supabase
+              .from("center_branches")
+              .insert({
+                center_id: userId,
+                name: String(f.get("name")),
+                address: String(f.get("address")),
+              }),
+          );
+          e.currentTarget.reset();
+        }}
+      >
+        <Input
+          className="max-w-xs"
+          aria-label="Branch name"
+          name="name"
+          required
+          placeholder="Branch name"
+        />
+        <Input
+          className="max-w-sm"
+          aria-label="Branch address"
+          name="address"
+          required
+          placeholder="Street address"
+        />
+        <Button disabled={save.isPending}>Add branch</Button>
+      </form>
+      <div className="space-y-3">
+        {data.branches.map((b) => (
+          <form
+            key={b.id}
+            className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card p-5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              save.mutate(() =>
+                supabase
+                  .from("center_branches")
+                  .update({ name: String(f.get("name")), address: String(f.get("address")) })
+                  .eq("id", b.id),
+              );
+            }}
+          >
+            <Input
+              className="max-w-xs"
+              aria-label={`Name of ${b.name}`}
+              name="name"
+              defaultValue={b.name}
+              required
+            />
+            <Input
+              className="max-w-sm"
+              aria-label={`Address of ${b.name}`}
+              name="address"
+              defaultValue={b.address}
+              required
+            />
+            <Button variant="outline" disabled={save.isPending}>
+              Save branch
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              disabled={save.isPending || data.listings.some((l) => l.branch_id === b.id)}
+              onClick={() =>
+                save.mutate(() => supabase.from("center_branches").delete().eq("id", b.id))
+              }
+            >
+              Delete
+            </Button>
+          </form>
+        ))}
+      </div>
+    </section>
+  );
+}
+function UserManagement({ data }: { data: Data }) {
+  const save = useSave();
+  return (
+    <div className="space-y-3">
+      {data.profiles.map((p) => (
+        <article key={p.id} className="rounded-lg border border-border bg-card p-5">
+          <form
+            className="flex flex-wrap items-center gap-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const name = String(new FormData(e.currentTarget).get("name"));
+              save.mutate(() =>
+                supabase.from("profiles").update({ display_name: name }).eq("id", p.id),
+              );
+            }}
+          >
+            <Input
+              className="max-w-sm"
+              aria-label={`Name for ${p.display_name}`}
+              name="name"
+              required
+              defaultValue={p.display_name}
+            />
+            <span className="text-sm text-muted-foreground">{p.account_type}</span>
+            <Button variant="outline" size="sm" disabled={save.isPending}>
+              Save user
+            </Button>
+          </form>
+          <div className="mt-4 flex flex-wrap gap-5">
+            {(["teacher", "center", "admin"] as const).map((role) => (
+              <label key={role} className="flex items-center gap-2 text-sm capitalize">
+                <input
+                  type="checkbox"
+                  checked={data.roles.some((r) => r.user_id === p.id && r.role === role)}
+                  disabled={save.isPending}
+                  onChange={(e) => {
+                    const enabled = e.target.checked;
+                    save.mutate(() =>
+                      supabase.rpc("admin_set_role", {
+                        _user_id: p.id,
+                        _role: role,
+                        _enabled: enabled,
+                      }),
+                    );
+                  }}
+                />
+                {role}
+              </label>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+function CourseManagement() {
+  const { data } = useSuspenseQuery(ladderQuery);
+  const save = useSave();
+  return (
+    <div className="space-y-3">
+      {data.courses.map((c) => (
+        <form
+          key={c.id}
+          className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card p-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const f = new FormData(e.currentTarget);
+            save.mutate(() =>
+              supabase
+                .from("courses")
+                .update({ title: String(f.get("title")), summary: String(f.get("summary")) })
+                .eq("id", c.id),
+            );
+          }}
+        >
+          <span className="text-sm font-medium">
+            L{c.level_number} · {c.position}
+          </span>
+          <Input
+            aria-label={`Title for ${c.title}`}
+            className="max-w-sm"
+            name="title"
+            required
+            defaultValue={c.title}
+          />
+          <Input
+            aria-label={`Summary for ${c.title}`}
+            className="max-w-sm"
+            name="summary"
+            defaultValue={c.summary}
+          />
+          <Button variant="outline" size="sm" disabled={save.isPending}>
+            Save course
+          </Button>
+        </form>
+      ))}
+    </div>
+  );
+}

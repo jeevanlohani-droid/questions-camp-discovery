@@ -39,14 +39,21 @@ export const ACCOUNT_TYPES = [
   { value: "center", label: "Learning center" },
 ] as const;
 
-export function labelFor(list: readonly { value: string; label: string }[], v: string | null | undefined) {
+export function labelFor(
+  list: readonly { value: string; label: string }[],
+  v: string | null | undefined,
+) {
   return list.find((x) => x.value === v)?.label ?? v ?? "";
 }
 
 export function formatPrice(cents: number | null, unit: string) {
   if (cents == null) return "Contact for price";
   if (cents === 0) return "Free";
-  const amount = (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: cents % 100 === 0 ? 0 : 2 });
+  const amount = (cents / 100).toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: cents % 100 === 0 ? 0 : 2,
+  });
   return unit === "total" ? amount : `${amount} ${labelFor(PRICE_UNITS, unit)}`;
 }
 
@@ -57,13 +64,19 @@ export function formatAges(min: number | null, max: number | null) {
 }
 
 export function formatDates(start: string | null, end: string | null) {
-  const f = (d: string) => new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const f = (d: string) =>
+    new Date(d + "T00:00:00").toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
   if (start && end) return `${f(start)} – ${f(end)}`;
   if (start) return `Starts ${f(start)}`;
   return "Flexible dates";
 }
 
-const LISTING_SELECT = "*, provider:profiles!listings_provider_id_fkey(id, display_name, account_type, city)";
+const LISTING_SELECT =
+  "*, provider:profiles!listings_provider_id_fkey(id, display_name, account_type, city)";
 
 export type ListingFilters = { q?: string; category?: string; format?: string };
 
@@ -71,12 +84,18 @@ export const listingsQuery = (f: ListingFilters) =>
   queryOptions({
     queryKey: ["listings", f],
     queryFn: async () => {
-      let q = supabase.from("listings").select(LISTING_SELECT).eq("status", "published").order("created_at", { ascending: false }).limit(60);
+      let q = supabase
+        .from("listings")
+        .select(LISTING_SELECT)
+        .eq("status", "published")
+        .order("created_at", { ascending: false })
+        .limit(60);
       if (f.category) q = q.eq("category", f.category);
       if (f.format) q = q.eq("format", f.format);
       if (f.q) {
         const term = f.q.replace(/[%,()]/g, " ").trim();
-        if (term) q = q.or(`title.ilike.%${term}%,description.ilike.%${term}%,location.ilike.%${term}%`);
+        if (term)
+          q = q.or(`title.ilike.%${term}%,description.ilike.%${term}%,location.ilike.%${term}%`);
       }
       const { data, error } = await q;
       if (error) throw error;
@@ -88,7 +107,11 @@ export const listingQuery = (id: string) =>
   queryOptions({
     queryKey: ["listing", id],
     queryFn: async () => {
-      const { data, error } = await supabase.from("listings").select(LISTING_SELECT).eq("id", id).maybeSingle();
+      const { data, error } = await supabase
+        .from("listings")
+        .select(LISTING_SELECT)
+        .eq("id", id)
+        .maybeSingle();
       if (error) throw error;
       return (data as unknown as ListingWithProvider | null) ?? null;
     },
@@ -109,7 +132,12 @@ export const myProfileQuery = (userId: string | undefined) =>
     queryKey: ["profile", userId],
     enabled: !!userId,
     queryFn: async () => {
-      const { data, error } = await supabase.from("profiles").select("*").eq("id", userId!).maybeSingle();
+      if (!userId) return null;
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", userId)
+        .maybeSingle();
       if (error) throw error;
       return data;
     },

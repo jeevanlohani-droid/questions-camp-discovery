@@ -24,14 +24,22 @@ function NewListing() {
   const qc = useQueryClient();
   const create = useMutation({
     mutationFn: async (v: ListingInput) => {
-      const { data, error } = await supabase.from("listings").insert({ ...v, provider_id: user.id }).select("id").single();
+      const { data, error } = await supabase
+        .from("listings")
+        .insert({ ...v, provider_id: user.id })
+        .select("id")
+        .single();
       if (error) throw error;
       // Listing owners act as providers.
-      await supabase.from("profiles").update({ account_type: "teacher" }).eq("id", user.id).eq("account_type", "family");
+      await supabase
+        .from("profiles")
+        .update({ account_type: "teacher" })
+        .eq("id", user.id)
+        .eq("account_type", "family");
       return data;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["listings"] });
+      qc.invalidateQueries();
       qc.invalidateQueries({ queryKey: ["my-listings"] });
       qc.invalidateQueries({ queryKey: ["profile"] });
       toast.success("Listing saved");
@@ -42,8 +50,14 @@ function NewListing() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
       <h1 className="text-4xl font-semibold">List a class or camp</h1>
-      <p className="mt-2 mb-8 text-muted-foreground">Families will see this and can send you a request.</p>
-      <ListingForm submitLabel="Save listing" submitting={create.isPending} onSubmit={(v) => create.mutate(v)} />
+      <p className="mt-2 mb-8 text-muted-foreground">
+        Families will see this and can send you a request.
+      </p>
+      <ListingForm
+        submitLabel="Save listing"
+        submitting={create.isPending}
+        onSubmit={(v) => create.mutate(v)}
+      />
     </div>
   );
 }

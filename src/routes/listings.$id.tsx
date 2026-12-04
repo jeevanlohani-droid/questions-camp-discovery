@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, ClientOnly } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { CalendarDays, Clock, MapPin, Users, Armchair } from "lucide-react";
@@ -9,7 +9,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
-import { ACCOUNT_TYPES, CATEGORIES, FORMATS, authUserQuery, formatAges, formatDates, formatPrice, labelFor, listingQuery } from "@/lib/marketplace";
+import { studentsQuery } from "@/lib/role-data";
+import {
+  ACCOUNT_TYPES,
+  CATEGORIES,
+  FORMATS,
+  authUserQuery,
+  formatAges,
+  formatDates,
+  formatPrice,
+  labelFor,
+  listingQuery,
+} from "@/lib/marketplace";
 
 export const Route = createFileRoute("/listings/$id")({
   loader: async ({ context, params }) => {
@@ -29,12 +40,16 @@ export const Route = createFileRoute("/listings/$id")({
         ]
       : [{ title: "Listing not found — QuestionsCamp" }, { name: "robots", content: "noindex" }],
   }),
-  errorComponent: () => <p className="p-10 text-center">Couldn't load this listing. Please refresh.</p>,
+  errorComponent: () => (
+    <p className="p-10 text-center">Couldn't load this listing. Please refresh.</p>
+  ),
   notFoundComponent: () => (
     <div className="p-16 text-center">
       <h1 className="text-3xl font-semibold">Listing not found</h1>
       <p className="mt-2 text-muted-foreground">It may have been closed or removed.</p>
-      <Button asChild className="mt-4"><Link to="/listings">Browse listings</Link></Button>
+      <Button asChild className="mt-4">
+        <Link to="/listings">Browse listings</Link>
+      </Button>
     </div>
   ),
   component: ListingPage,
@@ -53,7 +68,10 @@ function ListingPage() {
         </div>
         <h1 className="mt-3 text-4xl font-semibold leading-tight">{l.title}</h1>
         <p className="mt-2 text-muted-foreground">
-          Offered by <span className="font-medium text-foreground">{l.provider?.display_name || "Provider"}</span>
+          Offered by{" "}
+          <span className="font-medium text-foreground">
+            {l.provider?.display_name || "Provider"}
+          </span>
           {l.provider && ` · ${labelFor(ACCOUNT_TYPES, l.provider.account_type)}`}
           {l.provider?.city && ` · ${l.provider.city}`}
         </p>
@@ -64,13 +82,27 @@ function ListingPage() {
           {l.location && <Fact icon={MapPin} label="Location" value={l.location} />}
           {l.capacity && <Fact icon={Armchair} label="Spots" value={String(l.capacity)} />}
         </dl>
-        <div className="mt-8 whitespace-pre-line leading-relaxed">{l.description || "No description yet."}</div>
+        <div className="mt-8 whitespace-pre-line leading-relaxed">
+          {l.description || "No description yet."}
+        </div>
       </article>
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-          <p className="text-2xl font-semibold text-primary">{formatPrice(l.price_cents, l.price_unit)}</p>
-          <p className="mt-1 text-sm text-muted-foreground">Send a request — the provider confirms and arranges payment with you directly.</p>
-          <RequestForm listingId={l.id} providerId={l.provider_id} open={l.status === "published"} />
+          <p className="text-2xl font-semibold text-primary">
+            {formatPrice(l.price_cents, l.price_unit)}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Send a request — the provider confirms and arranges payment with you directly.
+          </p>
+          <ClientOnly
+            fallback={<p className="mt-5 text-sm text-muted-foreground">Loading request form…</p>}
+          >
+            <RequestForm
+              listingId={l.id}
+              providerId={l.provider_id}
+              open={l.status === "published"}
+            />
+          </ClientOnly>
         </div>
       </aside>
     </div>
@@ -81,34 +113,79 @@ function Fact({ icon: Icon, label, value }: { icon: typeof Users; label: string;
   return (
     <div className="flex gap-3">
       <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-      <div><dt className="text-muted-foreground">{label}</dt><dd className="font-medium">{value}</dd></div>
+      <div>
+        <dt className="text-muted-foreground">{label}</dt>
+        <dd className="font-medium">{value}</dd>
+      </div>
     </div>
   );
 }
 
-function RequestForm({ listingId, providerId, open }: { listingId: string; providerId: string; open: boolean }) {
+function RequestForm({
+  listingId,
+  providerId,
+  open,
+}: {
+  listingId: string;
+  providerId: string;
+  open: boolean;
+}) {
   const { data: user, isPending } = useQuery(authUserQuery);
+  const children = useQuery({ ...studentsQuery(user?.id ?? "", true), enabled: !!user });
   const qc = useQueryClient();
   const [sent, setSent] = useState(false);
   const mutation = useMutation({
-    mutationFn: async (v: { child_name: string; child_age: number | null; contact_email: string; message: string }) => {
-      const { error } = await supabase.from("booking_requests").insert({ ...v, listing_id: listingId, family_id: user!.id, provider_id: providerId });
+    mutationFn: async (v: {
+      child_name: string;
+      child_age: number | null;
+      contact_email: string;
+      message: string;
+      student_record_id: string | null;
+    }) => {
+      if (!user) throw new Error("Sign in required");
+      const { error } = await supabase
+        .from("booking_requests")
+        .insert({ ...v, listing_id: listingId, family_id: user.id, provider_id: providerId });
       if (error) throw error;
     },
-    onSuccess: () => { setSent(true); toast.success("Request sent!"); qc.invalidateQueries({ queryKey: ["my-requests"] }); },
+    onSuccess: () => {
+      setSent(true);
+      toast.success("Request sent!");
+      qc.invalidateQueries();
+    },
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (!open) return <p className="mt-4 text-sm font-medium">This listing isn't accepting requests.</p>;
+  if (!open)
+    return <p className="mt-4 text-sm font-medium">This listing isn't accepting requests.</p>;
   if (isPending) return null;
-  if (!user) return <Button asChild className="mt-5 w-full"><Link to="/auth">Sign in to request a spot</Link></Button>;
-  if (user.id === providerId) return <Button asChild variant="outline" className="mt-5 w-full"><Link to="/manage/$id" params={{ id: listingId }}>Edit your listing</Link></Button>;
-  if (sent) return (
-    <div className="mt-5 rounded-lg bg-secondary p-4 text-sm">
-      <p className="font-medium">Your request is in.</p>
-      <p className="mt-1 text-muted-foreground">Track its status on your <Link to="/dashboard" className="text-primary underline">dashboard</Link>.</p>
-    </div>
-  );
+  if (!user)
+    return (
+      <Button asChild className="mt-5 w-full">
+        <Link to="/auth">Sign in to request a spot</Link>
+      </Button>
+    );
+  if (user.id === providerId)
+    return (
+      <Button asChild variant="outline" className="mt-5 w-full">
+        <Link to="/manage/$id" params={{ id: listingId }}>
+          Edit your listing
+        </Link>
+      </Button>
+    );
+  if (sent)
+    return (
+      <div className="mt-5 rounded-lg bg-secondary p-4 text-sm">
+        <p className="font-medium">Your request is in.</p>
+        <p className="mt-1 text-muted-foreground">
+          Track its status on your{" "}
+          <Link to="/dashboard" className="text-primary underline">
+            dashboard
+          </Link>
+          .
+        </p>
+      </div>
+    );
 
   return (
     <form
@@ -118,6 +195,7 @@ function RequestForm({ listingId, providerId, open }: { listingId: string; provi
         const fd = new FormData(e.currentTarget);
         const age = String(fd.get("child_age") ?? "");
         mutation.mutate({
+          student_record_id: String(fd.get("student_record_id") ?? "") || null,
           child_name: String(fd.get("child_name") ?? "").trim(),
           child_age: age ? Number(age) : null,
           contact_email: String(fd.get("contact_email") ?? "").trim(),
@@ -125,11 +203,53 @@ function RequestForm({ listingId, providerId, open }: { listingId: string; provi
         });
       }}
     >
-      <div className="space-y-1.5"><Label htmlFor="child_name">Child's first name</Label><Input id="child_name" name="child_name" required maxLength={80} /></div>
-      <div className="space-y-1.5"><Label htmlFor="child_age">Child's age</Label><Input id="child_age" name="child_age" type="number" min={0} max={99} /></div>
-      <div className="space-y-1.5"><Label htmlFor="contact_email">Contact email</Label><Input id="contact_email" name="contact_email" type="email" required defaultValue={user.email ?? ""} /></div>
-      <div className="space-y-1.5"><Label htmlFor="message">Message (optional)</Label><Textarea id="message" name="message" rows={3} placeholder="Anything the teacher should know?" /></div>
-      <Button type="submit" className="w-full" disabled={mutation.isPending}>{mutation.isPending ? "Sending…" : "Request a spot"}</Button>
+      {!!children.data?.length && (
+        <div className="space-y-1.5">
+          <Label htmlFor="student_record_id">Child</Label>
+          <select
+            id="student_record_id"
+            name="student_record_id"
+            className="h-9 w-full rounded-md border border-input bg-card px-3"
+          >
+            <option value="">Add a new child below</option>
+            {children.data.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+      <div className="space-y-1.5">
+        <Label htmlFor="child_name">Child's first name</Label>
+        <Input id="child_name" name="child_name" maxLength={80} />
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="child_age">Child's age</Label>
+        <Input id="child_age" name="child_age" type="number" min={0} max={99} />
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="contact_email">Contact email</Label>
+        <Input
+          id="contact_email"
+          name="contact_email"
+          type="email"
+          required
+          defaultValue={user.email ?? ""}
+        />
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="message">Message (optional)</Label>
+        <Textarea
+          id="message"
+          name="message"
+          rows={3}
+          placeholder="Anything the teacher should know?"
+        />
+      </div>
+      <Button type="submit" className="w-full" disabled={mutation.isPending}>
+        {mutation.isPending ? "Sending…" : "Request a spot"}
+      </Button>
     </form>
   );
 }
