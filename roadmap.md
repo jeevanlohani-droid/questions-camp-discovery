@@ -18,5 +18,7 @@
 - [x] Keep official course and Compass amounts unchanged
 - [x] Collect the publishable key through a secure field
 - [ ] Switch embedded checkout to the existing Stripe account — blocked on verified own-account access, browser-usable publishable-key configuration, and matching price links
-- [ ] Configure and verify the own-account payment webhook — blocked on its signing secret
+- [x] Collect the own-account webhook signing secret through a secure field
+- [ ] Verify own-account access — account-info check denied; available app connection is still the managed sandbox and the Stripe read tool found none of the app's price lookup keys
+- [ ] Configure and verify the own-account payment webhook — signing secret saved; blocked on verified own-account checkout connection and a signed delivery
 - [ ] Verify checkout and payment read-back; preserve booking requests
