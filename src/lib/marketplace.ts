@@ -7,6 +7,7 @@ export type Profile = Tables<"profiles">;
 export type BookingRequest = Tables<"booking_requests">;
 export type ListingWithProvider = Listing & {
   provider: Pick<Profile, "id" | "display_name" | "account_type" | "city"> | null;
+  course: { level_number: number } | null;
 };
 
 export const CATEGORIES = [
@@ -77,7 +78,7 @@ export function formatDates(start: string | null, end: string | null) {
 }
 
 const LISTING_SELECT =
-  "*, provider:profiles!listings_provider_id_fkey(id, display_name, account_type, city)";
+  "*, provider:profiles!listings_provider_id_fkey(id, display_name, account_type, city), course:courses(level_number)";
 
 export type ListingFilters = { q?: string; category?: string; format?: string };
 

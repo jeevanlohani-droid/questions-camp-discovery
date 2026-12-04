@@ -389,6 +389,70 @@ export type Database = {
           },
         ]
       }
+      payments: {
+        Row: {
+          booking_request_id: string | null
+          created_at: string
+          environment: string
+          id: string
+          kind: string
+          months: number | null
+          price_id: string
+          status: string
+          stripe_customer_id: string | null
+          stripe_session_id: string
+          stripe_subscription_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          booking_request_id?: string | null
+          created_at?: string
+          environment: string
+          id?: string
+          kind: string
+          months?: number | null
+          price_id: string
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_session_id: string
+          stripe_subscription_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          booking_request_id?: string | null
+          created_at?: string
+          environment?: string
+          id?: string
+          kind?: string
+          months?: number | null
+          price_id?: string
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_session_id?: string
+          stripe_subscription_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_booking_request_id_fkey"
+            columns: ["booking_request_id"]
+            isOneToOne: false
+            referencedRelation: "booking_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           account_type: string

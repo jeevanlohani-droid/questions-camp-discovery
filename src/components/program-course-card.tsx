@@ -31,6 +31,7 @@ export function ProgramCourseCard({ course, sessions }: { course: Course; sessio
           {(["online", "in_person"] as const).map((mode) => <Button key={mode} variant={modality === mode ? "default" : "outline"} size="sm" aria-pressed={modality === mode} onClick={() => setModality(mode)} className="h-7 px-2 text-xs">{mode === "online" ? "Virtual" : "In-Person"}</Button>)}
         </div>
         <div className="mt-3 space-y-2 text-xs text-muted-foreground">
+          {tier && <p className="font-semibold text-primary">✓ Curiosity Compass included</p>}
           {offered.length > 0 && <p className="flex items-start gap-1"><MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden /><span>Available at: {[...new Set(offered.map((s) => s.location || s.provider?.display_name || "Online"))].join(", ")}</span></p>}
           {!offered.length && <p>{available ? "Virtual · Enrollment opening soon" : "Sessions coming soon"}</p>}
         </div>

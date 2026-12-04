@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMPASS_PRICE_CENTS, courseTier, courseAvailable } from "@/lib/pricing";
+import { COMPASS_PRICE_CENTS, courseTier, courseAvailable, coursePriceId } from "@/lib/pricing";
 
 describe("official course pricing", () => {
   it("charges virtual L1 $80 monthly for 3 months", () => expect(courseTier(1, "online")).toEqual({ monthlyCents: 8000, months: 3 }));
@@ -13,5 +13,13 @@ describe("official course pricing", () => {
   });
   it("charges $25 once for Compass", () => expect(COMPASS_PRICE_CENTS).toBe(2500));
   it("leaves unsupported modalities unpriced for request fallback", () => expect(courseTier(1, "hybrid")).toBeNull());
+  it("marks any course without a published session Coming Soon", () => expect(courseAvailable(3, 2, "online", false)).toBe(false));
+  it("makes a course available once a session is published", () => expect(courseAvailable(5, 3, "in_person", true)).toBe(true));
   it("keeps unscheduled advanced courses unavailable", () => expect(courseAvailable(5, 3, "online", false)).toBe(false));
+});
+describe("checkout price selection", () => {
+  it("bills virtual L1 at the $80 price", () => expect(coursePriceId(1, "online")).toBe("course_virtual_l1_monthly"));
+  it("bills virtual L2–L5 at the $90 price", () => expect(coursePriceId(4, "online")).toBe("course_virtual_monthly"));
+  it("bills in-person at the $120 price", () => expect(coursePriceId(1, "in_person")).toBe("course_in_person_monthly"));
+  it("falls back to a request for hybrid", () => expect(coursePriceId(2, "hybrid")).toBeNull());
 });

@@ -15,5 +15,14 @@ export function monthlyPrice(cents: number, months: number) {
 }
 
 export function courseAvailable(level: number, position: number, modality: string, hasPublishedSession: boolean) {
-  return hasPublishedSession || (level === 3 && position === 2 && modality === "online");
+  void level; void position; void modality;
+  return hasPublishedSession;
+}
+export const COMPASS_PRICE_ID = "curiosity_compass_once";
+
+/** Checkout price lookup key for a course tier; null means use the booking-request fallback. */
+export function coursePriceId(level: number, modality: string) {
+  if (!courseTier(level, modality)) return null;
+  if (modality === "in_person") return "course_in_person_monthly";
+  return level === 1 ? "course_virtual_l1_monthly" : "course_virtual_monthly";
 }

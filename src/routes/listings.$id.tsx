@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound, ClientOnly } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CalendarDays, Clock, MapPin, Users, Armchair } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +10,12 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { studentsQuery } from "@/lib/role-data";
+import { useServerFn } from "@tanstack/react-start";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { EmbeddedCheckoutPanel } from "@/components/embedded-checkout";
+import { createCourseCheckout } from "@/lib/payments.functions";
+import { coursePriceId } from "@/lib/pricing";
+import { getStripeEnvironment, paymentsConfigured } from "@/lib/stripe";
 import {
   ACCOUNT_TYPES,
   CATEGORIES,
@@ -92,7 +98,9 @@ function ListingPage() {
             {formatPrice(l.price_cents, l.price_unit, l.billing_months)}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Send a request — the provider confirms and arranges payment with you directly.
+            {l.course && coursePriceId(l.course.level_number, l.format)
+              ? "Enrol and pay securely online, or send a request and arrange payment with the provider."
+              : "Send a request — the provider confirms and arranges payment with you directly."}
           </p>
           <ClientOnly
             fallback={<p className="mt-5 text-sm text-muted-foreground">Loading request form…</p>}
@@ -101,6 +109,7 @@ function ListingPage() {
               listingId={l.id}
               providerId={l.provider_id}
               open={l.status === "published"}
+              payable={!!l.course && !!coursePriceId(l.course.level_number, l.format)}
             />
           </ClientOnly>
         </div>
@@ -125,11 +134,17 @@ function RequestForm({
   listingId,
   providerId,
   open,
+  payable,
 }: {
   listingId: string;
   providerId: string;
   open: boolean;
+  payable: boolean;
 }) {
+  const canPay = payable && paymentsConfigured();
+  const startCheckout = useServerFn(createCourseCheckout);
+  const [checkoutFor, setCheckoutFor] = useState<string | null>(null);
+  const payNext = useRef(false);
   const { data: user, isPending } = useQuery(authUserQuery);
   const children = useQuery({ ...studentsQuery(user?.id ?? "", true), enabled: !!user });
   const qc = useQueryClient();
@@ -143,15 +158,19 @@ function RequestForm({
       student_record_id: string | null;
     }) => {
       if (!user) throw new Error("Sign in required");
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("booking_requests")
-        .insert({ ...v, listing_id: listingId, family_id: user.id, provider_id: providerId });
+        .insert({ ...v, listing_id: listingId, family_id: user.id, provider_id: providerId })
+        .select("id")
+        .single();
       if (error) throw error;
+      return data.id;
     },
-    onSuccess: () => {
+    onSuccess: (id) => {
       setSent(true);
-      toast.success("Request sent!");
       qc.invalidateQueries();
+      if (payNext.current) setCheckoutFor(id);
+      else toast.success("Request sent!");
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -173,8 +192,28 @@ function RequestForm({
         </Link>
       </Button>
     );
+  const checkoutDialog = (
+    <Dialog open={!!checkoutFor} onOpenChange={(o) => !o && setCheckoutFor(null)}>
+      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>Enrol and pay</DialogTitle>
+          <DialogDescription>Your spot request is saved. Complete payment to confirm your enrolment.</DialogDescription>
+        </DialogHeader>
+        {checkoutFor && (
+          <EmbeddedCheckoutPanel
+            fetchSecret={async () => {
+              const r = await startCheckout({ data: { bookingRequestId: checkoutFor, environment: getStripeEnvironment(), returnUrl: `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}` } });
+              if ("error" in r) { toast.error(r.error); throw new Error(r.error); }
+              return r.clientSecret;
+            }}
+          />
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+
   if (sent)
-    return (
+    return (<>{checkoutDialog}
       <div className="mt-5 rounded-lg bg-secondary p-4 text-sm">
         <p className="font-medium">Your request is in.</p>
         <p className="mt-1 text-muted-foreground">
@@ -184,7 +223,7 @@ function RequestForm({
           </Link>
           .
         </p>
-      </div>
+      </div></>
     );
 
   return (
@@ -247,8 +286,13 @@ function RequestForm({
           placeholder="Anything the teacher should know?"
         />
       </div>
-      <Button type="submit" className="w-full" disabled={mutation.isPending}>
-        {mutation.isPending ? "Sending…" : "Request a spot"}
+      {canPay && (
+        <Button type="submit" className="w-full" disabled={mutation.isPending} onClick={() => (payNext.current = true)}>
+          {mutation.isPending && payNext.current ? "Preparing checkout…" : "Enrol & pay"}
+        </Button>
+      )}
+      <Button type="submit" variant={canPay ? "outline" : "default"} className="w-full" disabled={mutation.isPending} onClick={() => (payNext.current = false)}>
+        {mutation.isPending && !payNext.current ? "Sending…" : canPay ? "Request a spot (pay later)" : "Request a spot"}
       </Button>
     </form>
   );

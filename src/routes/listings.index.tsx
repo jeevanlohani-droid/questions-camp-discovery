@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { ClientOnly, createFileRoute } from "@tanstack/react-router";
+import { CompassBuy } from "@/components/compass-buy";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { useState } from "react";
 import { Search } from "lucide-react";
@@ -70,7 +71,7 @@ function Browse() {
       <section className="mt-14 border-t border-border pt-10">
         <h2 className="text-3xl font-semibold">Curiosity Compass & FACT</h2>
         <div className="mt-5 grid max-w-3xl gap-5 sm:grid-cols-2">
-          <article className="overflow-hidden rounded-lg border border-border bg-card"><img src={brandImages.compass} alt="The Curiosity Compass" className="aspect-[2/1] w-full object-cover" loading="lazy" /><div className="p-5"><span className="text-xs font-semibold text-primary">Online · Assessment</span><h3 className="mt-2 text-xl font-semibold">Curiosity Compass</h3><p className="mt-3 text-sm text-muted-foreground">Discover your child’s critical thinking aptitude, disposition, and habits.</p><p className="mt-4 font-semibold">${COMPASS_PRICE_CENTS / 100} one-time</p><Button asChild variant="outline" className="mt-3 w-full"><a href="mailto:info@questionscamp.com?subject=Curiosity%20Compass">Request Curiosity Compass</a></Button></div></article>
+          <article className="overflow-hidden rounded-lg border border-border bg-card"><img src={brandImages.compass} alt="The Curiosity Compass" className="aspect-[2/1] w-full object-cover" loading="lazy" /><div className="p-5"><span className="text-xs font-semibold text-primary">Online · Assessment</span><h3 className="mt-2 text-xl font-semibold">Curiosity Compass</h3><p className="mt-3 text-sm text-muted-foreground">Discover your child’s critical thinking aptitude, disposition, and habits.</p><p className="mt-4 font-semibold">${COMPASS_PRICE_CENTS / 100} one-time</p><ClientOnly fallback={<Button variant="outline" className="mt-3 w-full" disabled>Buy Curiosity Compass</Button>}><CompassBuy /></ClientOnly></div></article>
           <article className="overflow-hidden rounded-lg border border-border bg-card"><img src={brandImages.fact} alt="Critical thinking assessment and insights" className="aspect-[2/1] w-full object-cover" loading="lazy" /><div className="p-5"><span className="text-xs font-semibold text-muted-foreground">Online · Coming Soon</span><h3 className="mt-2 text-xl font-semibold">FACT Assessment</h3><p className="mt-3 text-sm text-muted-foreground">Focus, Analyse, Construct, Test — a deeper picture of critical thinking.</p><p className="mt-4 font-semibold">Contact us for pricing</p><Button disabled className="mt-3 w-full">Available Soon</Button></div></article>
         </div>
       </section>

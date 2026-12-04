@@ -8,5 +8,8 @@
 # Brand, pricing, and payments alignment
 - [x] Match official branding and imagery without changing the program ladder or Journey
 - [x] Apply level/modality pricing and availability with concrete tests
-- [ ] Enable Stripe test payments after confirmation, create products, and verify paid enrollment
+- [x] Enable Stripe test payments, create products, and verify a paid test enrolment
+- [ ] Confirm payment status syncs back once the hosted preview picks up the new payment handler
 - [x] Verify booking fallback and desktop/mobile presentation
+- [x] Course availability follows published sessions only
+- [x] Curiosity Compass included on every course tier

@@ -43,3 +43,5 @@ use the editor.
 - Center teacher links require an existing approved teacher account; branch ownership is checked by a listing trigger. Why: centers cannot claim arbitrary accounts or locations.
 - Course pricing is resolved by level and modality in program_pricing and enforced by apply_program_price; pricing.ts mirrors the tiers for catalogue previews and tests. Why: provider-entered prices must not override the official program tiers.
 - Official visual media is imported through asset pointers and centralized in lib/brand.ts. Why: reuse branding without importing the live site's conflicting catalogue.
+- Checkout prices are chosen server-side from the listing's course level + format (coursePriceId); clients never send a price. Why: families must not pick their own tier.
+- Payment state lives in public.payments, written only by the signed webhook (src/lib/payments.server.ts) via service role; course plans auto-stop after their month count via subscription cancel_at. Why: fixed-length programs, untrusted clients.
