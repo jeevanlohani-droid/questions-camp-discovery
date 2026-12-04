@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Search, Sparkles, School, HeartHandshake } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ListingCard } from "@/components/listing-card";
 import { listingsQuery } from "@/lib/marketplace";
+import { brandImages } from "@/lib/brand";
 
 const featured = listingsQuery({});
 
@@ -28,36 +29,28 @@ function Index() {
   const navigate = useNavigate();
   return (
     <>
-      <section className="bg-hero text-hero-foreground">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 md:grid-cols-[1.3fr_1fr] md:items-center">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground"><Sparkles className="h-4 w-4" aria-hidden /> Now open for families & educators</p>
-            <h1 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">Where curious kids find their next big question.</h1>
-            <p className="mt-5 max-w-xl text-lg opacity-85">Browse classes and camps from independent teachers and learning centers, then request a spot in a minute.</p>
+      <section className="camp-hero relative isolate overflow-hidden">
+        <img src={brandImages.person} alt="Curious children enthusiastically sharing ideas in class" className="absolute inset-0 -z-20 h-full w-full object-cover object-right" />
+        <div className="camp-hero-wash absolute inset-0 -z-10" />
+        <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+          <div className="max-w-xl">
+            <p className="text-sm font-semibold text-primary">CRITICAL THINKING · REAL CURIOSITY</p>
+            <h1 className="mt-4 text-5xl font-semibold leading-tight text-hero-foreground md:text-6xl">Questions Camp</h1>
+            <p className="mt-5 max-w-md text-lg text-hero-foreground">A world of questions. A lifetime of possibility.</p>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-hero-foreground">Five levels of questioning, reasoning, and creating — with teachers who bring curiosity to life.</p>
+            <Button asChild variant="gold" size="lg" className="mt-6"><Link to="/listings">Explore the programs<ArrowRight aria-hidden /></Link></Button>
             <form
               className="mt-8 flex max-w-lg gap-2"
               onSubmit={(e) => { e.preventDefault(); const q = String(new FormData(e.currentTarget).get("q") ?? ""); navigate({ to: "/listings", search: q ? { q } : {} }); }}
             >
-              <Input name="q" aria-label="Search classes and camps" placeholder="Robotics, art, Spanish…" className="h-11 bg-card text-foreground" />
-              <Button type="submit" size="lg" className="h-11 bg-accent text-accent-foreground hover:bg-accent/90"><Search className="h-4 w-4" aria-hidden />Search</Button>
+              <Input name="q" aria-label="Search classes and camps" placeholder="Question Quest, storytelling…" className="h-11 bg-card text-foreground" />
+               <Button type="submit" size="lg" className="h-11 px-4"><Search className="h-4 w-4" aria-hidden />Search</Button>
             </form>
-          </div>
-          <div className="grid gap-4">
-            <div className="rounded-xl bg-hero-foreground/10 p-5">
-              <HeartHandshake className="h-6 w-6 text-accent" aria-hidden />
-              <h2 className="mt-2 text-xl font-semibold">For families</h2>
-              <p className="mt-1 text-sm opacity-80">Find the right fit by age, topic and format. Track every request in one place.</p>
-            </div>
-            <div className="rounded-xl bg-hero-foreground/10 p-5">
-              <School className="h-6 w-6 text-accent" aria-hidden />
-              <h2 className="mt-2 text-xl font-semibold">For teachers & centers</h2>
-              <p className="mt-1 text-sm opacity-80">List your programs for free and accept or decline requests from your dashboard.</p>
-              <Button asChild size="sm" className="mt-3 bg-accent text-accent-foreground hover:bg-accent/90"><Link to="/manage/new">List a class or camp</Link></Button>
-            </div>
           </div>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-14">
+      <section className="bg-secondary py-7"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4"><h2 className="text-2xl font-semibold">The future belongs to critical thinkers.</h2><Link to="/listings" className="flex items-center gap-2 text-sm font-semibold text-primary">15 courses · 5 levels<ArrowRight className="h-4 w-4" aria-hidden /></Link></div></section>
+      <section className="mx-auto max-w-6xl px-4 py-10">
         <div className="flex items-end justify-between gap-4">
           <h2 className="text-3xl font-semibold">Latest listings</h2>
           <Link to="/listings" className="text-sm font-medium text-primary hover:underline">See the program ladder</Link>

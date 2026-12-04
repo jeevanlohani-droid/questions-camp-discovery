@@ -89,7 +89,7 @@ function ListingPage() {
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
           <p className="text-2xl font-semibold text-primary">
-            {formatPrice(l.price_cents, l.price_unit)}
+            {formatPrice(l.price_cents, l.price_unit, l.billing_months)}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             Send a request — the provider confirms and arranges payment with you directly.

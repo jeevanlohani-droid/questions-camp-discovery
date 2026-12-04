@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, MapPin, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { courseImage } from "@/lib/brand";
 import { CATEGORIES, FORMATS, formatAges, formatDates, formatPrice, labelFor, type ListingWithProvider } from "@/lib/marketplace";
 
 export function ListingCard({ listing }: { listing: ListingWithProvider }) {
@@ -8,8 +9,10 @@ export function ListingCard({ listing }: { listing: ListingWithProvider }) {
     <Link
       to="/listings/$id"
       params={{ id: listing.id }}
-      className="group flex flex-col rounded-xl border border-border bg-card p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition hover:-translate-y-0.5 hover:border-primary/40"
     >
+      <img src={courseImage(1, listing.format)} alt="Curious children learning together" className="aspect-[2/1] w-full object-cover" loading="lazy" />
+      <div className="flex flex-1 flex-col p-5">
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant="secondary">{labelFor(CATEGORIES, listing.category)}</Badge>
         <Badge variant="outline">{labelFor(FORMATS, listing.format)}</Badge>
@@ -21,7 +24,8 @@ export function ListingCard({ listing }: { listing: ListingWithProvider }) {
         <p className="flex items-center gap-2"><CalendarDays className="h-4 w-4 shrink-0" aria-hidden />{formatDates(listing.start_date, listing.end_date)}</p>
         {listing.location && <p className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0" aria-hidden /><span className="truncate">{listing.location}</span></p>}
       </div>
-      <p className="mt-auto pt-4 font-semibold text-primary">{formatPrice(listing.price_cents, listing.price_unit)}</p>
+      <p className="mt-auto pt-4 font-semibold text-primary">{formatPrice(listing.price_cents, listing.price_unit, listing.billing_months)}</p>
+      </div>
     </Link>
   );
 }

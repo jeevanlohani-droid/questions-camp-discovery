@@ -21,8 +21,8 @@ export const CATEGORIES = [
 ] as const;
 
 export const FORMATS = [
-  { value: "in_person", label: "In person" },
-  { value: "online", label: "Online" },
+  { value: "in_person", label: "In-Person" },
+  { value: "online", label: "Virtual" },
   { value: "hybrid", label: "Hybrid" },
 ] as const;
 
@@ -46,14 +46,15 @@ export function labelFor(
   return list.find((x) => x.value === v)?.label ?? v ?? "";
 }
 
-export function formatPrice(cents: number | null, unit: string) {
-  if (cents == null) return "Contact for price";
+export function formatPrice(cents: number | null, unit: string, months?: number | null) {
+  if (cents == null) return "Contact us for pricing";
   if (cents === 0) return "Free";
   const amount = (cents / 100).toLocaleString("en-US", {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: cents % 100 === 0 ? 0 : 2,
   });
+  if (unit === "month" && months) return `${amount}/month · ${months} months`;
   return unit === "total" ? amount : `${amount} ${labelFor(PRICE_UNITS, unit)}`;
 }
 

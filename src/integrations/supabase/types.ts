@@ -298,6 +298,7 @@ export type Database = {
         Row: {
           age_max: number | null
           age_min: number | null
+          billing_months: number | null
           branch_id: string | null
           capacity: number | null
           category: string
@@ -321,6 +322,7 @@ export type Database = {
         Insert: {
           age_max?: number | null
           age_min?: number | null
+          billing_months?: number | null
           branch_id?: string | null
           capacity?: number | null
           category?: string
@@ -343,6 +345,7 @@ export type Database = {
         Update: {
           age_max?: number | null
           age_min?: number | null
+          billing_months?: number | null
           branch_id?: string | null
           capacity?: number | null
           category?: string
@@ -416,6 +419,36 @@ export type Database = {
           preview_role?: string
         }
         Relationships: []
+      }
+      program_pricing: {
+        Row: {
+          level_number: number
+          modality: string
+          monthly_cents: number
+          months: number
+        }
+        ComputedFields: never
+        Insert: {
+          level_number: number
+          modality: string
+          monthly_cents: number
+          months: number
+        }
+        Update: {
+          level_number?: number
+          modality?: string
+          monthly_cents?: number
+          months?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "program_pricing_level_number_fkey"
+            columns: ["level_number"]
+            isOneToOne: false
+            referencedRelation: "levels"
+            referencedColumns: ["number"]
+          },
+        ]
       }
       student_course_completions: {
         Row: {

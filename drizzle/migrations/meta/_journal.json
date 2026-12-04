@@ -43,6 +43,13 @@
       "when": 1796356350274,
       "tag": "0005_booking_child_validation_and_trigger_hardening",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796360477081,
+      "tag": "0006_program_pricing_tiers",
+      "breakpoints": true
     }
   ]
 }

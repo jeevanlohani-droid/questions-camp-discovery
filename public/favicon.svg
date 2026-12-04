@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 125 220 195" font-family="'Trebuchet MS', Arial, sans-serif">
+
+  <!--
+    OPTION C — "The Chevrons"
+    ? style: Bold / layered — a large amber ? drawn first so the green
+    chevrons intersect it, creating a cross-layer overlay. The ?
+    is anchored in the center; chevrons slice through it.
+    Result: ? and levels feel unified, not stacked.
+  -->
+
+  <!-- ? drawn FIRST (behind chevrons) — bold amber
+       Arc goes LEFT→RIGHT (correct orientation): left side sweeps up
+       over the arch and down the right side, then hooks left to center,
+       tail drops straight down. -->
+  <path d="M 114,162 C 118,138 162,138 166,162
+           C 166,180 152,190 140,196
+           L 140,202"
+        fill="none" stroke="#F5A623" stroke-width="20"
+        stroke-linecap="round" stroke-linejoin="round" opacity="0.18"/>
+  <circle cx="140" cy="228" r="11" fill="#F5A623" opacity="0.18"/>
+
+  <!-- Chevrons drawn ON TOP of the ? -->
+
+  <!-- Chevron 1 — faintest -->
+  <polyline points="70,236 140,193 210,236"
+            fill="none" stroke="#2D6A4F" stroke-width="11"
+            stroke-linejoin="round" stroke-linecap="round" opacity="0.22"/>
+
+  <!-- Chevron 2 — medium -->
+  <polyline points="70,210 140,167 210,210"
+            fill="none" stroke="#2D6A4F" stroke-width="11"
+            stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Chevron 3 — bold green -->
+  <polyline points="70,184 140,141 210,184"
+            fill="none" stroke="#2D6A4F" stroke-width="13"
+            stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Amber overlay on top chevron -->
+  <polyline points="70,184 140,141 210,184"
+            fill="none" stroke="#F5A623" stroke-width="4.5"
+            stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- ── WORDMARK ── -->
+  <text x="140" y="278" text-anchor="middle"
+        font-size="28" font-weight="800" fill="#2D6A4F" letter-spacing="0.5">Questions Camp</text>
+  <line x1="50" y1="285" x2="230" y2="285"
+        stroke="#F5A623" stroke-width="2" stroke-linecap="round"/>
+  <text x="140" y="308" text-anchor="middle"
+        font-size="9" fill="#AAAAAA" letter-spacing="4.5">CRITICAL THINKING</text>
+
+</svg>

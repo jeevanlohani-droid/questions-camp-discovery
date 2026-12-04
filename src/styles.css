@@ -66,7 +66,7 @@
   --color-warning: var(--warning);
   --color-hero: var(--hero);
   --color-hero-foreground: var(--hero-foreground);
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -79,30 +79,30 @@
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.975 0.014 85);
-  --foreground: oklch(0.24 0.04 160);
-  --card: oklch(0.99 0.008 85);
-  --card-foreground: oklch(0.24 0.04 160);
-  --popover: oklch(0.99 0.008 85);
-  --popover-foreground: oklch(0.24 0.04 160);
-  --primary: oklch(0.42 0.09 158);
-  --primary-foreground: oklch(0.98 0.01 85);
-  --secondary: oklch(0.93 0.03 95);
-  --secondary-foreground: oklch(0.3 0.05 160);
-  --muted: oklch(0.94 0.018 85);
-  --muted-foreground: oklch(0.5 0.03 150);
-  --accent: oklch(0.78 0.15 65);
-  --accent-foreground: oklch(0.25 0.05 50);
+  --radius: 0.5rem;
+  --background: oklch(0.981727 0.009481 93.5667);
+  --foreground: oklch(0.385139 0.061325 164.2742);
+  --card: oklch(1.000000 0.000000 89.8756);
+  --card-foreground: oklch(0.385139 0.061325 164.2742);
+  --popover: oklch(1.000000 0.000000 89.8756);
+  --popover-foreground: oklch(0.385139 0.061325 164.2742);
+  --primary: oklch(0.479709 0.075605 165.2586);
+  --primary-foreground: oklch(1.000000 0.000000 89.8756);
+  --secondary: oklch(0.942187 0.014135 162.4650);
+  --secondary-foreground: oklch(0.385139 0.061325 164.2742);
+  --muted: oklch(0.942187 0.014135 162.4650);
+  --muted-foreground: oklch(0.565499 0.035338 165.3474);
+  --accent: oklch(0.785578 0.158313 76.1991);
+  --accent-foreground: oklch(0.385139 0.061325 164.2742);
   --destructive: oklch(0.577 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.88 0.025 85);
-  --input: oklch(0.86 0.025 85);
+  --border: oklch(0.901451 0.016761 156.8823);
+  --input: oklch(0.880327 0.021050 156.7706);
   --ring: oklch(0.55 0.09 158);
   --success: oklch(0.6 0.13 150);
   --warning: oklch(0.8 0.14 80);
-  --hero: oklch(0.32 0.07 160);
-  --hero-foreground: oklch(0.97 0.02 90);
+  --hero: oklch(0.942187 0.014135 162.4650);
+  --hero-foreground: oklch(0.385139 0.061325 164.2742);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -140,11 +140,11 @@
 
 /* Fixed program-level identity tokens. */
 :root {
-  --level-1: #2d6b53;
-  --level-2: #2e86ab;
-  --level-3: #8e5ba6;
-  --level-4: #e08a1e;
-  --level-5: #c0392b;
+  --level-1: oklch(0.479709 0.075605 165.2586);
+  --level-2: oklch(0.584533 0.099020 230.1030);
+  --level-3: oklch(0.556884 0.124829 314.2220);
+  --level-4: oklch(0.708163 0.150838 64.8558);
+  --level-5: oklch(0.543346 0.174006 29.6967);
 }
 .level-1 {
   border-left-color: var(--level-1);
@@ -160,4 +160,18 @@
 }
 .level-5 {
   border-left-color: var(--level-5);
+}
+
+/* Official brand panels and program identities. */
+.camp-hero-wash { background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 96%, transparent) 30%, color-mix(in oklab, var(--background) 68%, transparent) 48%, transparent 72%); }
+.level-tone-1 { --level-tone: var(--level-1); }
+.level-tone-2 { --level-tone: var(--level-2); }
+.level-tone-3 { --level-tone: var(--level-3); }
+.level-tone-4 { --level-tone: var(--level-4); }
+.level-tone-5 { --level-tone: var(--level-5); }
+.level-badge { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 2rem; height: 1.5rem; padding: 0 .4rem; border: 1px solid color-mix(in oklab, var(--level-tone) 40%, var(--background)); border-radius: .75rem; color: var(--level-tone); background: color-mix(in oklab, var(--level-tone) 7%, var(--card)); font-size: .75rem; font-weight: 600; }
+.level-heading { color: var(--level-tone); }
+body { font-family: var(--font-sans); letter-spacing: 0; }
+@media (max-width: 640px) {
+ .camp-hero-wash { background: color-mix(in oklab, var(--background) 86%, transparent); }
 }

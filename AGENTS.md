@@ -41,3 +41,5 @@ use the editor.
 - Approved teacher/center/admin access lives in user_roles; role dashboards use RLS-scoped queries and admin-controlled assignment. Why: editable profile fields never grant permissions.
 - Accepted child-linked booking requests create enrollments; cancelled/declined requests remove active enrollment. Why: the roster and completion authorization follow real accepted requests.
 - Center teacher links require an existing approved teacher account; branch ownership is checked by a listing trigger. Why: centers cannot claim arbitrary accounts or locations.
+- Course pricing is resolved by level and modality in program_pricing and enforced by apply_program_price; pricing.ts mirrors the tiers for catalogue previews and tests. Why: provider-entered prices must not override the official program tiers.
+- Official visual media is imported through asset pointers and centralized in lib/brand.ts. Why: reuse branding without importing the live site's conflicting catalogue.

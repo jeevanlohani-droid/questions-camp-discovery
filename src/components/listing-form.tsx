@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ladderQuery } from "@/lib/program";
+import { courseTier, monthlyPrice } from "@/lib/pricing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,6 +18,10 @@ export function ListingForm({ initial, submitting, onSubmit, submitLabel }: {
 }) {
   const [error, setError] = useState<string | null>(null);
   const { data: ladder } = useQuery(ladderQuery);
+  const [courseId, setCourseId] = useState(initial?.course_id ?? "");
+  const [format, setFormat] = useState(initial?.format ?? "in_person");
+  const selectedCourse = ladder?.courses.find((c) => c.id === courseId);
+  const tier = selectedCourse ? courseTier(selectedCourse.level_number, format) : null;
 
   function handle(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -40,8 +45,8 @@ export function ListingForm({ initial, submitting, onSubmit, submitLabel }: {
       location: s("location") || null,
       age_min: ageMin,
       age_max: ageMax,
-      price_cents: price === "" ? null : Math.round(Number(price) * 100),
-      price_unit: s("price_unit"),
+      price_cents: tier ? tier.monthlyCents : price === "" ? null : Math.round(Number(price) * 100),
+      price_unit: tier ? "month" : s("price_unit"),
       start_date: start,
       end_date: end,
       schedule: s("schedule") || null,
@@ -53,7 +58,7 @@ export function ListingForm({ initial, submitting, onSubmit, submitLabel }: {
   return (
     <form onSubmit={handle} className="space-y-5">
       <div className="space-y-2"><Label htmlFor="course_id">Program course</Label>
-        <select key={ladder ? "ready" : "loading"} id="course_id" name="course_id" className={selectCls} defaultValue={initial?.course_id ?? ""}>
+        <select id="course_id" name="course_id" className={selectCls} value={courseId} onChange={(e) => setCourseId(e.target.value)}>
           <option value="">Not part of the ladder</option>
           {ladder?.levels.map((lv) => (
             <optgroup key={lv.number} label={`Level ${lv.number} · ${lv.name}`}>
@@ -68,14 +73,14 @@ export function ListingForm({ initial, submitting, onSubmit, submitLabel }: {
         <div className="space-y-2"><Label htmlFor="category">Category</Label>
           <select id="category" name="category" className={selectCls} defaultValue={initial?.category ?? "stem"}>{CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</select></div>
         <div className="space-y-2"><Label htmlFor="format">Format</Label>
-          <select id="format" name="format" className={selectCls} defaultValue={initial?.format ?? "in_person"}>{FORMATS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</select></div>
+          <select id="format" name="format" className={selectCls} value={format} onChange={(e) => setFormat(e.target.value)}>{FORMATS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</select></div>
         <div className="space-y-2"><Label htmlFor="age_min">Minimum age</Label><Input id="age_min" name="age_min" type="number" min={0} max={99} defaultValue={initial?.age_min ?? ""} /></div>
         <div className="space-y-2"><Label htmlFor="age_max">Maximum age</Label><Input id="age_max" name="age_max" type="number" min={0} max={99} defaultValue={initial?.age_max ?? ""} /></div>
         <div className="space-y-2"><Label htmlFor="start_date">Start date</Label><Input id="start_date" name="start_date" type="date" defaultValue={initial?.start_date ?? ""} /></div>
         <div className="space-y-2"><Label htmlFor="end_date">End date</Label><Input id="end_date" name="end_date" type="date" defaultValue={initial?.end_date ?? ""} /></div>
-        <div className="space-y-2"><Label htmlFor="price">Price (USD, blank = contact)</Label><Input id="price" name="price" type="number" min={0} step="0.01" defaultValue={initial?.price_cents != null ? initial.price_cents / 100 : ""} /></div>
+        <div className="space-y-2"><Label htmlFor="price">Price (USD, blank = contact)</Label>{tier ? <p className="py-2 text-sm font-semibold text-primary">{monthlyPrice(tier.monthlyCents, tier.months)}</p> : <Input id="price" name="price" type="number" min={0} step="0.01" defaultValue={initial?.price_cents != null ? initial.price_cents / 100 : ""} />}</div>
         <div className="space-y-2"><Label htmlFor="price_unit">Price is</Label>
-          <select id="price_unit" name="price_unit" className={selectCls} defaultValue={initial?.price_unit ?? "total"}>{PRICE_UNITS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</select></div>
+          <select id="price_unit" name="price_unit" className={selectCls} disabled={!!tier} defaultValue={initial?.price_unit ?? "total"}>{PRICE_UNITS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</select></div>
         <div className="space-y-2"><Label htmlFor="location">Location</Label><Input id="location" name="location" defaultValue={initial?.location ?? ""} placeholder="Austin, TX or Zoom" /></div>
         <div className="space-y-2"><Label htmlFor="capacity">Spots available</Label><Input id="capacity" name="capacity" type="number" min={1} defaultValue={initial?.capacity ?? ""} /></div>
       </div>

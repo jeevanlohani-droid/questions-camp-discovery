@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Tent } from "lucide-react";
+import { brandImages } from "@/lib/brand";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { authUserQuery, myProfileQuery } from "@/lib/marketplace";
@@ -47,18 +47,10 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex min-h-16 flex-wrap py-2 max-w-6xl items-center justify-between gap-3 px-4">
+    <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur">
+      <div className="mx-auto flex min-h-24 flex-wrap py-2 max-w-6xl items-center justify-between gap-3 px-4">
         <Link to="/" className="flex min-w-0 items-center gap-2 font-semibold">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
-            <Tent className="h-5 w-5" aria-hidden />
-          </span>
-          <span className="truncate font-display text-lg">
-            QuestionsCamp{" "}
-            <span className="text-muted-foreground font-sans text-sm font-normal hidden sm:inline">
-              Marketplace
-            </span>
-          </span>
+          <img src={brandImages.logo} alt="Questions Camp · Critical Thinking" className="h-20 w-28 object-contain" />
         </Link>
         <nav className="flex flex-wrap items-center gap-1 sm:gap-2">
           <Button variant="ghost" size="sm" asChild>
@@ -87,9 +79,10 @@ export function SiteHeader() {
               </Button>
             </>
           ) : (
-            <Button size="sm" asChild>
-              <Link to="/auth">Sign in</Link>
-            </Button>
+            <>
+              <Button variant="outline" size="sm" asChild><Link to="/auth">Sign In</Link></Button>
+              <Button variant="gold" size="sm" asChild><Link to="/auth">Sign Up</Link></Button>
+            </>
           )}
         </nav>
       </div>
