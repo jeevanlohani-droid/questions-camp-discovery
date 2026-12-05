@@ -4,6 +4,10 @@ import { asRespondent, DIMENSIONS, type CompassResult, type DimensionKey, type R
 
 export type ReportNorms = { count: number; overall: number | null; dimensions: Record<DimensionKey, number | null> };
 export type NormMap = Record<string, ReportNorms>;
+/** Only a child's own student self-report view exposes individual answers. */
+export function canViewItemResponses(audience: "student" | "parent" | "teacher", respondent: Respondent): boolean {
+  return audience === "student" && respondent === "student";
+}
 export const DIMENSION_DESCRIPTIONS: Record<DimensionKey, string> = {
   exploration: "Noticing what sparks interest and following that interest to explore and learn more.",
   persistence: "Staying with an idea and trying different approaches to understand it better.",

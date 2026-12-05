@@ -3,8 +3,8 @@ import { ChevronDown, ChevronUp, Info, Lightbulb } from "lucide-react";
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer, Legend } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { asRespondent, bandFor, DIMENSIONS, fmtScore, PARENT_QUESTIONS, readScores, SCALE, strengthAndGrowth, strengthsAndGrowth, type CompassResult, type DimensionKey } from "@/lib/compass";
-import { DIMENSION_TONE, type ReportNorms } from "@/lib/compass-reports";
+import { asRespondent, bandFor, DIMENSIONS, fmtScore, readScores, SCALE, strengthAndGrowth, strengthsAndGrowth, type CompassResult, type DimensionKey } from "@/lib/compass";
+import { canViewItemResponses, DIMENSION_TONE, type ReportNorms } from "@/lib/compass-reports";
 import { TEMPLATE_ABOUT, TEMPLATE_DIMENSIONS } from "@/lib/compass-template";
 
 export function PercentileBadge({ value }: { value: number | null | undefined }) {
@@ -63,8 +63,9 @@ function DimensionCard({ dim, result, value, percentile, isGrowth, audience }: {
   const d = DIMENSIONS.find((d) => d.key === dim);
   if (!d) return null;
   const respondent = asRespondent(result.respondent);
-  const questions = respondent === "parent" ? PARENT_QUESTIONS[dim] : d.questions;
-  const raw = (result.answers as Record<string, unknown>)[dim];
+  const showResponses = canViewItemResponses(audience, respondent);
+  const questions = d.questions;
+  const raw = showResponses ? (result.answers as Record<string, unknown>)[dim] : undefined;
   const answers = Array.isArray(raw) ? raw : [];
   const text = TEMPLATE_DIMENSIONS[dim];
   const tip = audience === "teacher" ? text.teacherStrategy : audience === "parent" ? text.parentTip : text.studentTip;
@@ -76,10 +77,11 @@ function DimensionCard({ dim, result, value, percentile, isGrowth, audience }: {
     <p className="compass-section-label">What this measures</p><p className="compass-field-text mt-1">{text.skill}</p>
     <div className="my-3.5 border-t border-report-border" />
     <p className="compass-section-label">Status</p><p className="compass-field-text mt-1">{status}</p>
-    <Button variant="ghost" size="sm" className="mt-3 px-0" aria-expanded={open} aria-controls={`responses-${result.id}-${dim}`} onClick={() => setOpen(!open)}>{open ? "Hide responses" : "See your responses"}{open ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}</Button>
-    {open && <ol id={`responses-${result.id}-${dim}`} className="mt-2 space-y-3 border-t border-report-border pt-4" data-testid="dimension-responses">{questions.map((q, i) => {
+    {showResponses && <Button variant="ghost" size="sm" className="mt-3 px-0" aria-expanded={open} aria-controls={`responses-${result.id}-${dim}`} onClick={() => setOpen(!open)}>{open ? "Hide responses" : "See your responses"}{open ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}</Button>}
+    {showResponses && open && <ol id={`responses-${result.id}-${dim}`} className="mt-2 space-y-3 border-t border-report-border pt-4" data-testid="dimension-responses">{questions.map((q, i) => {
       const a = answers[i]; const label = typeof a === "number" ? SCALE[a - 1] : undefined;
       return <li key={q} className="flex flex-col justify-between gap-2 text-sm sm:flex-row"><span className="max-w-xl leading-relaxed">{q}</span><span className="shrink-0 rounded-md border border-report-border bg-card px-2 py-1 text-xs font-semibold text-primary">{label ? `${a} · ${label}` : "—"}</span></li>;
     })}{isGrowth && <li className="compass-tip mt-4 flex gap-3 p-4"><Lightbulb className="size-4 shrink-0" /><div><p className="text-xs font-semibold">Try this · provisional — pending finalization</p><p className="compass-tip-text mt-1">{tip}</p></div></li>}</ol>}
+    {!showResponses && isGrowth && <div className="compass-tip mt-4 flex gap-3 p-4"><Lightbulb className="size-4 shrink-0" /><div><p className="text-xs font-semibold">{audience === "teacher" ? "Strategy" : "How you can help"} · provisional — pending finalization</p><p className="compass-tip-text mt-1">{tip}</p></div></div>}
   </article>;
 }
