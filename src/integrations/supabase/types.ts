@@ -276,6 +276,48 @@ export type Database = {
           },
         ]
       }
+      course_price_changes: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          level_number: number
+          modality: string
+          monthly_cents: number
+          status: string
+          stripe_price_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          level_number: number
+          modality: string
+          monthly_cents: number
+          status?: string
+          stripe_price_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          level_number?: number
+          modality?: string
+          monthly_cents?: number
+          status?: string
+          stripe_price_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_price_changes_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       courses: {
         Row: {
           id: string
@@ -524,13 +566,19 @@ export type Database = {
       }
       payments: {
         Row: {
+          auto_progression: boolean
           booking_request_id: string | null
+          course_end_at: string | null
           created_at: string
           environment: string
           id: string
           kind: string
+          locked_monthly_cents: number | null
+          locked_stripe_price_id: string | null
           months: number | null
+          previous_payment_id: string | null
           price_id: string
+          progression_note: string | null
           respondent: string | null
           status: string
           stripe_customer_id: string | null
@@ -542,13 +590,19 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          auto_progression?: boolean
           booking_request_id?: string | null
+          course_end_at?: string | null
           created_at?: string
           environment: string
           id?: string
           kind: string
+          locked_monthly_cents?: number | null
+          locked_stripe_price_id?: string | null
           months?: number | null
+          previous_payment_id?: string | null
           price_id: string
+          progression_note?: string | null
           respondent?: string | null
           status?: string
           stripe_customer_id?: string | null
@@ -559,13 +613,19 @@ export type Database = {
           user_id: string
         }
         Update: {
+          auto_progression?: boolean
           booking_request_id?: string | null
+          course_end_at?: string | null
           created_at?: string
           environment?: string
           id?: string
           kind?: string
+          locked_monthly_cents?: number | null
+          locked_stripe_price_id?: string | null
           months?: number | null
+          previous_payment_id?: string | null
           price_id?: string
+          progression_note?: string | null
           respondent?: string | null
           status?: string
           stripe_customer_id?: string | null
@@ -581,6 +641,13 @@ export type Database = {
             columns: ["booking_request_id"]
             isOneToOne: false
             referencedRelation: "booking_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_previous_payment_id_fkey"
+            columns: ["previous_payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
             referencedColumns: ["id"]
           },
           {
@@ -636,6 +703,8 @@ export type Database = {
           modality: string
           monthly_cents: number
           months: number
+          sandbox_monthly_cents: number | null
+          sandbox_stripe_price_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -643,12 +712,16 @@ export type Database = {
           modality: string
           monthly_cents: number
           months: number
+          sandbox_monthly_cents?: number | null
+          sandbox_stripe_price_id?: string | null
         }
         Update: {
           level_number?: number
           modality?: string
           monthly_cents?: number
           months?: number
+          sandbox_monthly_cents?: number | null
+          sandbox_stripe_price_id?: string | null
         }
         Relationships: [
           {
@@ -775,6 +848,29 @@ export type Database = {
     }
     Functions: {
       add_center_teacher: { Args: { _email: string }; Returns: undefined }
+      admin_begin_test_price_change: {
+        Args: {
+          _level_number: number
+          _modality: string
+          _monthly_cents: number
+        }
+        Returns: {
+          created_at: string
+          created_by: string
+          id: string
+          level_number: number
+          modality: string
+          monthly_cents: number
+          status: string
+          stripe_price_id: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "course_price_changes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       admin_set_program_price: {
         Args: {
           _level_number: number
@@ -805,6 +901,10 @@ export type Database = {
         Returns: number
       }
       compass_report_norms: { Args: { _result_ids: string[] }; Returns: Json }
+      finish_test_price_change: {
+        Args: { _change_id: string; _price_id: string }
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -816,8 +916,44 @@ export type Database = {
         Args: { _course_id: string; _student_id: string }
         Returns: undefined
       }
+      prepare_next_test_course: {
+        Args: { _payment_id: string }
+        Returns: {
+          auto_progression: boolean
+          booking_request_id: string | null
+          course_end_at: string | null
+          created_at: string
+          environment: string
+          id: string
+          kind: string
+          locked_monthly_cents: number | null
+          locked_stripe_price_id: string | null
+          months: number | null
+          previous_payment_id: string | null
+          price_id: string
+          progression_note: string | null
+          respondent: string | null
+          status: string
+          stripe_customer_id: string | null
+          stripe_session_id: string
+          stripe_subscription_id: string | null
+          student_record_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "payments"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       remove_center_teacher: { Args: { _id: string }; Returns: undefined }
       start_my_journey: { Args: Record<PropertyKey, never>; Returns: string }
+      stop_course_progression: {
+        Args: { _payment_id: string }
+        Returns: undefined
+      }
       submit_compass: {
         Args: {
           _answers: Json

@@ -586,7 +586,7 @@ function CourseManagement() {
   const save = useSave();
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">Monthly prices are shared by level and modality. Saving updates catalogue and session prices, not Stripe prices or existing subscriptions. Online payment pauses if the Stripe amount does not match.</p>
+      <p className="text-sm text-muted-foreground">Test monthly prices are shared by level and modality. New course enrolments pay the current price; existing course prices stay locked for their whole run. Live prices and subscriptions are unchanged.</p>
       {data.courses.map((c) => (
         <article key={c.id} className="rounded-lg border border-border bg-card p-4">
         <form

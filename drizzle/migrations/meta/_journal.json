@@ -120,6 +120,27 @@
       "when": 1796501369958,
       "tag": "0016_admin_program_price_editing",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796511305842,
+      "tag": "0017_test_course_price_changes",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796512047217,
+      "tag": "0018_course_price_locks_and_progression",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796512137592,
+      "tag": "0019_protect_enrolled_course_price",
+      "breakpoints": true
     }
   ]
 }

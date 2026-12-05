@@ -14,7 +14,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { EmbeddedCheckoutPanel } from "@/components/embedded-checkout";
 import { createCourseCheckout } from "@/lib/payments.functions";
-import { coursePriceId } from "@/lib/pricing";
+import { coursePriceId, storedCourseTier } from "@/lib/pricing";
+import { programPricesQuery } from "@/lib/course-catalogue";
 import { getStripeEnvironment, paymentsConfigured } from "@/lib/stripe";
 import {
   ACCOUNT_TYPES,
@@ -66,7 +67,9 @@ function ListingPage() {
   const { id } = Route.useParams();
   const { child } = Route.useSearch();
   const { data: l } = useSuspenseQuery(listingQuery(id));
+  const { data: prices } = useSuspenseQuery(programPricesQuery);
   if (!l) return null;
+  const tier = l.course ? storedCourseTier(prices, l.course.level_number, l.format) : null;
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 lg:grid-cols-[1fr_380px]">
       <article>
@@ -97,7 +100,7 @@ function ListingPage() {
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
           <p className="text-2xl font-semibold text-primary">
-            {formatPrice(l.price_cents, l.price_unit, l.billing_months)}
+            {formatPrice(tier?.monthlyCents ?? l.price_cents, l.price_unit, tier?.months ?? l.billing_months)}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             {l.course && coursePriceId(l.course.level_number, l.format)
@@ -295,6 +298,9 @@ function RequestForm({
           placeholder="Anything the teacher should know?"
         />
       </div>
+      {canPay && (
+        <p className="text-xs text-muted-foreground">Your monthly price is locked for this course. In test mode, the next course auto-starts at its then-current price with the same provider and modality; you can cancel the next course from My requests. Unavailable courses pause without charging.</p>
+      )}
       {canPay && (
         <Button type="submit" className="w-full" disabled={mutation.isPending} onClick={() => (payNext.current = true)}>
           {mutation.isPending && payNext.current ? "Preparing checkout…" : "Enrol & pay"}

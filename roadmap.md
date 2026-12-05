@@ -53,3 +53,11 @@
 - [x] Add missing admin level/modality price editing and reflect saved prices throughout the catalogue
 - [x] Verify parent recommendation links, enrolled exclusion, saved pricing, and administrator-only access
 - [x] Report Stripe synchronization requirements without changing Stripe prices; do not publish
+
+# Test-only Stripe price changes — corrected per-course policy
+- [x] Admin-authorized, retryable test price replacement and immediate new-course pricing; live prices untouched
+- [x] Remove date-based switches; save and protect each enrolled course's price for its whole run
+- [x] Auto-start the next course at its current price, retaining provider/modality/branch; pause without charging for missing sessions or prerequisites
+- [x] Parent next-course cancellation and visible locked course prices
+- [x] Verify signed-in checkout, course-boundary test-clock charge, duplicate prevention, cancellation, unavailable-course pauses, and immutability
+- [x] Restore original test amounts, remove synthetic clock fixtures, stop verification subscriptions, and preserve the existing course's billing date

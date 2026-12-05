@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FamilyPanel } from "@/components/family-panel";
+import { CourseRenewalControls } from "@/components/course-renewal-controls";
 import { supabase } from "@/integrations/supabase/client";
 import { ACCOUNT_TYPES, formatDates, myProfileQuery, type BookingRequest } from "@/lib/marketplace";
 
@@ -79,6 +80,7 @@ function Dashboard() {
             </TabsContent>
           )}
           <TabsContent value="sent">
+            <CourseRenewalControls userId={user.id} />
             <Sent userId={user.id} />
           </TabsContent>
           <TabsContent value="profile">

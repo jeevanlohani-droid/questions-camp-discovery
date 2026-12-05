@@ -1,14 +1,17 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { effectiveMonthlyCents } from "./course-billing";
+import { getStripeEnvironment, paymentsConfigured } from "./stripe";
 
 export type CourseSession = { id: string; course_id: string; format: string; location: string | null; provider: { display_name: string } | null };
 
 export const programPricesQuery = queryOptions({
   queryKey: ["program-prices"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("program_pricing").select("level_number,modality,monthly_cents,months").order("level_number").order("modality").limit(10);
+    const { data, error } = await supabase.from("program_pricing").select("level_number,modality,monthly_cents,months,sandbox_monthly_cents").order("level_number").order("modality").limit(10);
     if (error) throw error;
-    return data ?? [];
+    const environment = paymentsConfigured() ? getStripeEnvironment() : "live";
+    return (data ?? []).map((tier) => ({ ...tier, monthly_cents: effectiveMonthlyCents(tier, environment) }));
   },
 });
 

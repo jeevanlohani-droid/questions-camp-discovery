@@ -3,9 +3,10 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { COMPASS_PRICE_ID, coursePriceId, matchesCoursePrice } from "./pricing";
 import { RETAKE_PRICE_ID, validRetakePrice } from "./compass-retakes";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage, resolveOrCreateCustomer } from "./stripe.server";
+import { progressTestCourse } from "./course-progression.server";
 
 type CheckoutInput =
-  | { kind: "course"; level: number; modality: string; monthlyCents: number; months: number; bookingRequestId: string; userId: string; email?: string | undefined; returnUrl: string; environment: StripeEnv }
+  | { kind: "course"; level: number; modality: string; monthlyCents: number; stripePriceId?: string | null; months: number; bookingRequestId: string; userId: string; email?: string | undefined; returnUrl: string; environment: StripeEnv }
   | { kind: "compass"; userId: string; email?: string | undefined; returnUrl: string; environment: StripeEnv };
 type RetakeInput = { kind: "compass_retake"; studentId: string; respondent: "student" | "parent"; userId: string; email?: string | undefined; returnUrl: string; environment: StripeEnv };
 
@@ -14,14 +15,20 @@ export async function startCheckout(input: CheckoutInput | RetakeInput): Promise
   if (!priceId) return { error: "This course has no online price yet — send a request instead." };
   const months = input.kind === "course" ? input.months : null;
   try {
+    if (input.kind === "course" && input.environment === "sandbox") {
+      const pending = await supabaseAdmin.from("course_price_changes").select("id").eq("level_number", input.level).eq("modality", input.modality).eq("status", "pending").limit(1);
+      if (pending.error) throw pending.error;
+      if (pending.data.length) return { error: "A test price update is being completed. Please request a spot or try checkout again shortly." };
+    }
     const stripe = createStripeClient(input.environment);
-    const prices = await stripe.prices.list({ lookup_keys: [priceId], expand: ["data.product"] });
-    const price = prices.data[0];
+    const price = input.kind === "course" && input.environment === "sandbox" && input.stripePriceId
+      ? await stripe.prices.retrieve(input.stripePriceId, { expand: ["product"] })
+      : (await stripe.prices.list({ lookup_keys: [priceId], expand: ["data.product"] })).data[0];
     if (!price) return { error: "Price not found" };
     if (input.kind === "course" && !matchesCoursePrice(price, input.monthlyCents)) return { error: "The catalogue price has changed and online payment is awaiting a matching Stripe price. Please request a spot and arrange payment with the provider." };
     if (input.kind === "compass_retake" && !validRetakePrice(price, input.environment)) return { error: "The $15 test-mode retake price is not configured correctly." };
     const customer = await resolveOrCreateCustomer(stripe, { email: input.email, userId: input.userId });
-    const metadata: Record<string, string> = { userId: input.userId, kind: input.kind, priceId, ...(months && { months: String(months) }), ...(input.kind === "course" && { bookingRequestId: input.bookingRequestId }), ...(input.kind === "compass_retake" && { studentId: input.studentId, respondent: input.respondent }) };
+    const metadata: Record<string, string> = { userId: input.userId, kind: input.kind, priceId, ...(months && { months: String(months) }), ...(input.kind === "course" && { bookingRequestId: input.bookingRequestId, level: String(input.level), modality: input.modality }), ...(input.kind === "compass_retake" && { studentId: input.studentId, respondent: input.respondent }) };
     const recurring = price.type === "recurring";
     const productName = typeof price.product === "object" && "name" in price.product ? price.product.name : "Curiosity Compass";
     const session = await stripe.checkout.sessions.create({
@@ -39,9 +46,18 @@ export async function startCheckout(input: CheckoutInput | RetakeInput): Promise
     const saved = await supabaseAdmin.from("payments").insert({
       user_id: input.userId, kind: input.kind, price_id: priceId, months, stripe_session_id: session.id, stripe_customer_id: customer,
       booking_request_id: input.kind === "course" ? input.bookingRequestId : null, environment: input.environment,
+      ...(input.kind === "course" && { locked_monthly_cents: price.unit_amount, locked_stripe_price_id: price.id, auto_progression: input.environment === "sandbox" }),
       ...(input.kind === "compass_retake" && { student_record_id: input.studentId, respondent: input.respondent }),
     });
     if (saved.error) { await stripe.checkout.sessions.expire(session.id); throw saved.error; }
+    if (input.kind === "course" && input.environment === "sandbox") {
+      const current = await supabaseAdmin.from("program_pricing").select("sandbox_stripe_price_id,sandbox_monthly_cents").eq("level_number", input.level).eq("modality", input.modality).single();
+      const changing = await supabaseAdmin.from("course_price_changes").select("id").eq("level_number", input.level).eq("modality", input.modality).eq("status", "pending").limit(1);
+      if (current.error || changing.error || changing.data.length || (current.data.sandbox_stripe_price_id && current.data.sandbox_stripe_price_id !== price.id)) {
+        await stripe.checkout.sessions.expire(session.id);
+        return { error: "The current course price was just updated. Please reopen checkout to enrol at the current price, or request a spot." };
+      }
+    }
     return { clientSecret: session.client_secret ?? "" };
   } catch (error) {
     console.error("checkout failed", error);
@@ -63,10 +79,18 @@ export async function handlePaymentEvent(event: { type: string; data: { object: 
         // Course plans run for a fixed number of monthly payments, then stop.
         const stripe = createStripeClient(env);
         const sub = await stripe.subscriptions.retrieve(subscriptionId);
-        const start = sub.items.data[0]?.current_period_start ?? sub.start_date;
+        if (env === "sandbox" && sub.default_payment_method) {
+          const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
+          const methodId = typeof sub.default_payment_method === "string" ? sub.default_payment_method : sub.default_payment_method.id;
+          await stripe.customers.update(customerId, { invoice_settings: { default_payment_method: methodId } });
+        }
+        const start = sub.start_date;
         const end = new Date(start * 1000);
         end.setUTCMonth(end.getUTCMonth() + months);
-        if (!sub.cancel_at) await stripe.subscriptions.update(subscriptionId, { cancel_at: Math.floor(end.getTime() / 1000) - 60 });
+        const courseEnd = sub.cancel_at ?? Math.floor(end.getTime() / 1000) - 60;
+        if (!sub.cancel_at && !sub.schedule) await stripe.subscriptions.update(subscriptionId, { cancel_at: courseEnd, proration_behavior: "none" });
+        const lock = await supabaseAdmin.from("payments").update({ course_end_at: new Date(courseEnd * 1000).toISOString(), locked_monthly_cents: sub.items.data[0]?.price.unit_amount ?? null, locked_stripe_price_id: sub.items.data[0]?.price.id ?? null }).eq("stripe_session_id", o.id).eq("environment", env);
+        if (lock.error) throw lock.error;
       }
       break;
     }
@@ -76,8 +100,23 @@ export async function handlePaymentEvent(event: { type: string; data: { object: 
       break;
     case "customer.subscription.updated":
     case "customer.subscription.deleted": {
-      const status = event.type.endsWith("deleted") ? (o.cancel_at ? "completed" : "canceled") : o.status === "active" ? "paid" : o.status;
-      await supabaseAdmin.from("payments").update({ status, updated_at: now }).eq("stripe_subscription_id", o.id).eq("environment", env);
+      const naturallyFinished = event.type.endsWith("deleted") && o.cancel_at && o.ended_at >= o.cancel_at;
+      const status = event.type.endsWith("deleted") ? (naturallyFinished ? "completed" : "canceled") : o.status === "active" ? "paid" : o.status;
+      const saved = await supabaseAdmin.from("payments").update({ status, updated_at: now }).eq("stripe_subscription_id", o.id).eq("environment", env).select("id");
+      if (saved.error) throw saved.error;
+      if (naturallyFinished && env === "sandbox") for (const payment of saved.data) await progressTestCourse(payment.id);
+      break;
+    }
+    case "invoice.paid": {
+      const subId = o.parent?.subscription_details?.subscription ?? o.subscription;
+      if (subId) {
+        const saved = await supabaseAdmin.from("payments").update({ status: "paid", updated_at: now }).eq("stripe_subscription_id", subId).eq("environment", env).select("booking_request_id,previous_payment_id");
+        if (saved.error) throw saved.error;
+        for (const payment of saved.data) if (payment.previous_payment_id && payment.booking_request_id) {
+          const accepted = await supabaseAdmin.from("booking_requests").update({ status: "accepted" }).eq("id", payment.booking_request_id).eq("status", "pending");
+          if (accepted.error) throw accepted.error;
+        }
+      }
       break;
     }
     case "invoice.payment_failed": {
