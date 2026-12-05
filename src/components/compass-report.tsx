@@ -8,7 +8,7 @@ import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, Responsi
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { davinciChat } from "@/lib/compass.functions";
-import { fmtScore, readScores, strengthAndGrowth, type CompassResult } from "@/lib/compass";
+import { bandFor, fmtScore, readScores, strengthAndGrowth, type CompassResult } from "@/lib/compass";
 
 type Props = { studentId: string; name: string; result: CompassResult; history: CompassResult[]; enrolled: boolean; canRetake: boolean };
 
@@ -31,8 +31,8 @@ export function CompassReport({ studentId, name, result, history, enrolled, canR
           <span className="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground" data-testid="compass-band">{result.band}</span>
         </div>
         <p className="mt-4 max-w-2xl">
-          {name}'s strongest curiosity habit is <strong>{strongest.name}</strong> ({fmtScore(strongest.value)}). The primary growth opportunity is{" "}
-          <strong>{growth.name}</strong> ({fmtScore(growth.value)}) — a habit that grows quickly with the right practice.
+          Right now, {name}'s curiosity shows up most often through <strong>{strongest.name}</strong> ({fmtScore(strongest.value)}). A great place to grow next is{" "}
+          <strong>{growth.name}</strong> ({fmtScore(growth.value)}) — a habit that develops quickly with the right practice. This is a snapshot of how often these habits show up today: the goal is growth, not ranking.
         </p>
       </section>
 
@@ -56,6 +56,7 @@ export function CompassReport({ studentId, name, result, history, enrolled, canR
             <li key={d.key} className="flex justify-between rounded-md bg-muted px-3 py-2 text-sm">
               <span>{d.name}</span>
               <span className="font-semibold">
+                <span className="mr-2 rounded-full bg-card px-2 py-0.5 text-xs font-medium text-primary" data-testid="dimension-band">{bandFor(d.value)}</span>
                 {fmtScore(d.value)}{base && <span className="ml-2 text-primary">{d.value - (base[i]?.value ?? 0) >= 0 ? "+" : ""}{(d.value - (base[i]?.value ?? 0)).toFixed(2)}</span>}
               </span>
             </li>

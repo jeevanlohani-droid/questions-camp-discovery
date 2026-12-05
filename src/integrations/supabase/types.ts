@@ -696,6 +696,7 @@ export type Database = {
         Returns: undefined
       }
       can_read_student: { Args: { _id: string }; Returns: boolean }
+      compass_band: { Args: { _s: number }; Returns: string }
       compass_compute: { Args: { _answers: Json }; Returns: Json }
       has_role: {
         Args: {

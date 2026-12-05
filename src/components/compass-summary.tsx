@@ -17,7 +17,7 @@ export function CompassSummary({ studentId, canTake = false, enrolledOnly = fals
       {latest ? (
         <p className="mt-1 text-sm">Overall {fmtScore(latest.overall_score)} / 4 · {latest.band} · strongest: {strengthAndGrowth(latest).strongest.name}</p>
       ) : (
-        <p className="mt-1 text-sm text-muted-foreground">Discover your curiosity habits in 27 quick questions.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Discover your curiosity habits in 28 quick questions.</p>
       )}
       <div className="mt-3 flex flex-wrap gap-2">
         {latest && <Button asChild size="sm" variant="outline"><Link to="/compass/$resultId" params={{ resultId: latest.id }}>View Compass report</Link></Button>}

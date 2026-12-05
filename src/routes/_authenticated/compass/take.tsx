@@ -5,9 +5,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { supabase } from "@/integrations/supabase/client";
-import { compassStudentQuery, DIMENSIONS, SCALE, type DimensionKey } from "@/lib/compass";
+import { compassStudentQuery, DIMENSIONS, ITEMS, SCALE, type DimensionKey } from "@/lib/compass";
 
-const ITEMS = DIMENSIONS.flatMap((d) => d.questions.map((q, i) => ({ dim: d, q, i })));
 
 export const Route = createFileRoute("/_authenticated/compass/take")({
   validateSearch: (s: Record<string, unknown>): { student: string } => ({ student: typeof s["student"] === "string" ? s["student"] : "" }),
@@ -18,7 +17,7 @@ export const Route = createFileRoute("/_authenticated/compass/take")({
       { title: "Take the Curiosity Compass — QuestionsCamp" },
       { name: "description", content: "A short, kid-friendly curiosity questionnaire." },
       { property: "og:title", content: "Take the Curiosity Compass — QuestionsCamp" },
-      { property: "og:description", content: "27 quick questions across seven curiosity dimensions." },
+      { property: "og:description", content: "28 quick questions across seven curiosity dimensions." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -43,7 +42,8 @@ function Questionnaire({ studentId }: { studentId: string }) {
   const submit = useMutation({
     mutationFn: async () => {
       const payload = {} as Record<DimensionKey, number[]>;
-      ITEMS.forEach((it, idx) => { (payload[it.dim.key] ??= []).push(answers[idx] ?? 0); });
+      for (const d of DIMENSIONS) payload[d.key] = d.questions.map(() => 0);
+      ITEMS.forEach((it, idx) => { payload[it.dim.key][it.i] = answers[idx] ?? 0; });
       const r = await supabase.rpc("submit_compass", { _student_id: studentId, _answers: payload });
       if (r.error) throw r.error;
       return r.data;
@@ -63,7 +63,7 @@ function Questionnaire({ studentId }: { studentId: string }) {
     <div className="mx-auto max-w-2xl px-4 py-10">
       <p className="text-sm font-semibold uppercase tracking-wide text-primary">Curiosity Compass · {data.student.name}</p>
       <Progress className="mt-3" value={((step + (value ? 1 : 0)) / ITEMS.length) * 100} aria-label="Questionnaire progress" />
-      <p className="mt-2 text-sm text-muted-foreground">Question {step + 1} of {ITEMS.length} · {item.dim.name}</p>
+      <p className="mt-2 text-sm text-muted-foreground">Question {step + 1} of {ITEMS.length}</p>
       <h1 className="mt-6 font-display text-3xl font-semibold" data-testid="compass-question">{item.q}</h1>
       <div className="mt-6 grid gap-2 sm:grid-cols-4" role="radiogroup" aria-label="How often?">
         {SCALE.map((label, i) => (

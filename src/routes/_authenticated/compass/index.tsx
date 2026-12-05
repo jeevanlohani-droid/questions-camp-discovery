@@ -27,7 +27,7 @@ function CompassHome() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="flex items-center gap-3 font-display text-4xl font-semibold"><Compass className="size-8 text-primary" />Curiosity Compass</h1>
-      <p className="mt-2 text-muted-foreground">27 quick questions, one per screen. About 5 minutes.</p>
+      <p className="mt-2 text-muted-foreground">28 quick questions, one per screen. About 5 minutes.</p>
       {data.credits > 0 && <p className="mt-4 rounded-md bg-muted p-3 text-sm">You have {data.credits} Curiosity Compass {data.credits === 1 ? "assessment" : "assessments"} ready to use.</p>}
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         {data.students.map((s) => {
