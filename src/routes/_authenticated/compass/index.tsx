@@ -57,7 +57,7 @@ function CompassHome() {
         })}
       </div>
       {!data.students.length && <p className="mt-6">Add a child on your dashboard first.</p>}
-      {data.credits.student <= 0 && <p className="mt-6 text-sm text-muted-foreground">Not enrolled yet? The Curiosity Compass is $25 on its own — <Link to="/listings" className="text-primary underline">buy it on Browse</Link>.</p>}
+      {data.credits.student <= 0 && <p className="mt-6 text-sm text-muted-foreground">Not enrolled yet? The Curiosity Compass is $25 on its own — <Link to="/" className="text-primary underline">buy it with our courses</Link>.</p>}
     </div>
   );
 }

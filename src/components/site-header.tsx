@@ -55,7 +55,7 @@ export function SiteHeader() {
         </Link>
         <nav className="flex flex-wrap items-center gap-1 sm:gap-2">
           <Button variant="ghost" size="sm" asChild>
-            <Link to="/listings">Browse</Link>
+            <Link to="/">Courses</Link>
           </Button>
           {user ? (
             <>

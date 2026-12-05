@@ -192,7 +192,7 @@ function Sent({ userId }: { userId: string }) {
     return (
       <Empty>
         You haven't requested anything yet.{" "}
-        <Link to="/listings" className="text-primary underline">
+        <Link to="/" className="text-primary underline">
           Browse classes & camps
         </Link>
         .

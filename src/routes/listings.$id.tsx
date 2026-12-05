@@ -57,7 +57,7 @@ export const Route = createFileRoute("/listings/$id")({
       <h1 className="text-3xl font-semibold">Listing not found</h1>
       <p className="mt-2 text-muted-foreground">It may have been closed or removed.</p>
       <Button asChild className="mt-4">
-        <Link to="/listings">Browse listings</Link>
+        <Link to="/">Browse courses</Link>
       </Button>
     </div>
   ),

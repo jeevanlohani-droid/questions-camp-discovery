@@ -130,7 +130,7 @@ function ConversionPlugs({ studentId, name, growthName, courseSlug }: { studentI
       <section className="rounded-xl border border-dashed border-primary bg-card p-6">
         <h2 className="font-display text-xl font-semibold">This is a snapshot</h2>
         <p className="mt-2 text-muted-foreground">Enrolled kids re-take the Compass and watch their curiosity grow, level by level.</p>
-        <Button asChild variant="outline" className="mt-4"><Link to="/listings">See courses</Link></Button>
+        <Button asChild variant="outline" className="mt-4"><Link to="/">See courses</Link></Button>
       </section>
     </div>
   );

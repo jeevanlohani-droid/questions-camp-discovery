@@ -59,6 +59,11 @@
 - [x] Use each course's own photo on catalogue, recommendation, and listing views
 - [x] Verify image uniqueness, course matching, and desktop/mobile presentation; do not publish
 
+# Single landing and course catalogue page
+- [x] Combine the branded opening page, search, full program ladder, and assessments at /
+- [x] Redirect the old /listings catalogue while preserving course detail URLs and saved searches
+- [x] Update internal course links and verify landing, search, enrolment navigation, and mobile layout; do not publish
+
 # Test-only Stripe price changes — corrected per-course policy
 - [x] Admin-authorized, retryable test price replacement and immediate new-course pricing; live prices untouched
 - [x] Remove date-based switches; save and protect each enrolled course's price for its whole run
