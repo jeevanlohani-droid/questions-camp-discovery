@@ -170,8 +170,10 @@ export type Database = {
           entitlement: string
           id: string
           info: NonNullable<Json>
+          is_paid_retake: boolean
           overall: number
           overall_score: number | null
+          payment_id: string | null
           percentile: number | null
           respondent: string
           scores: NonNullable<Json>
@@ -186,8 +188,10 @@ export type Database = {
           entitlement: string
           id?: string
           info?: NonNullable<Json>
+          is_paid_retake?: boolean
           overall: number
           overall_score?: number | null
+          payment_id?: string | null
           percentile?: number | null
           respondent?: string
           scores: NonNullable<Json>
@@ -201,8 +205,10 @@ export type Database = {
           entitlement?: string
           id?: string
           info?: NonNullable<Json>
+          is_paid_retake?: boolean
           overall?: number
           overall_score?: number | null
+          payment_id?: string | null
           percentile?: number | null
           respondent?: string
           scores?: NonNullable<Json>
@@ -210,6 +216,13 @@ export type Database = {
           taken_by?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "compass_results_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "compass_results_student_record_id_fkey"
             columns: ["student_record_id"]
@@ -453,6 +466,62 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          phase: string
+          read_at: string | null
+          result_id: string
+          student_record_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          phase: string
+          read_at?: string | null
+          result_id: string
+          student_record_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          phase?: string
+          read_at?: string | null
+          result_id?: string
+          student_record_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_result_id_fkey"
+            columns: ["result_id"]
+            isOneToOne: false
+            referencedRelation: "compass_results"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payments: {
         Row: {
           booking_request_id: string | null
@@ -462,10 +531,12 @@ export type Database = {
           kind: string
           months: number | null
           price_id: string
+          respondent: string | null
           status: string
           stripe_customer_id: string | null
           stripe_session_id: string
           stripe_subscription_id: string | null
+          student_record_id: string | null
           updated_at: string
           user_id: string
         }
@@ -478,10 +549,12 @@ export type Database = {
           kind: string
           months?: number | null
           price_id: string
+          respondent?: string | null
           status?: string
           stripe_customer_id?: string | null
           stripe_session_id: string
           stripe_subscription_id?: string | null
+          student_record_id?: string | null
           updated_at?: string
           user_id: string
         }
@@ -493,10 +566,12 @@ export type Database = {
           kind?: string
           months?: number | null
           price_id?: string
+          respondent?: string | null
           status?: string
           stripe_customer_id?: string | null
           stripe_session_id?: string
           stripe_subscription_id?: string | null
+          student_record_id?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -506,6 +581,13 @@ export type Database = {
             columns: ["booking_request_id"]
             isOneToOne: false
             referencedRelation: "booking_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
             referencedColumns: ["id"]
           },
           {
@@ -702,8 +784,18 @@ export type Database = {
         Returns: undefined
       }
       can_read_student: { Args: { _id: string }; Returns: boolean }
+      compass_access: {
+        Args: { _respondent?: string; _student_id: string }
+        Returns: Json
+      }
+      compass_access_list: { Args: Record<PropertyKey, never>; Returns: Json }
       compass_band: { Args: { _s: number }; Returns: string }
       compass_compute: { Args: { _answers: Json }; Returns: Json }
+      compass_next_date: { Args: { _last: string }; Returns: string }
+      compass_refresh_notifications: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
