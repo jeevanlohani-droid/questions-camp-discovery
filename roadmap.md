@@ -54,6 +54,11 @@
 - [x] Verify parent recommendation links, enrolled exclusion, saved pricing, and administrator-only access
 - [x] Report Stripe synchronization requirements without changing Stripe prices; do not publish
 
+# Course-specific listing photography
+- [x] Create 15 distinct warm learning photos matched to the fixed course titles
+- [x] Use each course's own photo on catalogue, recommendation, and listing views
+- [x] Verify image uniqueness, course matching, and desktop/mobile presentation; do not publish
+
 # Test-only Stripe price changes — corrected per-course policy
 - [x] Admin-authorized, retryable test price replacement and immediate new-course pricing; live prices untouched
 - [x] Remove date-based switches; save and protect each enrolled course's price for its whole run

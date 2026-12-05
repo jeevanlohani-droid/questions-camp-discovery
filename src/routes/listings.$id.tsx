@@ -15,6 +15,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { EmbeddedCheckoutPanel } from "@/components/embedded-checkout";
 import { createCourseCheckout } from "@/lib/payments.functions";
 import { coursePriceId, storedCourseTier } from "@/lib/pricing";
+import { courseArtwork } from "@/lib/brand";
 import { programPricesQuery } from "@/lib/course-catalogue";
 import { getStripeEnvironment, paymentsConfigured } from "@/lib/stripe";
 import {
@@ -70,9 +71,11 @@ function ListingPage() {
   const { data: prices } = useSuspenseQuery(programPricesQuery);
   if (!l) return null;
   const tier = l.course ? storedCourseTier(prices, l.course.level_number, l.format) : null;
+  const artwork = courseArtwork(l.course);
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 lg:grid-cols-[1fr_380px]">
       <article>
+        <img src={artwork.src} alt={artwork.alt} className="mb-6 aspect-[2/1] w-full rounded-xl object-cover" />
         <div className="flex flex-wrap gap-2">
           <Badge variant="secondary">{labelFor(CATEGORIES, l.category)}</Badge>
           <Badge variant="outline">{labelFor(FORMATS, l.format)}</Badge>

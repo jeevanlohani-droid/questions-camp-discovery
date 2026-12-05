@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { MapPin, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { courseImage } from "@/lib/brand";
+import { courseArtwork } from "@/lib/brand";
 import { courseAvailable, storedCourseTier, monthlyPrice, type Modality } from "@/lib/pricing";
 import { programPricesQuery, type CourseSession } from "@/lib/course-catalogue";
 import type { Course } from "@/lib/program";
@@ -17,11 +17,12 @@ export function ProgramCourseCard({ course, sessions, recommendation }: { course
   const tier = storedCourseTier(prices, course.level_number, modality);
   const available = courseAvailable(course.level_number, course.position, modality, offered.length > 0);
   const popular = course.level_number === 1 && course.position === 1;
+  const artwork = courseArtwork(course);
   return (
     <article className={`flex flex-col overflow-hidden rounded-lg border bg-card ${popular ? "border-accent ring-1 ring-accent" : "border-border"}`}>
       {popular && <p className="flex min-h-8 items-center justify-center gap-1 bg-accent px-2 py-1 text-center text-xs font-bold text-accent-foreground"><Sparkles className="h-3 w-3" aria-hidden />START HERE · MOST POPULAR</p>}
       <div className="relative">
-        <img src={courseImage(course.level_number, modality)} alt={modality === "online" ? "A child exploring ideas from home" : "Curious children sharing ideas in class"} className="aspect-[2/1] w-full object-cover" loading="lazy" />
+        <img src={artwork.src} alt={artwork.alt} className="aspect-[2/1] w-full object-cover" loading="lazy" />
         {!available && <span className="absolute right-3 top-3 rounded bg-card px-2 py-1 text-xs font-semibold text-muted-foreground">Coming Soon</span>}
       </div>
       <div className="flex flex-1 flex-col p-5">

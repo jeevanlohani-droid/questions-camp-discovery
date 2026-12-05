@@ -1,17 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, MapPin, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { courseImage } from "@/lib/brand";
+import { courseArtwork } from "@/lib/brand";
 import { CATEGORIES, FORMATS, formatAges, formatDates, formatPrice, labelFor, type ListingWithProvider } from "@/lib/marketplace";
 
 export function ListingCard({ listing }: { listing: ListingWithProvider }) {
+  const artwork = courseArtwork(listing.course);
   return (
     <Link
       to="/listings/$id"
       params={{ id: listing.id }}
       className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition hover:-translate-y-0.5 hover:border-primary/40"
     >
-      <img src={courseImage(1, listing.format)} alt="Curious children learning together" className="aspect-[2/1] w-full object-cover" loading="lazy" />
+      <img src={artwork.src} alt={artwork.alt} className="aspect-[2/1] w-full object-cover" loading="lazy" />
       <div className="flex flex-1 flex-col p-5">
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant="secondary">{labelFor(CATEGORIES, listing.category)}</Badge>
