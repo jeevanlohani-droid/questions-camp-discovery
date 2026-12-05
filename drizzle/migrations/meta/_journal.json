@@ -113,6 +113,13 @@
       "when": 1796499921174,
       "tag": "0015_compass_private_empirical_norms",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796501369958,
+      "tag": "0016_admin_program_price_editing",
+      "breakpoints": true
     }
   ]
 }

@@ -1,17 +1,20 @@
 import { useState } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { MapPin, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { courseImage } from "@/lib/brand";
-import { courseAvailable, courseTier, monthlyPrice, type Modality } from "@/lib/pricing";
+import { courseAvailable, storedCourseTier, monthlyPrice, type Modality } from "@/lib/pricing";
+import { programPricesQuery, type CourseSession } from "@/lib/course-catalogue";
 import type { Course } from "@/lib/program";
 
-export type CourseSession = { id: string; course_id: string; format: string; location: string | null; provider: { display_name: string } | null };
+export type { CourseSession } from "@/lib/course-catalogue";
 
-export function ProgramCourseCard({ course, sessions }: { course: Course; sessions: CourseSession[] }) {
+export function ProgramCourseCard({ course, sessions, recommendation }: { course: Course; sessions: CourseSession[]; recommendation?: { childName: string; studentId: string; copy: string; prerequisiteLevel: number | null } }) {
+  const { data: prices } = useSuspenseQuery(programPricesQuery);
   const [modality, setModality] = useState<Modality>(sessions.some((s) => s.format === "in_person") ? "in_person" : "online");
   const offered = sessions.filter((s) => s.format === modality);
-  const tier = courseTier(course.level_number, modality);
+  const tier = storedCourseTier(prices, course.level_number, modality);
   const available = courseAvailable(course.level_number, course.position, modality, offered.length > 0);
   const popular = course.level_number === 1 && course.position === 1;
   return (
@@ -26,7 +29,8 @@ export function ProgramCourseCard({ course, sessions }: { course: Course; sessio
           <h3 className="text-xl font-semibold leading-snug">{course.title}</h3>
           <span className={`level-badge level-tone-${course.level_number}`}>L{course.level_number}</span>
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{course.summary}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{recommendation?.copy ?? course.summary}</p>
+        {recommendation?.prerequisiteLevel != null && <p className="mt-2 text-xs font-semibold text-primary">Complete Level {recommendation.prerequisiteLevel} before enrolling in Level {course.level_number}.</p>}
         <div className="mt-4 flex gap-1" role="group" aria-label={`${course.title} modality`}>
           {(["online", "in_person"] as const).map((mode) => <Button key={mode} variant={modality === mode ? "default" : "outline"} size="sm" aria-pressed={modality === mode} onClick={() => setModality(mode)} className="h-7 px-2 text-xs">{mode === "online" ? "Virtual" : "In-Person"}</Button>)}
         </div>
@@ -37,7 +41,7 @@ export function ProgramCourseCard({ course, sessions }: { course: Course; sessio
         </div>
         <p className="mt-auto pt-5 text-sm font-semibold text-foreground">{tier ? monthlyPrice(tier.monthlyCents, tier.months) : "Contact us for pricing"}</p>
         <div className="mt-3 space-y-2">
-          {offered.length ? offered.map((s) => <Button key={s.id} asChild className="w-full"><Link to="/listings/$id" params={{ id: s.id }}>{offered.length > 1 ? s.provider?.display_name || "View session" : "View Course"}</Link></Button>) : <Button className="w-full" disabled>Available Soon</Button>}
+          {recommendation?.prerequisiteLevel != null ? <Button className="w-full" disabled>Enrol {recommendation.childName}</Button> : offered.length ? offered.map((s) => <Button key={s.id} asChild className="w-full"><Link to="/listings/$id" params={{ id: s.id }} search={recommendation ? { child: recommendation.studentId } : {}}>{recommendation ? `Enrol ${recommendation.childName}` : offered.length > 1 ? s.provider?.display_name || "View session" : "View Course"}</Link></Button>) : <Button className="w-full" disabled>{recommendation ? `Enrol ${recommendation.childName} · Coming Soon` : "Available Soon"}</Button>}
         </div>
       </div>
     </article>

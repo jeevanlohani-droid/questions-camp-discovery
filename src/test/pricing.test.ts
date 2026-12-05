@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMPASS_PRICE_CENTS, courseTier, courseAvailable, coursePriceId } from "@/lib/pricing";
+import { COMPASS_PRICE_CENTS, courseTier, courseAvailable, coursePriceId, storedCourseTier, monthlyCentsFromInput, matchesCoursePrice } from "@/lib/pricing";
 
 describe("official course pricing", () => {
   it("charges virtual L1 $80 monthly for 3 months", () => expect(courseTier(1, "online")).toEqual({ monthlyCents: 8000, months: 3 }));
@@ -22,4 +22,25 @@ describe("checkout price selection", () => {
   it("bills virtual L2–L5 at the $90 price", () => expect(coursePriceId(4, "online")).toBe("course_virtual_monthly"));
   it("bills in-person at the $120 price", () => expect(coursePriceId(1, "in_person")).toBe("course_in_person_monthly"));
   it("falls back to a request for hybrid", () => expect(coursePriceId(2, "hybrid")).toBeNull());
+});
+
+describe("editable catalogue tiers", () => {
+  it("uses the saved level/modality amount rather than seeded defaults", () => {
+    expect(storedCourseTier([{ level_number: 1, modality: "online", monthly_cents: 8500, months: 3 }], 1, "online")).toEqual({ monthlyCents: 8500, months: 3 });
+  });
+  it("leaves an absent tier unpriced instead of inventing an amount", () => {
+    expect(storedCourseTier([], 1, "online")).toBeNull();
+  });
+  it("converts dollar input to exact integer cents", () => {
+    expect(monthlyCentsFromInput("85.25")).toBe(8525);
+  });
+  it("rejects invalid, nonpositive, or fractional-cent prices", () => {
+    for (const value of ["0", "-1", "1.001", "", "NaN"]) expect(() => monthlyCentsFromInput(value)).toThrow();
+  });
+  it("refuses the unchanged $80 Stripe amount when the saved tier is $85", () => {
+    expect(matchesCoursePrice({ active: true, currency: "usd", unit_amount: 8000, recurring: { interval: "month", interval_count: 1 } }, 8500)).toBe(false);
+  });
+  it("allows matching active monthly USD Stripe prices", () => {
+    expect(matchesCoursePrice({ active: true, currency: "usd", unit_amount: 8000, recurring: { interval: "month", interval_count: 1 } }, 8000)).toBe(true);
+  });
 });

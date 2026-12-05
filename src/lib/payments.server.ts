@@ -1,23 +1,24 @@
 import type Stripe from "stripe";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { COMPASS_PRICE_ID, coursePriceId, courseTier } from "./pricing";
+import { COMPASS_PRICE_ID, coursePriceId, matchesCoursePrice } from "./pricing";
 import { RETAKE_PRICE_ID, validRetakePrice } from "./compass-retakes";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage, resolveOrCreateCustomer } from "./stripe.server";
 
 type CheckoutInput =
-  | { kind: "course"; level: number; modality: string; bookingRequestId: string; userId: string; email?: string | undefined; returnUrl: string; environment: StripeEnv }
+  | { kind: "course"; level: number; modality: string; monthlyCents: number; months: number; bookingRequestId: string; userId: string; email?: string | undefined; returnUrl: string; environment: StripeEnv }
   | { kind: "compass"; userId: string; email?: string | undefined; returnUrl: string; environment: StripeEnv };
 type RetakeInput = { kind: "compass_retake"; studentId: string; respondent: "student" | "parent"; userId: string; email?: string | undefined; returnUrl: string; environment: StripeEnv };
 
 export async function startCheckout(input: CheckoutInput | RetakeInput): Promise<{ clientSecret: string } | { error: string }> {
   const priceId = input.kind === "course" ? coursePriceId(input.level, input.modality) : input.kind === "compass_retake" ? RETAKE_PRICE_ID : COMPASS_PRICE_ID;
   if (!priceId) return { error: "This course has no online price yet — send a request instead." };
-  const months = input.kind === "course" ? courseTier(input.level, input.modality)?.months ?? null : null;
+  const months = input.kind === "course" ? input.months : null;
   try {
     const stripe = createStripeClient(input.environment);
     const prices = await stripe.prices.list({ lookup_keys: [priceId], expand: ["data.product"] });
     const price = prices.data[0];
     if (!price) return { error: "Price not found" };
+    if (input.kind === "course" && !matchesCoursePrice(price, input.monthlyCents)) return { error: "The catalogue price has changed and online payment is awaiting a matching Stripe price. Please request a spot and arrange payment with the provider." };
     if (input.kind === "compass_retake" && !validRetakePrice(price, input.environment)) return { error: "The $15 test-mode retake price is not configured correctly." };
     const customer = await resolveOrCreateCustomer(stripe, { email: input.email, userId: input.userId });
     const metadata: Record<string, string> = { userId: input.userId, kind: input.kind, priceId, ...(months && { months: String(months) }), ...(input.kind === "course" && { bookingRequestId: input.bookingRequestId }), ...(input.kind === "compass_retake" && { studentId: input.studentId, respondent: input.respondent }) };

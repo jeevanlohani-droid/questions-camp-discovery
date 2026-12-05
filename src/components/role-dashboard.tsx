@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { roleDataQuery, type Role } from "@/lib/role-data";
 import { computeJourney, ladderQuery } from "@/lib/program";
+import { CoursePriceEditor } from "@/components/course-price-editor";
 
 type Data = {
   listings: Tables<"listings">[];
@@ -585,10 +586,11 @@ function CourseManagement() {
   const save = useSave();
   return (
     <div className="space-y-3">
+      <p className="text-sm text-muted-foreground">Monthly prices are shared by level and modality. Saving updates catalogue and session prices, not Stripe prices or existing subscriptions. Online payment pauses if the Stripe amount does not match.</p>
       {data.courses.map((c) => (
+        <article key={c.id} className="rounded-lg border border-border bg-card p-4">
         <form
-          key={c.id}
-          className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card p-4"
+          className="flex flex-wrap items-center gap-3"
           onSubmit={(e) => {
             e.preventDefault();
             const f = new FormData(e.currentTarget);
@@ -620,6 +622,8 @@ function CourseManagement() {
             Save course
           </Button>
         </form>
+        <CoursePriceEditor level={c.level_number} courseName={c.title} />
+        </article>
       ))}
     </div>
   );

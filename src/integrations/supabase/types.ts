@@ -775,6 +775,14 @@ export type Database = {
     }
     Functions: {
       add_center_teacher: { Args: { _email: string }; Returns: undefined }
+      admin_set_program_price: {
+        Args: {
+          _level_number: number
+          _modality: string
+          _monthly_cents: number
+        }
+        Returns: undefined
+      }
       admin_set_role: {
         Args: {
           _enabled: boolean

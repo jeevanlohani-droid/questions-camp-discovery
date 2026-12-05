@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ladderQuery } from "@/lib/program";
-import { courseTier, monthlyPrice } from "@/lib/pricing";
+import { storedCourseTier, monthlyPrice } from "@/lib/pricing";
+import { programPricesQuery } from "@/lib/course-catalogue";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,10 +19,11 @@ export function ListingForm({ initial, submitting, onSubmit, submitLabel }: {
 }) {
   const [error, setError] = useState<string | null>(null);
   const { data: ladder } = useQuery(ladderQuery);
+  const { data: prices } = useQuery(programPricesQuery);
   const [courseId, setCourseId] = useState(initial?.course_id ?? "");
   const [format, setFormat] = useState(initial?.format ?? "in_person");
   const selectedCourse = ladder?.courses.find((c) => c.id === courseId);
-  const tier = selectedCourse ? courseTier(selectedCourse.level_number, format) : null;
+  const tier = selectedCourse ? storedCourseTier(prices ?? [], selectedCourse.level_number, format) : null;
 
   function handle(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

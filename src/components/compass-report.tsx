@@ -17,6 +17,10 @@ import { ParentChildPicker, ParentProfile, TeacherClassReport } from "./compass-
 import { reportNormsQuery } from "@/lib/compass-reports";
 import { TEMPLATE_DIMENSIONS } from "@/lib/compass-template";
 import { DIMENSION_TONE } from "@/lib/compass-reports";
+import { compassRecommendations } from "@/lib/compass-recommendations";
+import { courseSessionsQuery } from "@/lib/course-catalogue";
+import { studentJourneyQuery } from "@/lib/role-data";
+import { ProgramCourseCard } from "@/components/program-course-card";
 
 export type Audience = "student" | "parent" | "teacher";
 
@@ -53,7 +57,7 @@ export function CompassReport({ studentId, name, result, history: all, enrolled,
           <DaVinci studentId={studentId} respondent={respondent} />
         </>
       ) : (
-        <ConversionPlugs growthName={growth.name} courseSlug={growth.courseSlug} />
+        <ConversionPlugs studentId={studentId} name={name} growthName={growth.name} courseSlug={growth.courseSlug} />
       )}
       {canRetake && <div className="mt-6"><CompassRetakeControl studentId={studentId} respondent={respondent} access={access} /></div>}
     </div></div>
@@ -103,15 +107,17 @@ function DaVinci({ studentId, respondent }: { studentId: string; respondent: "st
   );
 }
 
-function ConversionPlugs({ growthName, courseSlug }: { growthName: string; courseSlug: string }) {
+function ConversionPlugs({ studentId, name, growthName, courseSlug }: { studentId: string; name: string; growthName: string; courseSlug: string }) {
   const ladder = useSuspenseQuery(ladderQuery);
-  const title = ladder.data.courses.find((c) => c.slug === courseSlug)?.title ?? "Our matching course";
+  const { data: sessions } = useSuspenseQuery(courseSessionsQuery);
+  const { data: journey } = useSuspenseQuery(studentJourneyQuery(studentId));
+  const recommendations = compassRecommendations(ladder.data.levels, ladder.data.courses, new Set(journey.completed), courseSlug, new Set(sessions.map((s) => s.course_id)));
   return (
     <div className="mt-6 grid gap-5 md:grid-cols-2" data-testid="conversion-plugs">
-      <section className="rounded-xl bg-hero p-6 text-hero-foreground md:col-span-2">
-        <h2 className="font-display text-2xl font-semibold">Your biggest growth area is {growthName}</h2>
-        <p className="mt-2"><strong>{title}</strong> is built to grow exactly that — through hands-on questions, projects and guided reflection.</p>
-        <Button asChild className="mt-4 bg-accent text-accent-foreground hover:bg-accent/90"><Link to="/listings">Enrol in {title}</Link></Button>
+      <section className="md:col-span-2" data-testid="compass-course-recommendations">
+        <h2 className="font-display text-2xl font-semibold">Help {name} grow their curiosity</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{growthName} is a growth opportunity in this snapshot. Explore a course that supports it, alongside the next step on {name}'s journey.</p>
+        <div className="mt-5 grid items-stretch gap-5 sm:grid-cols-2">{recommendations.map((r) => <div key={r.course.id} className="flex flex-col gap-2" data-testid="compass-recommended-course"><p className="text-xs font-semibold text-primary">{r.kind === "growth" ? "Matched to the growth area" : "Next step on the ladder"}</p><ProgramCourseCard course={r.course} sessions={sessions.filter((s) => s.course_id === r.course.id)} recommendation={{ childName: name, studentId, prerequisiteLevel: r.prerequisiteLevel, copy: r.kind === "growth" ? `Help ${name} grow their curiosity — ${r.course.title} is built to support ${growthName}, through practice and exploration.` : `${r.course.title} is a welcoming next step for ${name}, building curiosity one course at a time.` }} /></div>)}</div>
       </section>
       <section className="compass-card p-6">
         <h2 className="font-display text-xl font-semibold">What you'd unlock by enrolling</h2>

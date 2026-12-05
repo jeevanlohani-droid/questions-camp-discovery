@@ -1,30 +1,19 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { CompassBuy } from "@/components/compass-buy";
-import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { ladderQuery } from "@/lib/program";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { ProgramCourseCard, type CourseSession } from "@/components/program-course-card";
+import { ProgramCourseCard } from "@/components/program-course-card";
 import { brandImages } from "@/lib/brand";
 import { COMPASS_PRICE_CENTS } from "@/lib/pricing";
-
-const sessionsQuery = queryOptions({
-  queryKey: ["listings", "by-course"],
-  queryFn: async () => {
-    const { data, error } = await supabase.from("listings")
-      .select("id, course_id, format, location, provider:profiles!listings_provider_id_fkey(display_name)")
-      .eq("status", "published").not("course_id", "is", null).order("start_date", { ascending: true, nullsFirst: false }).limit(200);
-    if (error) throw error;
-    return (data ?? []) as unknown as CourseSession[];
-  },
-});
+import { courseSessionsQuery, programPricesQuery } from "@/lib/course-catalogue";
 
 export const Route = createFileRoute("/listings/")({
   validateSearch: (search: Record<string, unknown>): { q?: string } => typeof search["q"] === "string" && search["q"] ? { q: search["q"] } : {},
-  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(ladderQuery), context.queryClient.ensureQueryData(sessionsQuery)]),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(ladderQuery), context.queryClient.ensureQueryData(courseSessionsQuery), context.queryClient.ensureQueryData(programPricesQuery)]),
   head: () => ({
     meta: [
       { title: "The Program Ladder — QuestionsCamp Marketplace" },
@@ -42,7 +31,7 @@ export const Route = createFileRoute("/listings/")({
 
 function Browse() {
   const { data: { levels, courses } } = useSuspenseQuery(ladderQuery);
-  const { data: sessions } = useSuspenseQuery(sessionsQuery);
+  const { data: sessions } = useSuspenseQuery(courseSessionsQuery);
   const [search, setSearch] = useState(Route.useSearch().q ?? "");
   const [center, setCenter] = useState("");
   const visible = courses.filter((c) => (!search || `${c.title} ${c.summary}`.toLowerCase().includes(search.toLowerCase())) && (!center || sessions.some((s) => s.course_id === c.id && s.provider?.display_name === center)));

@@ -29,6 +29,7 @@ import {
 } from "@/lib/marketplace";
 
 export const Route = createFileRoute("/listings/$id")({
+  validateSearch: (search: Record<string, unknown>): { child?: string } => typeof search["child"] === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(search["child"]) ? { child: search["child"] } : {},
   loader: async ({ context, params }) => {
     const l = await context.queryClient.ensureQueryData(listingQuery(params.id));
     if (!l) throw notFound();
@@ -63,6 +64,7 @@ export const Route = createFileRoute("/listings/$id")({
 
 function ListingPage() {
   const { id } = Route.useParams();
+  const { child } = Route.useSearch();
   const { data: l } = useSuspenseQuery(listingQuery(id));
   if (!l) return null;
   return (
@@ -110,6 +112,7 @@ function ListingPage() {
               providerId={l.provider_id}
               open={l.status === "published"}
               payable={!!l.course && !!coursePriceId(l.course.level_number, l.format)}
+              selectedChildId={child}
             />
           </ClientOnly>
         </div>
@@ -135,11 +138,13 @@ function RequestForm({
   providerId,
   open,
   payable,
+  selectedChildId,
 }: {
   listingId: string;
   providerId: string;
   open: boolean;
   payable: boolean;
+  selectedChildId?: string | undefined;
 }) {
   const canPay = payable && paymentsConfigured();
   const startCheckout = useServerFn(createCourseCheckout);
@@ -147,6 +152,8 @@ function RequestForm({
   const payNext = useRef(false);
   const { data: user, isPending } = useQuery(authUserQuery);
   const children = useQuery({ ...studentsQuery(user?.id ?? "", true), enabled: !!user });
+  const [childId, setChildId] = useState(selectedChildId ?? "");
+  const selectedChild = children.data?.find((s) => s.id === childId);
   const qc = useQueryClient();
   const [sent, setSent] = useState(false);
   const mutation = useMutation({
@@ -248,6 +255,8 @@ function RequestForm({
           <select
             id="student_record_id"
             name="student_record_id"
+            value={childId}
+            onChange={(e) => setChildId(e.target.value)}
             className="h-9 w-full rounded-md border border-input bg-card px-3"
           >
             <option value="">Add a new child below</option>
@@ -261,11 +270,11 @@ function RequestForm({
       )}
       <div className="space-y-1.5">
         <Label htmlFor="child_name">Child's first name</Label>
-        <Input id="child_name" name="child_name" maxLength={80} />
+        <Input key={`name-${selectedChild?.id ?? "new"}`} id="child_name" name="child_name" maxLength={80} defaultValue={selectedChild?.name ?? ""} />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="child_age">Child's age</Label>
-        <Input id="child_age" name="child_age" type="number" min={0} max={99} />
+        <Input key={`age-${selectedChild?.id ?? "new"}`} id="child_age" name="child_age" type="number" min={0} max={99} defaultValue={selectedChild?.age ?? ""} />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="contact_email">Contact email</Label>

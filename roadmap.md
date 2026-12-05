@@ -47,3 +47,9 @@
 - [x] Remove the second-child column and placeholder; use a child-specific title and full-width radar, strengths, and growth areas
 - [x] Add a saved-child picker while preserving report versions and existing tier controls
 - [x] Verify switching children and desktop/mobile reports; do not publish
+
+# Standalone recommendations and admin pricing
+- [x] Show two real course cards on standalone Compass reports, growth match first and ladder-safe next step second
+- [x] Add missing admin level/modality price editing and reflect saved prices throughout the catalogue
+- [x] Verify parent recommendation links, enrolled exclusion, saved pricing, and administrator-only access
+- [x] Report Stripe synchronization requirements without changing Stripe prices; do not publish
