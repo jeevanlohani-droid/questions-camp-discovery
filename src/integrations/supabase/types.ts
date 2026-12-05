@@ -169,9 +169,11 @@ export type Database = {
           created_at: string
           entitlement: string
           id: string
+          info: NonNullable<Json>
           overall: number
           overall_score: number | null
           percentile: number | null
+          respondent: string
           scores: NonNullable<Json>
           student_record_id: string
           taken_by: string | null
@@ -183,9 +185,11 @@ export type Database = {
           created_at?: string
           entitlement: string
           id?: string
+          info?: NonNullable<Json>
           overall: number
           overall_score?: number | null
           percentile?: number | null
+          respondent?: string
           scores: NonNullable<Json>
           student_record_id: string
           taken_by?: string | null
@@ -196,9 +200,11 @@ export type Database = {
           created_at?: string
           entitlement?: string
           id?: string
+          info?: NonNullable<Json>
           overall?: number
           overall_score?: number | null
           percentile?: number | null
+          respondent?: string
           scores?: NonNullable<Json>
           student_record_id?: string
           taken_by?: string | null
@@ -712,7 +718,12 @@ export type Database = {
       remove_center_teacher: { Args: { _id: string }; Returns: undefined }
       start_my_journey: { Args: Record<PropertyKey, never>; Returns: string }
       submit_compass: {
-        Args: { _answers: Json; _student_id: string }
+        Args: {
+          _answers: Json
+          _info?: Json
+          _respondent?: string
+          _student_id: string
+        }
         Returns: string
       }
     }

@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { CompassReport } from "@/components/compass-report";
 import { supabase } from "@/integrations/supabase/client";
-import { compassStudentQuery } from "@/lib/compass";
+import { asRespondent, compassStudentQuery } from "@/lib/compass";
 import { ladderQuery } from "@/lib/program";
 
 const resultQuery = (id: string) =>
@@ -44,6 +44,9 @@ function ReportPage() {
   const { data } = useSuspenseQuery(compassStudentQuery(r.student_record_id));
   const result = data.results.find((x) => x.id === resultId);
   if (!data.student || !result) return <p className="p-10">This report isn't available to your account.</p>;
-  const own = data.student.parent_id === user.id || data.student.user_id === user.id;
-  return <CompassReport studentId={data.student.id} name={data.student.name} result={result} history={data.results} enrolled={data.enrolled} canRetake={own} />;
+  const audience = data.student.parent_id === user.id ? "parent" : data.student.user_id === user.id ? "student" : "teacher";
+  const resp = asRespondent(result.respondent);
+  const canRetake = resp === "parent" ? audience === "parent" : audience !== "teacher";
+  const other = [...data.results].reverse().find((x) => asRespondent(x.respondent) !== resp);
+  return <CompassReport studentId={data.student.id} name={data.student.name} result={result} history={data.results} enrolled={data.enrolled} canRetake={canRetake} audience={audience} other={other} />;
 }

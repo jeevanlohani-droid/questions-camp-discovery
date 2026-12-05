@@ -21,3 +21,12 @@ describe("Curiosity Compass v9.0 scoring", () => {
   });
   it("rejects answers outside 1–4", () => expect(() => scoreCompass({ ...all(3), tools: [5, 3, 3, 3] })).toThrow());
 });
+import { itemsFor, PARENT_QUESTIONS } from "@/lib/compass";
+describe("Curiosity Compass parent version", () => {
+  it("has 4 parent items per dimension in the same mixed order", () => {
+    expect(Object.values(PARENT_QUESTIONS).map((q) => q.length)).toEqual([4, 4, 4, 4, 4, 4, 4]);
+    const p = itemsFor("parent"), s = itemsFor("student");
+    expect(p.map((x) => [x.num, x.dim.key, x.i])).toEqual(s.map((x) => [x.num, x.dim.key, x.i]));
+    expect(p[0]!.q).toBe("My child explored a topic, object, or idea simply because it interested them.");
+  });
+});

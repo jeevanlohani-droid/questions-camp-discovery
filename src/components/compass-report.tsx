@@ -8,12 +8,16 @@ import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, Responsi
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { davinciChat } from "@/lib/compass.functions";
-import { bandFor, fmtScore, readScores, strengthAndGrowth, type CompassResult } from "@/lib/compass";
+import { asRespondent, bandFor, fmtScore, GUIDANCE, readScores, strengthAndGrowth, strengthsAndGrowth, VERSION_LABEL, type CompassResult } from "@/lib/compass";
 
-type Props = { studentId: string; name: string; result: CompassResult; history: CompassResult[]; enrolled: boolean; canRetake: boolean };
+export type Audience = "student" | "parent" | "teacher";
 
-export function CompassReport({ studentId, name, result, history, enrolled, canRetake }: Props) {
-  const { strongest, growth } = strengthAndGrowth(result);
+type Props = { studentId: string; name: string; result: CompassResult; history: CompassResult[]; enrolled: boolean; canRetake: boolean; audience: Audience; other?: CompassResult | undefined };
+
+export function CompassReport({ studentId, name, result, history: all, enrolled, canRetake, audience, other }: Props) {
+  const respondent = asRespondent(result.respondent);
+  const history = all.filter((h) => asRespondent(h.respondent) === respondent);
+  const { growth } = strengthAndGrowth(result);
   const baseline = enrolled && history.length > 1 && history[0]?.id !== result.id ? history[0] : undefined;
   const scores = readScores(result);
   const base = baseline ? readScores(baseline) : null;
@@ -21,6 +25,7 @@ export function CompassReport({ studentId, name, result, history, enrolled, canR
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <p className="text-sm font-semibold uppercase tracking-wide text-primary">Curiosity Compass — Report</p>
+      <p className="mt-2 inline-block rounded-full bg-muted px-3 py-1 text-sm font-medium" data-testid="compass-version">{VERSION_LABEL[respondent]}</p>
       <h1 className="mt-1 font-display text-4xl font-semibold">{name}'s Curiosity Profile</h1>
       <p className="mt-1 text-sm text-muted-foreground">Taken {new Date(result.created_at).toLocaleDateString()}</p>
 
@@ -30,10 +35,7 @@ export function CompassReport({ studentId, name, result, history, enrolled, canR
           <span className="font-display text-4xl font-semibold" data-testid="compass-overall">{fmtScore(result.overall_score)} <span className="text-lg font-normal opacity-80">/ 4.00 overall</span></span>
           <span className="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground" data-testid="compass-band">{result.band}</span>
         </div>
-        <p className="mt-4 max-w-2xl">
-          Right now, {name}'s curiosity shows up most often through <strong>{strongest.name}</strong> ({fmtScore(strongest.value)}). A great place to grow next is{" "}
-          <strong>{growth.name}</strong> ({fmtScore(growth.value)}) — a habit that develops quickly with the right practice. This is a snapshot of how often these habits show up today: the goal is growth, not ranking.
-        </p>
+        <p className="mt-4 max-w-2xl text-sm opacity-90">Scores show how often each curiosity habit showed up over the past month, from 1 (Rarely) to 4 (Very Often). The goal is growth, not ranking.</p>
       </section>
 
       <section className="mt-6 rounded-xl border border-border bg-card p-6">
@@ -64,12 +66,15 @@ export function CompassReport({ studentId, name, result, history, enrolled, canR
         </ul>
       </section>
 
+      <Feedback audience={audience} name={name} result={result} />
+      {other && audience !== "student" && <SelfVsParent name={name} a={respondent === "student" ? result : other} b={respondent === "student" ? other : result} />}
+
       {enrolled ? (
         <>
           <RetakeTracker history={history} />
-          <DaVinci studentId={studentId} />
+          <DaVinci studentId={studentId} respondent={respondent} />
           {canRetake && (
-            <Button asChild className="mt-6"><Link to="/compass/take" search={{ student: studentId }}><RefreshCw className="size-4" />Re-take the Compass</Link></Button>
+            <Button asChild className="mt-6"><Link to="/compass/take" search={{ student: studentId, ...(respondent === "parent" ? { version: "parent" as const } : {}) }}><RefreshCw className="size-4" />Re-take the Compass</Link></Button>
           )}
         </>
       ) : (
@@ -103,17 +108,17 @@ function RetakeTracker({ history }: { history: CompassResult[] }) {
   );
 }
 
-function DaVinci({ studentId }: { studentId: string }) {
+function DaVinci({ studentId, respondent }: { studentId: string; respondent: "student" | "parent" }) {
   const ask = useServerFn(davinciChat);
   const [q, setQ] = useState("");
-  const m = useMutation({ mutationFn: (question: string) => ask({ data: { studentId, question } }) });
+  const m = useMutation({ mutationFn: (question: string) => ask({ data: { studentId, question, respondent } }) });
   const res = m.data;
   return (
     <section className="mt-6 rounded-xl border-2 border-primary bg-card p-6" data-testid="davinci-panel">
       <h2 className="flex items-center gap-2 font-display text-2xl font-semibold"><Sparkles className="size-5 text-primary" />Ask DaVinci</h2>
       <p className="text-sm text-muted-foreground">Your curiosity guide, grounded on this profile.</p>
       <form className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); m.mutate(q); }}>
-        <Textarea value={q} onChange={(e) => setQ(e.target.value)} maxLength={500} placeholder="e.g. What does my Perspective Taking score mean? What should we try this week?" aria-label="Question for DaVinci" />
+        <Textarea value={q} onChange={(e) => setQ(e.target.value)} maxLength={500} placeholder="e.g. What does the Perspective Curiosity score mean? What should we try this week?" aria-label="Question for DaVinci" />
         <Button type="submit" disabled={m.isPending}>{m.isPending ? "DaVinci is thinking…" : q ? "Ask" : "Explain my results"}</Button>
       </form>
       {res && ("answer" in res ? <p className="mt-4 whitespace-pre-line rounded-md bg-muted p-4" data-testid="davinci-answer">{res.answer}</p> : <p className="mt-4 text-destructive" role="alert">{res.error}</p>)}
@@ -146,5 +151,75 @@ function ConversionPlugs({ growthName, courseSlug }: { growthName: string; cours
         <Button asChild variant="outline" className="mt-4"><Link to="/listings">See courses</Link></Button>
       </section>
     </div>
+  );
+}
+
+function Feedback({ audience, name, result }: { audience: Audience; name: string; result: CompassResult }) {
+  const { strengths, growth } = strengthsAndGrowth(result);
+  const list = (xs: typeof strengths) => xs.map((d) => d.name).join(" and ");
+  const box = "mt-6 rounded-xl border border-border bg-card p-6";
+  if (audience === "student")
+    return (
+      <section className={box} data-testid="feedback-student">
+        <h2 className="font-display text-2xl font-semibold">Your curiosity feedback</h2>
+        <p className="mt-2">You are especially strong at <strong>{list(strengths)}</strong> — keep using those habits!</p>
+        <p className="mt-2">You can keep growing in <strong>{list(growth)}</strong>. Every question you ask and every new thing you try helps your curiosity grow.</p>
+      </section>
+    );
+  if (audience === "parent")
+    return (
+      <section className={box} data-testid="feedback-parent">
+        <h2 className="font-display text-2xl font-semibold">For parents</h2>
+        <div className="mt-3 grid gap-4 md:grid-cols-3">
+          <div><h3 className="font-semibold text-primary">Strengths</h3><ul className="mt-1 list-disc pl-5 text-sm">{strengths.map((d) => <li key={d.key}>{d.name} ({fmtScore(d.value)} · {bandFor(d.value)})</li>)}</ul></div>
+          <div><h3 className="font-semibold text-primary">Areas to develop</h3><ul className="mt-1 list-disc pl-5 text-sm">{growth.map((d) => <li key={d.key}>{d.name} ({fmtScore(d.value)} · {bandFor(d.value)})</li>)}</ul></div>
+          <div><h3 className="font-semibold text-primary">How to support at home</h3><ul className="mt-1 list-disc pl-5 text-sm">
+            <li>Encourage questions — and ask {name} what they wonder about.</li>
+            <li>Discuss ideas at home, including how others might see them.</li>
+            <li>Support exploring new interests.</li>
+            {growth.map((d) => <li key={d.key}>{GUIDANCE[d.key].home}</li>)}
+          </ul></div>
+        </div>
+      </section>
+    );
+  return (
+    <section className={box} data-testid="feedback-teacher">
+      <h2 className="font-display text-2xl font-semibold">Instructor report</h2>
+      <div className="mt-3 grid gap-4 md:grid-cols-3">
+        <div><h3 className="font-semibold text-primary">Strengths</h3><ul className="mt-1 list-disc pl-5 text-sm">{strengths.map((d) => <li key={d.key}>{d.name} ({fmtScore(d.value)} · {bandFor(d.value)})</li>)}</ul></div>
+        <div><h3 className="font-semibold text-primary">Growth Areas</h3><ul className="mt-1 list-disc pl-5 text-sm">{growth.map((d) => <li key={d.key}>{d.name} ({fmtScore(d.value)} · {bandFor(d.value)})</li>)}</ul></div>
+        <div><h3 className="font-semibold text-primary">Instructor Strategies</h3><ul className="mt-1 list-disc pl-5 text-sm">{growth.map((d) => <li key={d.key}>{GUIDANCE[d.key].strategy}</li>)}</ul></div>
+      </div>
+    </section>
+  );
+}
+
+/** Self-report vs parent-observed, latest of each. */
+function SelfVsParent({ name, a, b }: { name: string; a: CompassResult; b: CompassResult }) {
+  const self = readScores(a);
+  const par = readScores(b);
+  const chart = self.map((d, i) => ({ dim: d.name, self: d.value, parent: par[i]?.value ?? 0 }));
+  return (
+    <section className="mt-6 rounded-xl border border-border bg-card p-6" data-testid="self-vs-parent">
+      <h2 className="font-display text-2xl font-semibold">Self-report vs parent-observed</h2>
+      <p className="text-sm text-muted-foreground">How {name} sees their curiosity ({new Date(a.created_at).toLocaleDateString()}) alongside what a parent observed ({new Date(b.created_at).toLocaleDateString()}). Differences are normal and a great starting point for conversation.</p>
+      <div className="mt-4 h-[340px]" aria-label="Self vs parent radar chart">
+        <ResponsiveContainer width="100%" height="100%">
+          <RadarChart data={chart} outerRadius="70%">
+            <PolarGrid stroke="var(--border)" />
+            <PolarAngleAxis dataKey="dim" tick={{ fill: "var(--foreground)", fontSize: 12 }} />
+            <PolarRadiusAxis domain={[1, 4]} tick={false} axisLine={false} />
+            <Radar name="Student self-report" dataKey="self" stroke="var(--primary)" fill="var(--primary)" fillOpacity={0.3} isAnimationActive={false} />
+            <Radar name="Parent-observed" dataKey="parent" stroke="var(--accent)" fill="var(--accent)" fillOpacity={0.2} isAnimationActive={false} />
+            <Legend />
+          </RadarChart>
+        </ResponsiveContainer>
+      </div>
+      <table className="mt-4 w-full text-sm">
+        <thead><tr className="text-left text-muted-foreground"><th className="py-1">Dimension</th><th>Self</th><th>Parent</th></tr></thead>
+        <tbody>{chart.map((c) => <tr key={c.dim} className="border-t border-border"><td className="py-1">{c.dim}</td><td>{fmtScore(c.self)} · {bandFor(c.self)}</td><td>{fmtScore(c.parent)} · {bandFor(c.parent)}</td></tr>)}</tbody>
+        <tfoot><tr className="border-t border-border font-semibold"><td className="py-1">Overall</td><td>{fmtScore(a.overall_score)} · {a.band}</td><td>{fmtScore(b.overall_score)} · {b.band}</td></tr></tfoot>
+      </table>
+    </section>
   );
 }

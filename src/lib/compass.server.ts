@@ -3,11 +3,12 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { createStripeClient, type StripeEnv } from "./stripe.server";
 import { readScores, strengthAndGrowth, fmtScore, type CompassResult } from "./compass";
 
-export async function askDaVinci(opts: { name: string; latest: CompassResult; baseline: CompassResult | null; question: string }) {
+export async function askDaVinci(opts: { respondent: "student" | "parent"; name: string; latest: CompassResult; baseline: CompassResult | null; question: string }) {
   const fmt = (r: CompassResult) => readScores(r).map((d) => `${d.name}: ${fmtScore(d.value)}/4`).join("; ");
   const { strongest, growth } = strengthAndGrowth(opts.latest);
   const profile = [
     `Child: ${opts.name}`,
+    opts.respondent === "parent" ? "These results are the PARENT-OBSERVED version (provisional), answered by a parent about the child." : "These results are the child's own self-report.",
     `Latest Compass (${opts.latest.created_at.slice(0, 10)}): overall ${fmtScore(opts.latest.overall_score)}/4, ${opts.latest.band}. ${fmt(opts.latest)}`,
     opts.baseline ? `Baseline (${opts.baseline.created_at.slice(0, 10)}): overall ${fmtScore(opts.baseline.overall_score)}/4, ${opts.baseline.band}. ${fmt(opts.baseline)}` : "No earlier result yet.",
     `Strongest: ${strongest.name}. Growth area: ${growth.name}.`,

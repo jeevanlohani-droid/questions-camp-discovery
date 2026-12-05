@@ -5,6 +5,7 @@ import type { Tables } from "@/integrations/supabase/types";
 export type CompassResult = Tables<"compass_results">;
 export type DimensionKey = "exploration" | "persistence" | "challenge" | "questions" | "perspective" | "experiential" | "tools";
 export type Dimension = { key: DimensionKey; name: string; courseSlug: string; questions: string[] };
+export type Respondent = "student" | "parent";
 
 /** Curiosity Compass v9.0 (Pilot) master list: 28 items, 4 per dimension, in master-list order. Order must match public.compass_compute. */
 export const DIMENSIONS: Dimension[] = [
@@ -19,11 +20,43 @@ export const DIMENSIONS: Dimension[] = [
 
 /** v9.0 presentation order, by master-list number (1–28); items are still scored into their dimension. */
 export const PRESENTATION_ORDER = [3, 9, 14, 22, 6, 18, 25, 1, 11, 7, 16, 23, 2, 20, 27, 5, 12, 15, 21, 4, 17, 26, 8, 10, 13, 24, 19, 28];
-export const ITEMS = PRESENTATION_ORDER.map((num) => {
-  const dim = DIMENSIONS[Math.floor((num - 1) / 4)]!;
-  const i = (num - 1) % 4;
-  return { num, dim, i, q: dim.questions[i]! };
-});
+/** Parent-observer wording (provisional — pending finalization), same master-list numbering as DIMENSIONS. */
+export const PARENT_QUESTIONS: Record<DimensionKey, string[]> = {
+  exploration: ["My child seemed excited or interested when noticing something new or unfamiliar.", "My child focused on things that caught their interest, even if they were not part of schoolwork.", "My child explored a topic, object, or idea simply because it interested them.", "My child looked for more information when something caught their interest."],
+  persistence: ["My child kept working on something because they really wanted to understand it.", "My child tried different ways to figure something out when their first idea didn't work.", "My child stayed focused on figuring something out until they understood it better.", "When something was confusing at first, my child kept trying different ways until it made more sense to them."],
+  challenge: ["My child kept exploring an idea even when it felt difficult or confusing.", "My child was willing to think about questions even when there was no clear or easy answer.", "My child stayed calm and kept learning when they made mistakes.", "My child kept thinking about ideas that were different from their usual way of thinking."],
+  questions: ["My child asked questions when they wanted to understand something more clearly.", "My child asked why or how questions to understand ideas more deeply.", "My child asked follow-up questions when an explanation was not clear to them.", "My child asked questions that helped them make sense of ideas or connect them to what they already knew."],
+  perspective: ["My child was curious about how other people think about a topic or idea.", "My child asked others to share their opinions or experiences to understand their viewpoints.", "My child tried to understand why people see things differently from them.", "My child listened to others to learn from their ideas or experiences."],
+  experiential: ["My child enjoyed trying new activities, tasks, or challenges.", "My child tested their ideas by trying them out to see what would happen.", "My child tried new ways of doing things to learn what worked best.", "My child was interested in trying experiences that were different from what they normally do."],
+  tools: ["My child used books, websites, AI tools, or other resources to learn more about something they were studying.", "My child compared information from different sources to understand a topic better.", "My child looked for information from different sources when they wanted to learn more about something.", "My child thought about what they learned after using a tool or resource."],
+};
+
+export const VERSION_LABEL: Record<Respondent, string> = { student: "Student self-report", parent: "Parent version (provisional — pending finalization)" };
+export const INTRO: Record<Respondent, string> = {
+  student: "Think about your learning experiences during the past month. For each statement, choose how often it was true for you. There are no right or wrong answers. Answer honestly based on what you usually did, not what you think you should do.",
+  parent: "Think about your child's learning experiences during the past month. For each statement, choose how often it was true for your child. There are no right or wrong answers. Answer honestly based on what your child usually did, not what you think they should do.",
+};
+export const ETHICS_NOTE = "Participation is voluntary. Responses are confidential, and results are used for learning support, not grading.";
+
+export function itemsFor(respondent: Respondent) {
+  return PRESENTATION_ORDER.map((num) => {
+    const dim = DIMENSIONS[Math.floor((num - 1) / 4)]!;
+    const i = (num - 1) % 4;
+    return { num, dim, i, q: respondent === "parent" ? PARENT_QUESTIONS[dim.key][i]! : dim.questions[i]! };
+  });
+}
+export const ITEMS = itemsFor("student");
+
+/** Supportive, non-evaluative guidance per dimension (placeholder copy until the guide's wording is supplied). */
+export const GUIDANCE: Record<DimensionKey, { home: string; strategy: string }> = {
+  exploration: { home: "Notice what sparks their interest and make time to follow it together.", strategy: "Open lessons with a surprising object or question and leave room for student-chosen tangents." },
+  persistence: { home: "Praise the effort and strategies they try, not just the answer.", strategy: "Model productive struggle and celebrate a second or third approach, not only the first." },
+  challenge: { home: "Share your own mistakes and what you learned from them.", strategy: "Offer open-ended problems with no single answer and normalise mistakes as data." },
+  questions: { home: "Encourage questions at home and wonder aloud together: \"Why do you think…?\"", strategy: "Use question-generation routines and give credit for strong follow-up questions." },
+  perspective: { home: "Discuss ideas at home and ask how someone else might see them.", strategy: "Use structured discussion and perspective-switching prompts so students hear varied viewpoints." },
+  experiential: { home: "Support exploring new interests — a new hobby, recipe or experiment.", strategy: "Build in hands-on testing: predict, try, observe, revise." },
+  tools: { home: "Explore a question together using a book, a website and a person, then compare.", strategy: "Teach source comparison and end research tasks with a short reflection on what was learned." },
+};
 
 export const SCALE = ["Rarely", "Sometimes", "Often", "Very Often"] as const;
 export type Band = "Emerging" | "Developing" | "Strong" | "Very Strong";
@@ -53,6 +86,12 @@ export function readScores(r: Pick<CompassResult, "scores">) {
   const s = (r.scores ?? {}) as Record<string, unknown>;
   return DIMENSIONS.map((d) => ({ ...d, value: typeof s[d.key] === "number" ? (s[d.key] as number) : 0 }));
 }
+/** Top-two strengths and two growth areas, for the guide-style feedback. */
+export function strengthsAndGrowth(r: Pick<CompassResult, "scores">) {
+  const sorted = [...readScores(r)].sort((a, b) => b.value - a.value);
+  return { strengths: sorted.slice(0, 2), growth: sorted.slice(-2).reverse() };
+}
+export const asRespondent = (v: string | null | undefined): Respondent => (v === "parent" ? "parent" : "student");
 export function strengthAndGrowth(r: Pick<CompassResult, "scores">) {
   const list = readScores(r);
   const sorted = [...list].sort((a, b) => b.value - a.value);
@@ -83,14 +122,18 @@ export const compassHomeQuery = (userId: string) =>
       const [s, p, r, e] = await Promise.all([
         supabase.from("student_records").select("*").or(`parent_id.eq.${userId},user_id.eq.${userId}`).order("created_at").limit(50),
         supabase.from("payments").select("id").eq("user_id", userId).eq("kind", "compass").eq("status", "paid").limit(100),
-        supabase.from("compass_results").select("id,student_record_id,entitlement,overall_score,band,created_at").order("created_at", { ascending: false }).limit(200),
+        supabase.from("compass_results").select("id,student_record_id,entitlement,respondent,overall_score,band,created_at").order("created_at", { ascending: false }).limit(200),
         supabase.from("enrollments").select("student_record_id").limit(300),
       ]);
       for (const q of [s, p, r, e]) if (q.error) throw q.error;
       const students = s.data ?? [];
       const ids = new Set(students.map((x) => x.id));
       const results = (r.data ?? []).filter((x) => ids.has(x.student_record_id));
-      const credits = (p.data ?? []).length - results.filter((x) => x.entitlement === "standalone").length;
+      const paid = (p.data ?? []).length;
+      const credits = {
+        student: paid - results.filter((x) => x.entitlement === "standalone" && x.respondent === "student").length,
+        parent: paid - results.filter((x) => x.entitlement === "standalone" && x.respondent === "parent").length,
+      };
       const enrolled = new Set((e.data ?? []).map((x) => x.student_record_id));
       return { students, results, credits, enrolled };
     },

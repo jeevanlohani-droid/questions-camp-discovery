@@ -5,11 +5,13 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { supabase } from "@/integrations/supabase/client";
-import { compassStudentQuery, DIMENSIONS, ITEMS, SCALE, type DimensionKey } from "@/lib/compass";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { asRespondent, compassStudentQuery, DIMENSIONS, ETHICS_NOTE, INTRO, itemsFor, SCALE, VERSION_LABEL, type DimensionKey, type Respondent } from "@/lib/compass";
 
 
 export const Route = createFileRoute("/_authenticated/compass/take")({
-  validateSearch: (s: Record<string, unknown>): { student: string } => ({ student: typeof s["student"] === "string" ? s["student"] : "" }),
+  validateSearch: (s: Record<string, unknown>): { student: string; version?: Respondent } => ({ student: typeof s["student"] === "string" ? s["student"] : "", ...(s["version"] === "parent" ? { version: "parent" as const } : {}) }),
   loaderDeps: ({ search }) => ({ student: search.student }),
   loader: ({ context, deps }) => (deps.student ? context.queryClient.ensureQueryData(compassStudentQuery(deps.student)) : null),
   head: () => ({
@@ -28,14 +30,27 @@ export const Route = createFileRoute("/_authenticated/compass/take")({
 });
 
 function Take() {
-  const { student } = Route.useSearch();
+  const { student, version } = Route.useSearch();
   if (!student) return <div className="p-10"><p>Choose a child first.</p><Button asChild className="mt-4"><Link to="/compass">Back to Compass</Link></Button></div>;
-  return <Questionnaire studentId={student} />;
+  return <Questionnaire key={`${student}-${version ?? "student"}`} studentId={student} respondent={asRespondent(version)} />;
 }
 
-function Questionnaire({ studentId }: { studentId: string }) {
+const INFO_FIELDS = [
+  { key: "grade", label: "Grade" },
+  { key: "age", label: "Age" },
+  { key: "school", label: "School" },
+  { key: "gender", label: "Gender (optional)" },
+] as const;
+type Info = Record<(typeof INFO_FIELDS)[number]["key"], string>;
+
+function Questionnaire({ studentId, respondent }: { studentId: string; respondent: Respondent }) {
   const { data } = useSuspenseQuery(compassStudentQuery(studentId));
-  const [step, setStep] = useState(0);
+  const ITEMS = itemsFor(respondent);
+  const [step, setStep] = useState(-1);
+  const [info, setInfo] = useState<Info>(() => {
+    const prev = ([...data.results].reverse().find((r) => r.info && Object.keys(r.info as object).length)?.info ?? {}) as Partial<Info>;
+    return { grade: prev.grade ?? "", age: data.student?.age != null ? String(data.student.age) : prev.age ?? "", school: prev.school ?? "", gender: prev.gender ?? "" };
+  });
   const [answers, setAnswers] = useState<(number | undefined)[]>(() => ITEMS.map(() => undefined));
   const nav = useNavigate();
   const qc = useQueryClient();
@@ -44,7 +59,7 @@ function Questionnaire({ studentId }: { studentId: string }) {
       const payload = {} as Record<DimensionKey, number[]>;
       for (const d of DIMENSIONS) payload[d.key] = d.questions.map(() => 0);
       ITEMS.forEach((it, idx) => { payload[it.dim.key][it.i] = answers[idx] ?? 0; });
-      const r = await supabase.rpc("submit_compass", { _student_id: studentId, _answers: payload });
+      const r = await supabase.rpc("submit_compass", { _student_id: studentId, _answers: payload, _respondent: respondent, _info: info });
       if (r.error) throw r.error;
       return r.data;
     },
@@ -56,12 +71,32 @@ function Questionnaire({ studentId }: { studentId: string }) {
     onError: (e: Error) => toast.error(e.message),
   });
   if (!data.student) return <p className="p-10">This child isn't on your account.</p>;
+  if (step < 0)
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-10" data-testid="compass-intro">
+        <p className="text-sm font-semibold uppercase tracking-wide text-primary">Curiosity Compass · {data.student.name}</p>
+        <p className="mt-2 inline-block rounded-full bg-muted px-3 py-1 text-sm font-medium">{VERSION_LABEL[respondent]}</p>
+        <h1 className="mt-4 font-display text-3xl font-semibold">Before you start</h1>
+        <p className="mt-3 text-lg">{INTRO[respondent]}</p>
+        <p className="mt-4 rounded-md border border-border bg-card p-3 text-sm text-muted-foreground">{ETHICS_NOTE}</p>
+        <h2 className="mt-6 font-semibold">About {respondent === "parent" ? "your child" : "you"} <span className="font-normal text-muted-foreground">— optional, you can skip any of these</span></h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {INFO_FIELDS.map((f) => (
+            <div key={f.key}>
+              <Label htmlFor={`info-${f.key}`}>{f.label}</Label>
+              <Input id={`info-${f.key}`} maxLength={80} value={info[f.key]} onChange={(e) => setInfo({ ...info, [f.key]: e.target.value })} />
+            </div>
+          ))}
+        </div>
+        <Button className="mt-8" onClick={() => setStep(0)}>Start the questions</Button>
+      </div>
+    );
   const item = ITEMS[step]!;
   const value = answers[step];
   const last = step === ITEMS.length - 1;
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <p className="text-sm font-semibold uppercase tracking-wide text-primary">Curiosity Compass · {data.student.name}</p>
+      <p className="text-sm font-semibold uppercase tracking-wide text-primary">Curiosity Compass · {data.student.name} · {VERSION_LABEL[respondent]}</p>
       <Progress className="mt-3" value={((step + (value ? 1 : 0)) / ITEMS.length) * 100} aria-label="Questionnaire progress" />
       <p className="mt-2 text-sm text-muted-foreground">Question {step + 1} of {ITEMS.length}</p>
       <h1 className="mt-6 font-display text-3xl font-semibold" data-testid="compass-question">{item.q}</h1>
@@ -80,9 +115,9 @@ function Questionnaire({ studentId }: { studentId: string }) {
         ))}
       </div>
       <div className="mt-8 flex justify-between">
-        <Button variant="outline" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</Button>
+        <Button variant="outline" onClick={() => setStep(step - 1)}>Back</Button>
         {last ? (
-          <Button disabled={answers.some((a) => !a) || submit.isPending} onClick={() => submit.mutate()}>{submit.isPending ? "Scoring…" : "See my results"}</Button>
+          <Button disabled={answers.some((a) => !a) || submit.isPending} onClick={() => submit.mutate()}>{submit.isPending ? "Scoring…" : respondent === "parent" ? "See the results" : "See my results"}</Button>
         ) : (
           <Button disabled={!value} onClick={() => setStep(step + 1)}>Next</Button>
         )}

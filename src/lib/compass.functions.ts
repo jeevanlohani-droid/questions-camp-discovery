@@ -5,12 +5,12 @@ import { askDaVinci, confirmCompassSession } from "./compass.server";
 
 export const davinciChat = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ studentId: z.string().uuid(), question: z.string().max(500) }).parse(d))
+  .inputValidator((d) => z.object({ studentId: z.string().uuid(), question: z.string().max(500), respondent: z.enum(["student", "parent"]).default("student") }).parse(d))
   .handler(async ({ data, context }): Promise<{ answer: string } | { error: string }> => {
     const sb = context.supabase;
     const [s, r, e] = await Promise.all([
       sb.from("student_records").select("name").eq("id", data.studentId).maybeSingle(),
-      sb.from("compass_results").select("*").eq("student_record_id", data.studentId).order("created_at").limit(50),
+      sb.from("compass_results").select("*").eq("student_record_id", data.studentId).eq("respondent", data.respondent).order("created_at").limit(50),
       sb.from("enrollments").select("id").eq("student_record_id", data.studentId).limit(1),
     ]);
     if (!s.data) return { error: "Student not found" };
@@ -19,7 +19,7 @@ export const davinciChat = createServerFn({ method: "POST" })
     const latest = results[results.length - 1];
     if (!latest) return { error: "Take the Compass first." };
     try {
-      const answer = await askDaVinci({ name: s.data.name, latest, baseline: results.length > 1 ? (results[0] ?? null) : null, question: data.question });
+      const answer = await askDaVinci({ respondent: data.respondent, name: s.data.name, latest, baseline: results.length > 1 ? (results[0] ?? null) : null, question: data.question });
       return { answer };
     } catch (err) {
       console.error("davinci failed", err);
