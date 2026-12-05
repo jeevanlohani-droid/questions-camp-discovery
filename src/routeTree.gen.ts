@@ -19,6 +19,9 @@ import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
 import { Route as ListingsIndexRouteImport } from './routes/listings.index'
 import { Route as ListingsIdRouteImport } from './routes/listings.$id'
 import { Route as AuthenticatedChildrenIdRouteImport } from './routes/_authenticated/children/$id'
+import { Route as AuthenticatedCompassIndexRouteImport } from './routes/_authenticated/compass/index'
+import { Route as AuthenticatedCompassResultIdRouteImport } from './routes/_authenticated/compass/$resultId'
+import { Route as AuthenticatedCompassTakeRouteImport } from './routes/_authenticated/compass/take'
 import { Route as AuthenticatedManageIdRouteImport } from './routes/_authenticated/manage/$id'
 import { Route as AuthenticatedManageNewRouteImport } from './routes/_authenticated/manage/new'
 import { Route as AuthenticatedViewsRoleRouteImport } from './routes/_authenticated/views/$role'
@@ -73,6 +76,24 @@ const AuthenticatedChildrenIdRoute = AuthenticatedChildrenIdRouteImport.update({
   path: '/children/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCompassIndexRoute =
+  AuthenticatedCompassIndexRouteImport.update({
+    id: '/compass/',
+    path: '/compass/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCompassResultIdRoute =
+  AuthenticatedCompassResultIdRouteImport.update({
+    id: '/compass/$resultId',
+    path: '/compass/$resultId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCompassTakeRoute =
+  AuthenticatedCompassTakeRouteImport.update({
+    id: '/compass/take',
+    path: '/compass/take',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedManageIdRoute = AuthenticatedManageIdRouteImport.update({
   id: '/manage/$id',
   path: '/manage/$id',
@@ -105,9 +126,12 @@ export interface FileRoutesByFullPath {
   '/listings/$id': typeof ListingsIdRoute
   '/listings/': typeof ListingsIndexRoute
   '/children/$id': typeof AuthenticatedChildrenIdRoute
+  '/compass/$resultId': typeof AuthenticatedCompassResultIdRoute
+  '/compass/take': typeof AuthenticatedCompassTakeRoute
   '/manage/$id': typeof AuthenticatedManageIdRoute
   '/manage/new': typeof AuthenticatedManageNewRoute
   '/views/$role': typeof AuthenticatedViewsRoleRoute
+  '/compass/': typeof AuthenticatedCompassIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -120,9 +144,12 @@ export interface FileRoutesByTo {
   '/listings/$id': typeof ListingsIdRoute
   '/listings': typeof ListingsIndexRoute
   '/children/$id': typeof AuthenticatedChildrenIdRoute
+  '/compass/$resultId': typeof AuthenticatedCompassResultIdRoute
+  '/compass/take': typeof AuthenticatedCompassTakeRoute
   '/manage/$id': typeof AuthenticatedManageIdRoute
   '/manage/new': typeof AuthenticatedManageNewRoute
   '/views/$role': typeof AuthenticatedViewsRoleRoute
+  '/compass': typeof AuthenticatedCompassIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
@@ -137,9 +164,12 @@ export interface FileRoutesById {
   '/listings/$id': typeof ListingsIdRoute
   '/listings/': typeof ListingsIndexRoute
   '/_authenticated/children/$id': typeof AuthenticatedChildrenIdRoute
+  '/_authenticated/compass/$resultId': typeof AuthenticatedCompassResultIdRoute
+  '/_authenticated/compass/take': typeof AuthenticatedCompassTakeRoute
   '/_authenticated/manage/$id': typeof AuthenticatedManageIdRoute
   '/_authenticated/manage/new': typeof AuthenticatedManageNewRoute
   '/_authenticated/views/$role': typeof AuthenticatedViewsRoleRoute
+  '/_authenticated/compass/': typeof AuthenticatedCompassIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -154,9 +184,12 @@ export interface FileRouteTypes {
     | '/listings/$id'
     | '/listings/'
     | '/children/$id'
+    | '/compass/$resultId'
+    | '/compass/take'
     | '/manage/$id'
     | '/manage/new'
     | '/views/$role'
+    | '/compass/'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -169,9 +202,12 @@ export interface FileRouteTypes {
     | '/listings/$id'
     | '/listings'
     | '/children/$id'
+    | '/compass/$resultId'
+    | '/compass/take'
     | '/manage/$id'
     | '/manage/new'
     | '/views/$role'
+    | '/compass'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
@@ -185,9 +221,12 @@ export interface FileRouteTypes {
     | '/listings/$id'
     | '/listings/'
     | '/_authenticated/children/$id'
+    | '/_authenticated/compass/$resultId'
+    | '/_authenticated/compass/take'
     | '/_authenticated/manage/$id'
     | '/_authenticated/manage/new'
     | '/_authenticated/views/$role'
+    | '/_authenticated/compass/'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -274,6 +313,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedChildrenIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/compass/': {
+      id: '/_authenticated/compass/'
+      path: '/compass'
+      fullPath: '/compass/'
+      preLoaderRoute: typeof AuthenticatedCompassIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/compass/$resultId': {
+      id: '/_authenticated/compass/$resultId'
+      path: '/compass/$resultId'
+      fullPath: '/compass/$resultId'
+      preLoaderRoute: typeof AuthenticatedCompassResultIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/compass/take': {
+      id: '/_authenticated/compass/take'
+      path: '/compass/take'
+      fullPath: '/compass/take'
+      preLoaderRoute: typeof AuthenticatedCompassTakeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/manage/$id': {
       id: '/_authenticated/manage/$id'
       path: '/manage/$id'
@@ -309,18 +369,24 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedJourneyRoute: typeof AuthenticatedJourneyRoute
   AuthenticatedChildrenIdRoute: typeof AuthenticatedChildrenIdRoute
+  AuthenticatedCompassResultIdRoute: typeof AuthenticatedCompassResultIdRoute
+  AuthenticatedCompassTakeRoute: typeof AuthenticatedCompassTakeRoute
   AuthenticatedManageIdRoute: typeof AuthenticatedManageIdRoute
   AuthenticatedManageNewRoute: typeof AuthenticatedManageNewRoute
   AuthenticatedViewsRoleRoute: typeof AuthenticatedViewsRoleRoute
+  AuthenticatedCompassIndexRoute: typeof AuthenticatedCompassIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedJourneyRoute: AuthenticatedJourneyRoute,
   AuthenticatedChildrenIdRoute: AuthenticatedChildrenIdRoute,
+  AuthenticatedCompassResultIdRoute: AuthenticatedCompassResultIdRoute,
+  AuthenticatedCompassTakeRoute: AuthenticatedCompassTakeRoute,
   AuthenticatedManageIdRoute: AuthenticatedManageIdRoute,
   AuthenticatedManageNewRoute: AuthenticatedManageNewRoute,
   AuthenticatedViewsRoleRoute: AuthenticatedViewsRoleRoute,
+  AuthenticatedCompassIndexRoute: AuthenticatedCompassIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

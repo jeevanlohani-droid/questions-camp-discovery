@@ -1,0 +1,40 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { askDaVinci, confirmCompassSession } from "./compass.server";
+
+export const davinciChat = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ studentId: z.string().uuid(), question: z.string().max(500) }).parse(d))
+  .handler(async ({ data, context }): Promise<{ answer: string } | { error: string }> => {
+    const sb = context.supabase;
+    const [s, r, e] = await Promise.all([
+      sb.from("student_records").select("name").eq("id", data.studentId).maybeSingle(),
+      sb.from("compass_results").select("*").eq("student_record_id", data.studentId).order("created_at").limit(50),
+      sb.from("enrollments").select("id").eq("student_record_id", data.studentId).limit(1),
+    ]);
+    if (!s.data) return { error: "Student not found" };
+    if (!(e.data ?? []).length) return { error: "DaVinci is included with course enrolment." };
+    const results = r.data ?? [];
+    const latest = results[results.length - 1];
+    if (!latest) return { error: "Take the Compass first." };
+    try {
+      const answer = await askDaVinci({ name: s.data.name, latest, baseline: results.length > 1 ? (results[0] ?? null) : null, question: data.question });
+      return { answer };
+    } catch (err) {
+      console.error("davinci failed", err);
+      return { error: "DaVinci couldn't answer right now. Please try again in a moment." };
+    }
+  });
+
+export const confirmCompassPurchase = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ sessionId: z.string().min(5).max(200), environment: z.enum(["sandbox", "live"]) }).parse(d))
+  .handler(async ({ data, context }) => {
+    try {
+      return await confirmCompassSession(data.sessionId, context.userId, data.environment);
+    } catch (err) {
+      console.error("confirm compass failed", err);
+      return { paid: false };
+    }
+  });

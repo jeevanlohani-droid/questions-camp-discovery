@@ -1,3 +1,4 @@
+import { CompassSummary } from "@/components/compass-summary";
 import { Link } from "@tanstack/react-router";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -346,6 +347,7 @@ function Roster({ data, admin }: { data: Data; admin: boolean }) {
                   </p>
                 ))}
             </div>
+            <div className="mb-3"><CompassSummary studentId={s.id} enrolledOnly /></div>
             <Button size="sm" variant="outline" asChild>
               <Link to="/children/$id" params={{ id: s.id }}>
                 View journey

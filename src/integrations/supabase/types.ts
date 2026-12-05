@@ -162,6 +162,61 @@ export type Database = {
           },
         ]
       }
+      compass_results: {
+        Row: {
+          answers: NonNullable<Json>
+          band: string
+          created_at: string
+          entitlement: string
+          id: string
+          overall: number
+          percentile: number
+          scores: NonNullable<Json>
+          student_record_id: string
+          taken_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          answers: NonNullable<Json>
+          band: string
+          created_at?: string
+          entitlement: string
+          id?: string
+          overall: number
+          percentile: number
+          scores: NonNullable<Json>
+          student_record_id: string
+          taken_by?: string | null
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          band?: string
+          created_at?: string
+          entitlement?: string
+          id?: string
+          overall?: number
+          percentile?: number
+          scores?: NonNullable<Json>
+          student_record_id?: string
+          taken_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "compass_results_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "compass_results_taken_by_fkey"
+            columns: ["taken_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       course_completions: {
         Row: {
           completed_at: string
@@ -638,6 +693,7 @@ export type Database = {
         Returns: undefined
       }
       can_read_student: { Args: { _id: string }; Returns: boolean }
+      compass_compute: { Args: { _answers: Json }; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -651,6 +707,10 @@ export type Database = {
       }
       remove_center_teacher: { Args: { _id: string }; Returns: undefined }
       start_my_journey: { Args: Record<PropertyKey, never>; Returns: string }
+      submit_compass: {
+        Args: { _answers: Json; _student_id: string }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "teacher" | "center" | "admin"

@@ -23,3 +23,9 @@
 - [ ] Verify own-account access — account-info check denied; available app connection is still the managed sandbox and the Stripe read tool found none of the app's price lookup keys
 - [ ] Configure and verify the own-account payment webhook — signing secret saved; blocked on verified own-account checkout connection and a signed delivery
 - [ ] Verify checkout and payment read-back; preserve booking requests
+
+# Curiosity Compass
+- [x] Assessment, saved scoring, report with radar
+- [x] Enrolled full profile (DaVinci, retakes, Journey/parent/teacher) vs standalone report + plugs
+- [x] Post-checkout entry and seeded demo results
+- [ ] Replace placeholder questions and provisional percentile norms — waiting on the official bank from the user

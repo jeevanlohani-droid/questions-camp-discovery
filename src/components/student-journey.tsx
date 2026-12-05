@@ -1,3 +1,4 @@
+import { CompassSummary } from "@/components/compass-summary";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { CheckCircle2, Circle, Download, Lock } from "lucide-react";
 import { toast } from "sonner";
@@ -35,6 +36,7 @@ export function StudentJourney({ id, readOnly = false }: { id: string; readOnly?
           aria-label="Overall progress"
         />
       </div>
+      <div className="mb-6"><CompassSummary studentId={id} canTake={!readOnly} enrolledOnly={!readOnly} /></div>
       <div className="grid gap-5 md:grid-cols-2">
         {j.progress.map((p) => (
           <section

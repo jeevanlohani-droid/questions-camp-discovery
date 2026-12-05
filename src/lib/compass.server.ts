@@ -1,0 +1,34 @@
+import { streamResponse } from "@lovable.dev/ai-gateway";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { createStripeClient, type StripeEnv } from "./stripe.server";
+import { readScores, strengthAndGrowth, ordinal, type CompassResult } from "./compass";
+
+export async function askDaVinci(opts: { name: string; latest: CompassResult; baseline: CompassResult | null; question: string }) {
+  const fmt = (r: CompassResult) => readScores(r).map((d) => `${d.name}: ${d.value}%`).join("; ");
+  const { strongest, growth } = strengthAndGrowth(opts.latest);
+  const profile = [
+    `Child: ${opts.name}`,
+    `Latest Compass (${opts.latest.created_at.slice(0, 10)}): ${ordinal(opts.latest.percentile)} percentile, ${opts.latest.band}. ${fmt(opts.latest)}`,
+    opts.baseline ? `Baseline (${opts.baseline.created_at.slice(0, 10)}): ${ordinal(opts.baseline.percentile)} percentile. ${fmt(opts.baseline)}` : "No earlier result yet.",
+    `Strongest: ${strongest.name}. Growth area: ${growth.name}.`,
+  ].join("\n");
+  const stream = await streamResponse({
+    model: "openai/gpt-6-astra",
+    instructions:
+      "You are DaVinci, the warm Questions Camp curiosity guide. Explain this child's Curiosity Compass results in plain, encouraging language a parent and child can both follow, and suggest 2–3 concrete, playful next steps. Ground everything in the profile given; never invent scores. Keep answers under 180 words. Scores show how often a behaviour shows up, not intelligence.",
+    input: [{ role: "user", content: `${profile}\n\nQuestion: ${opts.question || "Explain my results and what to try next."}` }],
+  });
+  let text = "";
+  for await (const ev of stream) if (ev.type === "response.output_text.delta") text += ev.delta;
+  return text.trim();
+}
+
+/** Marks a Compass checkout paid from Stripe itself, so the assessment unlocks even before the webhook lands. */
+export async function confirmCompassSession(sessionId: string, userId: string, env: StripeEnv) {
+  const stripe = createStripeClient(env);
+  const s = await stripe.checkout.sessions.retrieve(sessionId);
+  if (s.metadata?.["userId"] !== userId || s.metadata?.["kind"] !== "compass") return { paid: false };
+  const paid = s.payment_status === "paid" || s.payment_status === "no_payment_required";
+  if (paid) await supabaseAdmin.from("payments").update({ status: "paid", updated_at: new Date().toISOString() }).eq("stripe_session_id", sessionId).eq("user_id", userId);
+  return { paid };
+}

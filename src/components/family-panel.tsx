@@ -1,3 +1,4 @@
+import { CompassSummary } from "@/components/compass-summary";
 import { Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -112,6 +113,7 @@ export function FamilyPanel({ userId }: { userId: string }) {
                   </p>
                 ))}
               </div>
+              <div className="mb-3"><CompassSummary studentId={s.id} canTake /></div>
               <Button variant="outline" asChild>
                 <Link to="/children/$id" params={{ id: s.id }}>
                   Open journey

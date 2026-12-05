@@ -29,7 +29,7 @@ export function CompassBuy() {
           {open && (
             <EmbeddedCheckoutPanel
               fetchSecret={async () => {
-                const r = await start({ data: { environment: getStripeEnvironment(), returnUrl: `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}` } });
+                const r = await start({ data: { environment: getStripeEnvironment(), returnUrl: `${window.location.origin}/checkout/return?kind=compass&session_id={CHECKOUT_SESSION_ID}` } });
                 if ("error" in r) { toast.error(r.error); throw new Error(r.error); }
                 return r.clientSecret;
               }}
