@@ -64,6 +64,15 @@
 - [x] Redirect the old /listings catalogue while preserving course detail URLs and saved searches
 - [x] Update internal course links and verify landing, search, enrolment navigation, and mobile layout; do not publish
 
+# Visible role sign-in
+- [x] Add prominent Parent, Student, Teacher, and Center sign-in entry points to the combined landing page
+- [x] Verify every role entry reaches the real sign-in page and the desktop/mobile layout remains clear; do not publish
+
+# Uniform three-month course pricing
+- [x] Set every virtual course to $80/month and every in-person course to $120/month for three months
+- [x] Update saved catalogue and listing terms without changing enrolled course price locks
+- [x] Create matching test checkout prices and verify catalogue, duration, checkout configuration, and mobile presentation; do not publish
+
 # Test-only Stripe price changes — corrected per-course policy
 - [x] Admin-authorized, retryable test price replacement and immediate new-course pricing; live prices untouched
 - [x] Remove date-based switches; save and protect each enrolled course's price for its whole run

@@ -1,7 +1,7 @@
-import { ClientOnly, createFileRoute } from "@tanstack/react-router";
+import { ClientOnly, createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Building2, GraduationCap, School, Search, Users } from "lucide-react";
 import { CompassBuy } from "@/components/compass-buy";
 import { ProgramCourseCard } from "@/components/program-course-card";
 import { Button } from "@/components/ui/button";
@@ -69,6 +69,34 @@ function Index() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4">
           <h2 className="text-2xl font-semibold">The future belongs to critical thinkers.</h2>
           <button type="button" onClick={showCourses} className="flex items-center gap-2 text-sm font-semibold text-primary">15 courses · 5 levels<ArrowRight className="h-4 w-4" aria-hidden /></button>
+        </div>
+      </section>
+
+      <section className="border-b border-border bg-secondary/60 py-8" aria-labelledby="member-sign-in-heading">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="member-sign-in-heading" className="text-2xl font-semibold">Already learning or teaching with us?</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Choose your view and sign in to continue.</p>
+            </div>
+            <Button asChild variant="outline"><Link to="/auth">Member Sign In<ArrowRight aria-hidden /></Link></Button>
+          </div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { role: "Parent / Family", description: "Children, bookings and Compass reports", icon: Users },
+              { role: "Student", description: "My Curiosity Journey and progress", icon: GraduationCap },
+              { role: "Teacher", description: "Classes, requests and student progress", icon: School },
+              { role: "Center", description: "Teachers, branches and course sessions", icon: Building2 },
+            ].map((entry) => (
+              <Link key={entry.role} to="/auth" aria-label={`${entry.role} sign in`} className="group flex items-start gap-3 rounded-lg border border-border bg-card p-4 transition hover:border-primary/50">
+                <entry.icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+                <span>
+                  <span className="flex items-center gap-1 font-semibold group-hover:text-primary">{entry.role}<ArrowRight className="size-3.5" aria-hidden /></span>
+                  <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{entry.description}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

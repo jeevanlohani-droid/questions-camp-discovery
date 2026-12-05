@@ -19,12 +19,12 @@ export function matchesCoursePrice(price: { active: boolean; currency: string; u
   return price.active && price.currency === "usd" && price.unit_amount === monthlyCents && price.recurring?.interval === "month" && price.recurring.interval_count === 1;
 }
 
-/** Original seeded tiers; live displays and checkout use public.program_pricing. */
+/** Standard course terms; live displays and checkout use public.program_pricing. */
 export function courseTier(level: number, modality: string) {
   if (!Number.isInteger(level) || level < 1 || level > 5 || (modality !== "online" && modality !== "in_person")) return null;
   return {
-    monthlyCents: modality === "in_person" ? 12000 : level === 1 ? 8000 : 9000,
-    months: level === 1 && modality === "in_person" ? 4 : 3,
+    monthlyCents: modality === "in_person" ? 12000 : 8000,
+    months: 3,
   };
 }
 
