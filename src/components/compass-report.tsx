@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { ladderQuery } from "@/lib/program";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
-import { Lock, RefreshCw, Sparkles, TrendingUp } from "lucide-react";
+import { Lock, Sparkles, TrendingUp } from "lucide-react";
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer, Legend } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,62 +12,37 @@ import type { CompassAccess } from "@/lib/compass-retakes";
 import { davinciChat } from "@/lib/compass.functions";
 import { asRespondent, bandFor, fmtScore, GUIDANCE, readScores, strengthAndGrowth, strengthsAndGrowth, VERSION_LABEL, type CompassResult } from "@/lib/compass";
 
+import { CompassAbout, CuriosityRadar, DimensionBreakdown, OverallProfile } from "./compass-report-visuals";
+import { ParentProfile, TeacherClassReport } from "./compass-audience-reports";
+import { reportNormsQuery } from "@/lib/compass-reports";
+import { TEMPLATE_DIMENSIONS } from "@/lib/compass-template";
+import { DIMENSION_TONE } from "@/lib/compass-reports";
+
 export type Audience = "student" | "parent" | "teacher";
 
-type Props = { studentId: string; name: string; result: CompassResult; history: CompassResult[]; enrolled: boolean; canRetake: boolean; audience: Audience; other?: CompassResult | undefined; access?: CompassAccess | undefined };
+type Props = { studentId: string; name: string; result: CompassResult; history: CompassResult[]; enrolled: boolean; canRetake: boolean; audience: Audience; other?: CompassResult | undefined; access?: CompassAccess | undefined; viewerId: string };
 
-export function CompassReport({ studentId, name, result, history: all, enrolled, canRetake, audience, other, access }: Props) {
+export function CompassReport({ studentId, name, result, history: all, enrolled, canRetake, audience, other, access, viewerId }: Props) {
+  const norms = useQuery(reportNormsQuery([result.id, ...(other ? [other.id] : [])]));
   const respondent = asRespondent(result.respondent);
   const history = all.filter((h) => asRespondent(h.respondent) === respondent);
   const { growth } = strengthAndGrowth(result);
   const baseline = enrolled && history.length > 1 && history[0]?.id !== result.id ? history[0] : undefined;
-  const scores = readScores(result);
-  const base = baseline ? readScores(baseline) : null;
-  const chart = scores.map((d, i) => ({ dim: d.name, latest: d.value, ...(base && { baseline: base[i]?.value ?? 0 }) }));
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <p className="text-sm font-semibold uppercase tracking-wide text-primary">Curiosity Compass — Report</p>
-      <p className="mt-2 inline-block rounded-full bg-muted px-3 py-1 text-sm font-medium" data-testid="compass-version">{VERSION_LABEL[respondent]}</p>
-      <h1 className="mt-1 font-display text-4xl font-semibold">{name}'s Curiosity Profile</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Taken {new Date(result.created_at).toLocaleDateString()}</p>
-
-      <section className="mt-6 rounded-xl bg-hero p-6 text-hero-foreground">
-        <p className="text-sm opacity-80">Overall Curiosity Profile</p>
-        <div className="mt-2 flex flex-wrap items-center gap-3">
-          <span className="font-display text-4xl font-semibold" data-testid="compass-overall">{fmtScore(result.overall_score)} <span className="text-lg font-normal opacity-80">/ 4.00 overall</span></span>
-          <span className="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground" data-testid="compass-band">{result.band}</span>
-        </div>
-        <p className="mt-4 max-w-2xl text-sm opacity-90">Scores show how often each curiosity habit showed up over the past month, from 1 (Rarely) to 4 (Very Often). The goal is growth, not ranking.</p>
-      </section>
-
-      <section className="mt-6 rounded-xl border border-border bg-card p-6">
-        <h2 className="font-display text-2xl font-semibold">Curiosity Map</h2>
-        <p className="text-sm text-muted-foreground">Each spoke shows how often that behaviour shows up, from 1 (Rarely) to 4 (Very Often).</p>
-        <div className="mt-4 h-[380px]" aria-label="Curiosity Map radar chart">
-          <ResponsiveContainer width="100%" height="100%">
-            <RadarChart data={chart} outerRadius="72%">
-              <PolarGrid stroke="var(--border)" />
-              <PolarAngleAxis dataKey="dim" tick={{ fill: "var(--foreground)", fontSize: 12 }} />
-              <PolarRadiusAxis domain={[1, 4]} tick={false} axisLine={false} />
-              {base && <Radar name="Baseline" dataKey="baseline" stroke="var(--accent)" fill="var(--accent)" fillOpacity={0.15} isAnimationActive={false} />}
-              <Radar name={base ? "Latest" : "Profile"} dataKey="latest" stroke="var(--primary)" fill="var(--primary)" fillOpacity={0.35} isAnimationActive={false} />
-              {base && <Legend />}
-            </RadarChart>
-          </ResponsiveContainer>
-        </div>
-        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-          {scores.map((d, i) => (
-            <li key={d.key} className="flex justify-between rounded-md bg-muted px-3 py-2 text-sm">
-              <span>{d.name}</span>
-              <span className="font-semibold">
-                <span className="mr-2 rounded-full bg-card px-2 py-0.5 text-xs font-medium text-primary" data-testid="dimension-band">{bandFor(d.value)}</span>
-                {fmtScore(d.value)}{base && <span className="ml-2 text-primary">{d.value - (base[i]?.value ?? 0) >= 0 ? "+" : ""}{(d.value - (base[i]?.value ?? 0)).toFixed(2)}</span>}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
+    <div className="compass-report-page"><div className="compass-report-inner">
+      <CompassAbout audience={audience} />
+      <div className="my-6">
+        <h1>{audience === "teacher" ? "Class Curiosity Profiles" : audience === "parent" ? "Curiosity Profiles" : `${name}'s Curiosity Profile`}</h1>
+        <p className="compass-subtitle mt-1">{audience === "teacher" ? 'Click "View" to open any student’s full detailed report. Percentiles require 3+ respondents.' : `Completed ${new Date(result.created_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`}</p>
+        <p className="mt-2 text-xs font-semibold text-primary" data-testid="compass-version">{VERSION_LABEL[respondent]}</p>
+      </div>
+      {audience === "parent" ? <ParentProfile name={name} result={result} norms={norms.data?.[result.id]} /> : audience === "teacher" ? <TeacherClassReport userId={viewerId} studentId={studentId} result={result} norms={norms.data ?? {}} /> : <>
+        <OverallProfile result={result} norms={norms.data?.[result.id]} />
+        <section className="compass-card mt-5 p-6"><h2>Curiosity Map</h2><p className="compass-subtitle mt-1">Each spoke shows how often you demonstrate that curiosity behaviour (1–4).</p><CuriosityRadar result={result} baseline={baseline} /></section>
+      </>}
+      <DimensionBreakdown result={result} norms={norms.data?.[result.id]} audience={audience} />
+      {audience === "student" && <section className="compass-card compass-recommendations mt-5 p-6"><h2>Recommended areas to work on</h2><p className="compass-subtitle mb-4">Based on your responses, these dimensions offer the best growth opportunities.</p>{strengthsAndGrowth(result).growth.map((d) => <div key={d.key} className={`mb-4 flex gap-3 ${DIMENSION_TONE[d.key]}`}><span className="compass-dot" /><div><h3 className="font-sans text-base font-bold">{d.name}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{TEMPLATE_DIMENSIONS[d.key].studentTip}</p><p className="mt-2 text-xs text-muted-foreground">Per-dimension practice tip · provisional — pending finalization</p></div></div>)}</section>}
+      <p className="mt-4 text-center text-xs text-muted-foreground">Percentiles use actual respondents, with separate student and parent norms (requires 3+). The goal is growth, not ranking.</p>
       <Feedback audience={audience} result={result} />
       {other && audience !== "student" && <SelfVsParent name={name} a={respondent === "student" ? result : other} b={respondent === "student" ? other : result} />}
 
@@ -80,7 +55,7 @@ export function CompassReport({ studentId, name, result, history: all, enrolled,
         <ConversionPlugs growthName={growth.name} courseSlug={growth.courseSlug} />
       )}
       {canRetake && <div className="mt-6"><CompassRetakeControl studentId={studentId} respondent={respondent} access={access} /></div>}
-    </div>
+    </div></div>
   );
 }
 
@@ -88,7 +63,7 @@ function RetakeTracker({ history }: { history: CompassResult[] }) {
   const first = history[0];
   const last = history[history.length - 1];
   return (
-    <section className="mt-6 rounded-xl border border-border bg-card p-6" data-testid="retake-tracker">
+    <section className="mt-6 compass-card p-6" data-testid="retake-tracker">
       <h2 className="flex items-center gap-2 font-display text-2xl font-semibold"><TrendingUp className="size-5 text-primary" />Retake tracking</h2>
       {first && last && history.length > 1 ? (
         <p className="mt-2">Baseline {fmtScore(first.overall_score)} · {first.band} ({new Date(first.created_at).toLocaleDateString()}) → latest {fmtScore(last.overall_score)} · {last.band} ({new Date(last.created_at).toLocaleDateString()}) · {history.length} takes</p>
@@ -114,7 +89,7 @@ function DaVinci({ studentId, respondent }: { studentId: string; respondent: "st
   const m = useMutation({ mutationFn: (question: string) => ask({ data: { studentId, question, respondent } }) });
   const res = m.data;
   return (
-    <section className="mt-6 rounded-xl border-2 border-primary bg-card p-6" data-testid="davinci-panel">
+    <section className="mt-6 compass-card border-2 border-primary p-6" data-testid="davinci-panel">
       <h2 className="flex items-center gap-2 font-display text-2xl font-semibold"><Sparkles className="size-5 text-primary" />Ask DaVinci</h2>
       <p className="text-sm text-muted-foreground">Your curiosity guide, grounded on this profile.</p>
       <form className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); m.mutate(q); }}>
@@ -137,7 +112,7 @@ function ConversionPlugs({ growthName, courseSlug }: { growthName: string; cours
         <p className="mt-2"><strong>{title}</strong> is built to grow exactly that — through hands-on questions, projects and guided reflection.</p>
         <Button asChild className="mt-4 bg-accent text-accent-foreground hover:bg-accent/90"><Link to="/listings">Enrol in {title}</Link></Button>
       </section>
-      <section className="rounded-xl border border-border bg-card p-6">
+      <section className="compass-card p-6">
         <h2 className="font-display text-xl font-semibold">What you'd unlock by enrolling</h2>
         <ul className="mt-3 space-y-2">
           {["DaVinci, your AI curiosity guide", "A personalized Curiosity Journey", "Retake tracking: baseline → latest"].map((t) => (
@@ -157,7 +132,7 @@ function ConversionPlugs({ growthName, courseSlug }: { growthName: string; cours
 function Feedback({ audience, result }: { audience: Audience; result: CompassResult }) {
   const { strengths, growth } = strengthsAndGrowth(result);
   const list = (xs: typeof strengths) => xs.map((d) => d.name).join(" and ");
-  const box = "mt-6 rounded-xl border border-border bg-card p-6";
+  const box = "mt-6 compass-card p-6";
   if (audience === "student")
     return (
       <section className={box} data-testid="feedback-student">
@@ -206,7 +181,7 @@ function SelfVsParent({ name, a, b }: { name: string; a: CompassResult; b: Compa
   const par = readScores(b);
   const chart = self.map((d, i) => ({ dim: d.name, self: d.value, parent: par[i]?.value ?? 0 }));
   return (
-    <section className="mt-6 rounded-xl border border-border bg-card p-6" data-testid="self-vs-parent">
+    <section className="mt-6 compass-card p-6" data-testid="self-vs-parent">
       <h2 className="font-display text-2xl font-semibold">Self-report vs parent-observed</h2>
       <p className="text-sm text-muted-foreground">How {name} sees their curiosity ({new Date(a.created_at).toLocaleDateString()}) alongside what a parent observed ({new Date(b.created_at).toLocaleDateString()}). Differences are normal and a great starting point for conversation.</p>
       <div className="mt-4 h-[340px]" aria-label="Self vs parent radar chart">

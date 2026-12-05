@@ -106,6 +106,13 @@
       "when": 1796499349420,
       "tag": "0014_enable_compass_daily_reminders",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796499921174,
+      "tag": "0015_compass_private_empirical_norms",
+      "breakpoints": true
     }
   ]
 }

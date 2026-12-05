@@ -66,6 +66,8 @@
   --color-warning: var(--warning);
   --color-hero: var(--hero);
   --color-hero-foreground: var(--hero-foreground);
+  --color-report-border: var(--report-border);
+  --color-report-tip-border: var(--report-tip-border);
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --color-sidebar: var(--sidebar);
@@ -172,6 +174,67 @@
 .level-badge { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 2rem; height: 1.5rem; padding: 0 .4rem; border: 1px solid color-mix(in oklab, var(--level-tone) 40%, var(--background)); border-radius: .75rem; color: var(--level-tone); background: color-mix(in oklab, var(--level-tone) 7%, var(--card)); font-size: .75rem; font-weight: 600; }
 .level-heading { color: var(--level-tone); }
 body { font-family: var(--font-sans); letter-spacing: 0; }
+
+/* Canonical Compass report tokens, isolated from marketplace branding. */
+:root {
+  --report-green: oklch(0.475837 0.077676 162.1631);
+  --report-border: oklch(0.933862 0.013306 159.9036);
+  --report-background: oklch(0.974063 0.003377 145.5495);
+  --report-tint: oklch(0.969757 0.009083 161.3534);
+  --report-ink: oklch(0.279852 0.034296 156.9901);
+  --report-text: oklch(0.528183 0.036720 157.4601);
+  --report-tip-background: oklch(0.986879 0.021403 95.2774);
+  --report-tip-border: oklch(0.924277 0.115127 95.7459);
+  --report-tip-text: oklch(0.555283 0.145505 48.9975);
+  --report-shadow: 0 1px 4px color-mix(in oklab, var(--report-ink) 5%, transparent);
+  --report-exploration: oklch(0.660708 0.133912 239.2375);
+  --report-persistence: oklch(0.662876 0.160232 152.3714);
+  --report-challenge: oklch(0.759691 0.141662 59.5105);
+  --report-questions: oklch(0.591647 0.210519 304.5052);
+  --report-perspective: oklch(0.653372 0.183481 23.6794);
+  --report-experiential: oklch(0.729115 0.126462 210.8169);
+  --report-tools: oklch(0.739130 0.151707 94.7720);
+}
+.compass-report-page { --primary: var(--report-green); --foreground: var(--report-ink); --muted-foreground: var(--report-text); background: var(--report-background); min-height: 75vh; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+.compass-report-inner { max-width: 920px; margin: 0 auto; padding: 36px 20px; }
+.compass-report-page h1, .compass-report-page h2, .compass-report-page h3 { font-family: -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: 0; }
+.compass-report-page h1 { font-size: 23px; font-weight: 800; }
+.compass-report-page h2 { font-size: 16px; font-weight: 700; }
+.compass-card { border: 1px solid var(--report-border); border-radius: 14px; background: var(--card); box-shadow: var(--report-shadow); }
+.compass-overall { border-radius: 14px; border: 1px solid color-mix(in oklab, var(--report-green) 20%, var(--card)); background: color-mix(in oklab, var(--report-green) 5%, var(--card)); }
+.compass-section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0; }
+.compass-about-text { font-size: 15px; color: var(--report-text); line-height: 1.65; }
+.compass-field-text { font-size: 17px; color: var(--report-text); line-height: 1.65; }
+.compass-subtitle { font-size: 13px; color: var(--muted-foreground); line-height: 1.6; }
+.compass-dimension-name { font-size: 19px; font-weight: 700; }
+.compass-dimension { border-left-width: 4px; border-left-color: var(--dimension-color); }
+.compass-exploration { --dimension-color: var(--report-exploration); }
+.compass-persistence { --dimension-color: var(--report-persistence); }
+.compass-challenge { --dimension-color: var(--report-challenge); }
+.compass-questions { --dimension-color: var(--report-questions); }
+.compass-perspective { --dimension-color: var(--report-perspective); }
+.compass-experiential { --dimension-color: var(--report-experiential); }
+.compass-tools { --dimension-color: var(--report-tools); }
+.compass-progress { background: var(--muted); }
+.compass-progress > div { background: var(--dimension-color, var(--report-green)); }
+.compass-percentile { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 20px; border: 1.5px solid var(--report-border); background: var(--muted); color: var(--muted-foreground); font-size: 10px; font-weight: 500; white-space: nowrap; }
+.compass-level-chip { display: inline-flex; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; color: var(--report-green); background: color-mix(in oklab, var(--report-persistence) 15%, var(--card)); white-space: nowrap; }
+.compass-band-emerging { background: var(--muted); color: var(--report-text); }
+.compass-band-developing { background: color-mix(in oklab, var(--report-challenge) 20%, var(--card)); color: var(--report-tip-text); }
+.compass-band-very-strong { background: color-mix(in oklab, var(--report-persistence) 22%, var(--card)); }
+.compass-report-page .compass-growth-card h3, .compass-report-page .compass-growth-card h4 { color: var(--report-ink); }
+.compass-radar { height: 440px; max-width: 620px; margin: auto; }
+.compass-radar-small { height: 330px; max-width: 440px; margin: auto; }
+.compass-tip, .compass-growth-card, .compass-recommendations { background: var(--report-tip-background); border: 1px solid var(--report-tip-border); border-radius: 10px; color: var(--report-tip-text); }
+.compass-tip-text { font-size: 15px; color: var(--report-tip-text); line-height: 1.6; }
+.compass-growth-card { border-radius: 14px; border-left: 3px solid var(--dimension-color); padding: 16px; margin-bottom: 10px; }
+.compass-info-banner { background: var(--report-tint); border-radius: 10px; padding: 12px 14px; font-size: 12px; color: var(--report-text); line-height: 1.65; }
+.compass-strength-row { display: flex; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--report-border); }
+.compass-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--dimension-color); flex-shrink: 0; margin-top: 4px; }
+.compass-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.compass-table th { font-weight: 600; font-size: 11px; color: var(--muted-foreground); border-bottom: 1.5px solid var(--report-border); padding: 9px 6px; white-space: nowrap; }
+.compass-table td { border-bottom: 1px solid var(--report-border); padding: 11px 6px; }
+@media (max-width: 600px) { .compass-radar { height: 330px; } .compass-radar-small { height: 300px; } .compass-report-inner { padding: 24px 16px; } }
 @media (max-width: 640px) {
  .camp-hero-wash { background: color-mix(in oklab, var(--background) 86%, transparent); }
 }

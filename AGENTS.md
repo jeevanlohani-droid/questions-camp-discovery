@@ -50,3 +50,4 @@ use the editor.
 - Compass tier (full vs report-only) is derived from enrollments at read time; DaVinci (src/lib/compass.server.ts) re-checks enrollment server-side. Why: entitlement follows enrollment, not result ownership.
 - Compass refresh notifications use one daily SQL job and recipient-only RLS, deduplicated by recipient, result, and phase. Why: reminders are time-based and must reach linked parent/student accounts without duplicate pings.
 - PageBack supplies global history fallback; Compass reports return to the list and the questionnaire owns previous-question navigation. Why: direct-entry screens need safe exits without re-entering completed questions.
+- Compass reports share canonical-copy and visual modules; percentile reads use compass_report_norms with authorized targets, distinct latest real respondents, separate respondent cohorts and midrank ties; class summaries stay enrolled/RLS-scoped. Why: no fabricated norms or standalone teacher access.

@@ -796,6 +796,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      compass_report_norms: { Args: { _result_ids: string[] }; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

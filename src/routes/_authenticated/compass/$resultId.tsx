@@ -48,5 +48,6 @@ function ReportPage() {
   const resp = asRespondent(result.respondent);
   const canRetake = resp === "parent" ? audience === "parent" : audience !== "teacher";
   const other = [...data.results].reverse().find((x) => asRespondent(x.respondent) !== resp);
-  return <CompassReport studentId={data.student.id} name={data.student.name} result={result} history={data.results} enrolled={data.enrolled} canRetake={canRetake} audience={audience} other={other} access={data.access[resp]} />;
+  if (audience === "teacher" && !data.enrolled) return <p className="p-10">Instructor reports are available only within an enrolled course.</p>;
+  return <CompassReport studentId={data.student.id} name={data.student.name} result={result} history={data.results} enrolled={data.enrolled} canRetake={canRetake} audience={audience} other={other} access={data.access[resp]} viewerId={user.id} />;
 }

@@ -35,3 +35,10 @@
 - [x] Enforce $15 single-result standalone retakes and three-month enrolled windows
 - [x] Parent and linked-student refresh notifications via daily checks (up to one day of delivery delay)
 - [x] Verify navigation, locks, paid/free retake read-back, backend rejection, and reminder deduplication; do not publish
+
+# Canonical Compass report redesign
+- [x] Student dimension breakdown and radar in the specified report style
+- [x] Parent child summary layout and enrolled-only teacher class report
+- [x] Real respondent percentile norms with a three-respondent minimum (latest unique respondents, separate student/parent cohorts, demo/test accounts excluded)
+- [x] Preserve and verify scoring, tier access, comparisons, retakes, and navigation
+- [x] Match supplied canonical HTML copy and styling; replace template sample scores/bands/questions with authoritative v9.0 data
