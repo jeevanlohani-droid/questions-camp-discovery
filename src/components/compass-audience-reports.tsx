@@ -1,22 +1,42 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Eye, Lightbulb, Star, UserRound } from "lucide-react";
+import { Eye, Lightbulb, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { asRespondent, DIMENSIONS, fmtScore, readScores, type CompassResult } from "@/lib/compass";
+import { asRespondent, compassHomeQuery, DIMENSIONS, fmtScore, readScores, type CompassResult } from "@/lib/compass";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { classProfile, DIMENSION_TONE, teacherCompassQuery, type NormMap, type ReportNorms } from "@/lib/compass-reports";
 import { TEMPLATE_DIMENSIONS } from "@/lib/compass-template";
 import { CuriosityRadar, LevelChip, OverallProfile, PercentileBadge } from "./compass-report-visuals";
 
+export function ParentChildPicker({ viewerId, studentId, respondent }: { viewerId: string; studentId: string; respondent: "student" | "parent" }) {
+  const family = useQuery(compassHomeQuery(viewerId));
+  const navigate = useNavigate();
+  const children = family.data?.students.filter((child) => child.parent_id === viewerId) ?? [];
+  if (children.length < 2) return null;
+  return <div className="mb-5 max-w-sm space-y-2">
+    <label htmlFor="compass-child-picker" className="text-sm font-semibold">Child</label>
+    <Select value={studentId} onValueChange={(id) => {
+      const results = family.data?.results.filter((r) => r.student_record_id === id) ?? [];
+      const latest = results.find((r) => asRespondent(r.respondent) === respondent) ?? results[0];
+      if (latest) void navigate({ to: "/compass/$resultId", params: { resultId: latest.id } });
+      else void navigate({ to: "/children/$id", params: { id } });
+    }}>
+      <SelectTrigger id="compass-child-picker" className="bg-card" aria-label="Choose child"><SelectValue /></SelectTrigger>
+      <SelectContent>{children.map((child) => <SelectItem key={child.id} value={child.id}>{child.name}{family.data?.results.some((r) => r.student_record_id === child.id) ? "" : " · No profile yet"}</SelectItem>)}</SelectContent>
+    </Select>
+  </div>;
+}
+
 export function ParentProfile({ name, result, norms }: { name: string; result: CompassResult; norms: ReportNorms | undefined }) {
   const sorted = [...readScores(result)].sort((a, b) => b.value - a.value);
   const strengths = sorted.slice(0, 3), growth = sorted.slice(-2).reverse();
-  return <div className="grid items-start gap-5 md:grid-cols-2" data-testid="parent-profile-layout">
+  return <div className="w-full" data-testid="parent-profile-layout">
     <article className="compass-card space-y-5 p-6">
       <div><h2 className="text-lg font-bold">{name}</h2><p className="compass-subtitle">Profile from {new Date(result.created_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</p></div>
       <OverallProfile result={result} norms={norms} compact />
-      <CuriosityRadar result={result} small />
+      <div><h3 className="mt-5 text-xl font-semibold">Curiosity Map</h3><CuriosityRadar result={result} /></div>
       <p className="compass-info-banner">The Curiosity Compass measures seven curiosity-driven learning behaviours that are central to independent thinking and long-term academic growth. Each dimension reflects a developing skill and habit — both can be strengthened with the right learning experiences.</p>
       <div className="border-t border-report-border pt-5"><h3 className="flex items-center gap-2 font-sans text-sm font-bold"><Star className="size-4 text-accent" />Notable strengths</h3>
         {strengths.map((d) => <div key={d.key} className={`compass-strength-row ${DIMENSION_TONE[d.key]}`}><span className="compass-dot" /><div className="min-w-0 flex-1"><div className="mb-2 flex flex-wrap items-center gap-2"><h4 className="text-base font-bold">{d.name}</h4><LevelChip score={d.value} /></div><div className="flex items-center gap-2"><Progress className="compass-progress h-1.5" value={d.value / 4 * 100} /><PercentileBadge value={norms?.dimensions[d.key]} /></div><p className="compass-subtitle mt-2">{TEMPLATE_DIMENSIONS[d.key].parentDesc}</p></div></div>)}
@@ -26,7 +46,6 @@ export function ParentProfile({ name, result, norms }: { name: string; result: C
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">These are not weaknesses — they are growth opportunities that QCamp's curriculum actively targets.</p>
       </div>
     </article>
-    <article className="compass-card flex min-h-80 flex-col items-center justify-center border-dashed p-6 text-center" data-testid="no-profile-placeholder"><div className="mb-3 flex size-12 items-center justify-center rounded-full bg-muted"><UserRound className="size-5 text-muted-foreground" /></div><h3 className="font-sans text-sm font-bold">Second Child</h3><p className="mt-2 max-w-52 text-xs leading-relaxed text-muted-foreground">No Curiosity Profile yet. Ask your child to complete the Curiosity Compass survey to see their profile here.</p></article>
   </div>;
 }
 

@@ -13,7 +13,7 @@ import { davinciChat } from "@/lib/compass.functions";
 import { asRespondent, bandFor, fmtScore, GUIDANCE, readScores, strengthAndGrowth, strengthsAndGrowth, VERSION_LABEL, type CompassResult } from "@/lib/compass";
 
 import { CompassAbout, CuriosityRadar, DimensionBreakdown, OverallProfile } from "./compass-report-visuals";
-import { ParentProfile, TeacherClassReport } from "./compass-audience-reports";
+import { ParentChildPicker, ParentProfile, TeacherClassReport } from "./compass-audience-reports";
 import { reportNormsQuery } from "@/lib/compass-reports";
 import { TEMPLATE_DIMENSIONS } from "@/lib/compass-template";
 import { DIMENSION_TONE } from "@/lib/compass-reports";
@@ -32,10 +32,11 @@ export function CompassReport({ studentId, name, result, history: all, enrolled,
     <div className="compass-report-page"><div className="compass-report-inner">
       <CompassAbout audience={audience} />
       <div className="my-6">
-        <h1>{audience === "teacher" ? "Class Curiosity Profiles" : audience === "parent" ? "Curiosity Profiles" : `${name}'s Curiosity Profile`}</h1>
+        <h1>{audience === "teacher" ? "Class Curiosity Profiles" : `${name}'s Curiosity Profile`}</h1>
         <p className="compass-subtitle mt-1">{audience === "teacher" ? 'Click "View" to open any student’s full detailed report. Percentiles require 3+ respondents.' : `Completed ${new Date(result.created_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`}</p>
         <p className="mt-2 text-xs font-semibold text-primary" data-testid="compass-version">{VERSION_LABEL[respondent]}</p>
       </div>
+      {audience === "parent" && <ParentChildPicker viewerId={viewerId} studentId={studentId} respondent={respondent} />}
       {audience === "parent" ? <ParentProfile name={name} result={result} norms={norms.data?.[result.id]} /> : audience === "teacher" ? <TeacherClassReport userId={viewerId} studentId={studentId} result={result} norms={norms.data ?? {}} /> : <>
         <OverallProfile result={result} norms={norms.data?.[result.id]} />
         <section className="compass-card mt-5 p-6"><h2>Curiosity Map</h2><p className="compass-subtitle mt-1">Each spoke shows how often you demonstrate that curiosity behaviour (1–4).</p><CuriosityRadar result={result} baseline={baseline} /></section>

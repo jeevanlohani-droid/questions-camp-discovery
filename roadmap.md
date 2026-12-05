@@ -42,3 +42,8 @@
 - [x] Real respondent percentile norms with a three-respondent minimum (latest unique respondents, separate student/parent cohorts, demo/test accounts excluded)
 - [x] Preserve and verify scoring, tier access, comparisons, retakes, and navigation
 - [x] Match supplied canonical HTML copy and styling; replace template sample scores/bands/questions with authoritative v9.0 data
+
+# Parent Compass single-child deep dive
+- [x] Remove the second-child column and placeholder; use a child-specific title and full-width radar, strengths, and growth areas
+- [x] Add a saved-child picker while preserving report versions and existing tier controls
+- [x] Verify switching children and desktop/mobile reports; do not publish
