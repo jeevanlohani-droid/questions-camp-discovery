@@ -66,7 +66,7 @@ export function CompassReport({ studentId, name, result, history: all, enrolled,
         </ul>
       </section>
 
-      <Feedback audience={audience} name={name} result={result} />
+      <Feedback audience={audience} result={result} />
       {other && audience !== "student" && <SelfVsParent name={name} a={respondent === "student" ? result : other} b={respondent === "student" ? other : result} />}
 
       {enrolled ? (
@@ -154,7 +154,7 @@ function ConversionPlugs({ growthName, courseSlug }: { growthName: string; cours
   );
 }
 
-function Feedback({ audience, name, result }: { audience: Audience; name: string; result: CompassResult }) {
+function Feedback({ audience, result }: { audience: Audience; result: CompassResult }) {
   const { strengths, growth } = strengthsAndGrowth(result);
   const list = (xs: typeof strengths) => xs.map((d) => d.name).join(" and ");
   const box = "mt-6 rounded-xl border border-border bg-card p-6";
@@ -162,8 +162,9 @@ function Feedback({ audience, name, result }: { audience: Audience; name: string
     return (
       <section className={box} data-testid="feedback-student">
         <h2 className="font-display text-2xl font-semibold">Your curiosity feedback</h2>
-        <p className="mt-2">You are especially strong at <strong>{list(strengths)}</strong> — keep using those habits!</p>
-        <p className="mt-2">You can keep growing in <strong>{list(growth)}</strong>. Every question you ask and every new thing you try helps your curiosity grow.</p>
+        <p className="mt-2">You are especially strong at: <strong>{list(strengths)}</strong></p>
+        <p className="mt-2">You can continue growing in: <strong>{list(growth)}</strong></p>
+        <p className="mt-2">Remember: curiosity grows through practice and exploration.</p>
       </section>
     );
   if (audience === "parent")
@@ -174,11 +175,11 @@ function Feedback({ audience, name, result }: { audience: Audience; name: string
           <div><h3 className="font-semibold text-primary">Strengths</h3><ul className="mt-1 list-disc pl-5 text-sm">{strengths.map((d) => <li key={d.key}>{d.name} ({fmtScore(d.value)} · {bandFor(d.value)})</li>)}</ul></div>
           <div><h3 className="font-semibold text-primary">Areas to develop</h3><ul className="mt-1 list-disc pl-5 text-sm">{growth.map((d) => <li key={d.key}>{d.name} ({fmtScore(d.value)} · {bandFor(d.value)})</li>)}</ul></div>
           <div><h3 className="font-semibold text-primary">How to support at home</h3><ul className="mt-1 list-disc pl-5 text-sm">
-            <li>Encourage questions — and ask {name} what they wonder about.</li>
-            <li>Discuss ideas at home, including how others might see them.</li>
-            <li>Support exploring new interests.</li>
-            {growth.map((d) => <li key={d.key}>{GUIDANCE[d.key].home}</li>)}
-          </ul></div>
+            <li>Encourage questions</li>
+            <li>Discuss ideas at home</li>
+            <li>Support exploring new interests</li>
+          </ul><p className="mt-3 text-sm font-medium text-muted-foreground">Per-dimension parent tips (provisional — pending finalization)</p>
+          <ul className="mt-1 list-disc pl-5 text-sm">{growth.map((d) => <li key={d.key}>{GUIDANCE[d.key].home}</li>)}</ul></div>
         </div>
       </section>
     );
@@ -188,7 +189,12 @@ function Feedback({ audience, name, result }: { audience: Audience; name: string
       <div className="mt-3 grid gap-4 md:grid-cols-3">
         <div><h3 className="font-semibold text-primary">Strengths</h3><ul className="mt-1 list-disc pl-5 text-sm">{strengths.map((d) => <li key={d.key}>{d.name} ({fmtScore(d.value)} · {bandFor(d.value)})</li>)}</ul></div>
         <div><h3 className="font-semibold text-primary">Growth Areas</h3><ul className="mt-1 list-disc pl-5 text-sm">{growth.map((d) => <li key={d.key}>{d.name} ({fmtScore(d.value)} · {bandFor(d.value)})</li>)}</ul></div>
-        <div><h3 className="font-semibold text-primary">Instructor Strategies</h3><ul className="mt-1 list-disc pl-5 text-sm">{growth.map((d) => <li key={d.key}>{GUIDANCE[d.key].strategy}</li>)}</ul></div>
+        <div><h3 className="font-semibold text-primary">Instructor Strategies</h3><ul className="mt-1 list-disc pl-5 text-sm">
+          <li>Encourage productive struggle</li>
+          <li>Guide students to explore multiple information sources</li>
+          <li>Promote question-driven discussions</li>
+        </ul><p className="mt-3 text-sm font-medium text-muted-foreground">Per-dimension strategies (provisional — pending finalization)</p>
+        <ul className="mt-1 list-disc pl-5 text-sm">{growth.map((d) => <li key={d.key}>{GUIDANCE[d.key].strategy}</li>)}</ul></div>
       </div>
     </section>
   );
