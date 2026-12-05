@@ -15,6 +15,7 @@
 - [x] Curiosity Compass included on every course tier
 
 # Own-account Stripe switch
+- [x] Read-only mismatch diagnosis: confirmed current preview uses the managed test connection; report saved own-account credential identities as unverified, not inferred from secret names or unrelated chat-tool access
 - [x] Keep official course and Compass amounts unchanged
 - [x] Collect the publishable key through a secure field
 - [ ] Switch embedded checkout to the existing Stripe account — blocked on verified own-account access, browser-usable publishable-key configuration, and matching price links
