@@ -7,6 +7,8 @@ import { Progress } from "@/components/ui/progress";
 import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ArrowLeft } from "lucide-react";
+import { CompassRetakeControl } from "@/components/compass-retake-control";
 import { asRespondent, compassStudentQuery, DIMENSIONS, ETHICS_NOTE, INTRO, itemsFor, SCALE, VERSION_LABEL, type DimensionKey, type Respondent } from "@/lib/compass";
 
 
@@ -24,8 +26,8 @@ export const Route = createFileRoute("/_authenticated/compass/take")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  errorComponent: () => <p className="p-10" role="alert">Could not load the Compass. Please refresh.</p>,
-  notFoundComponent: () => <p className="p-10">Child not found.</p>,
+  errorComponent: () => <div className="p-10"><Button asChild variant="outline"><Link to="/compass">Back</Link></Button><p className="mt-4" role="alert">Could not load the Compass. Please refresh.</p></div>,
+  notFoundComponent: () => <div className="p-10"><Button asChild variant="outline"><Link to="/compass">Back</Link></Button><p className="mt-4">Child not found.</p></div>,
   component: Take,
 });
 
@@ -70,10 +72,13 @@ function Questionnaire({ studentId, respondent }: { studentId: string; responden
     },
     onError: (e: Error) => toast.error(e.message),
   });
-  if (!data.student) return <p className="p-10">This child isn't on your account.</p>;
+  const backToList = <Button asChild variant="ghost" size="sm" className="mb-4"><Link to="/compass"><ArrowLeft className="size-4" />Back</Link></Button>;
+  if (!data.student) return <div className="p-10">{backToList}<p>This child isn't on your account.</p></div>;
+  if (!data.access[respondent].allowed) return <div className="mx-auto max-w-2xl px-4 py-10">{backToList}<h1 className="font-display text-3xl font-semibold">Curiosity Compass</h1><div className="mt-6"><CompassRetakeControl studentId={studentId} respondent={respondent} access={data.access[respondent]} /></div></div>;
   if (step < 0)
     return (
       <div className="mx-auto max-w-2xl px-4 py-10" data-testid="compass-intro">
+        {backToList}
         <p className="text-sm font-semibold uppercase tracking-wide text-primary">Curiosity Compass · {data.student.name}</p>
         <p className="mt-2 inline-block rounded-full bg-muted px-3 py-1 text-sm font-medium">{VERSION_LABEL[respondent]}</p>
         <h1 className="mt-4 font-display text-3xl font-semibold">Before you start</h1>
@@ -91,7 +96,8 @@ function Questionnaire({ studentId, respondent }: { studentId: string; responden
         <Button className="mt-8" onClick={() => setStep(0)}>Start the questions</Button>
       </div>
     );
-  const item = ITEMS[step]!;
+  const item = ITEMS[step];
+  if (!item) return null;
   const value = answers[step];
   const last = step === ITEMS.length - 1;
   return (
@@ -115,7 +121,7 @@ function Questionnaire({ studentId, respondent }: { studentId: string; responden
         ))}
       </div>
       <div className="mt-8 flex justify-between">
-        <Button variant="outline" onClick={() => setStep(step - 1)}>Back</Button>
+        <Button variant="outline" onClick={() => { if (step === 0) nav({ to: "/compass" }); else setStep(step - 1); }}><ArrowLeft className="size-4" />Back</Button>
         {last ? (
           <Button disabled={answers.some((a) => !a) || submit.isPending} onClick={() => submit.mutate()}>{submit.isPending ? "Scoring…" : respondent === "parent" ? "See the results" : "See my results"}</Button>
         ) : (

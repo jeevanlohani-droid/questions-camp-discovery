@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { asRespondent, compassStudentQuery, fmtScore, strengthAndGrowth, VERSION_LABEL } from "@/lib/compass";
+import { CompassRetakeControl } from "./compass-retake-control";
 
 /** Latest Compass for a child; `enrolledOnly` hides it for standalone results (Journey/teacher surfaces). */
 export function CompassSummary({ studentId, canTake = false, enrolledOnly = false }: { studentId: string; canTake?: boolean; enrolledOnly?: boolean }) {
@@ -28,7 +29,7 @@ export function CompassSummary({ studentId, canTake = false, enrolledOnly = fals
       )}
       <div className="mt-3 flex flex-wrap gap-2">
         {[latest, parent].map((r) => r && <Button key={r.id} asChild size="sm" variant="outline"><Link to="/compass/$resultId" params={{ resultId: r.id }}>{asRespondent(r.respondent) === "parent" ? "View parent report" : "View Compass report"}</Link></Button>)}
-        {canTake && data.enrolled && <Button asChild size="sm"><Link to="/compass/take" search={{ student: studentId }}>{latest ? "Re-take your Curiosity Compass" : "Take your Curiosity Compass"}</Link></Button>}
+        {canTake && data.enrolled && <CompassRetakeControl studentId={studentId} respondent="student" access={data.access.student} />}
       </div>
     </section>
   );

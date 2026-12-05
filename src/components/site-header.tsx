@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { brandImages } from "@/lib/brand";
 import { Button } from "@/components/ui/button";
+import { Notifications } from "@/components/notifications";
 import { supabase } from "@/integrations/supabase/client";
 import { authUserQuery, myProfileQuery } from "@/lib/marketplace";
 
@@ -58,6 +59,7 @@ export function SiteHeader() {
           </Button>
           {user ? (
             <>
+              <Notifications userId={user.id} />
               <select
                 disabled={setRole.isPending}
                 aria-label="Preview view as"

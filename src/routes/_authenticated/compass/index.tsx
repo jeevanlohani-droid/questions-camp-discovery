@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { compassHomeQuery, fmtScore, VERSION_LABEL } from "@/lib/compass";
+import { CompassRetakeControl } from "@/components/compass-retake-control";
 
 export const Route = createFileRoute("/_authenticated/compass/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(compassHomeQuery(context.user.id)),
@@ -39,14 +40,14 @@ function CompassHome() {
               <p className="text-sm text-muted-foreground">{enrolled ? "Enrolled · full profile" : "Not enrolled · report only"}</p>
               {versions.map((v) => {
                 const latest = data.results.find((r) => r.student_record_id === s.id && r.respondent === v);
-                const canTake = (enrolled || data.credits[v] > 0) && (!latest || enrolled);
+                const access = data.access.find((a) => a.student_id === s.id)?.[v];
                 return (
                   <div key={v} className="mt-4 rounded-md bg-muted p-3" data-testid={`compass-version-${v}`}>
                     <p className="text-sm font-semibold">{VERSION_LABEL[v]}</p>
                     {latest ? <p className="text-sm">Latest: Overall {fmtScore(latest.overall_score)} / 4 · {latest.band}</p> : <p className="text-sm text-muted-foreground">Not taken yet</p>}
                     <div className="mt-2 flex flex-wrap gap-2">
                       {latest && <Button asChild size="sm" variant="outline"><Link to="/compass/$resultId" params={{ resultId: latest.id }}>View report</Link></Button>}
-                      {canTake && <Button asChild size="sm"><Link to="/compass/take" search={{ student: s.id, version: v }}>{latest ? "Re-take" : v === "parent" ? "Take parent version" : "Take the Compass"}</Link></Button>}
+                      <CompassRetakeControl studentId={s.id} respondent={v} access={access} />
                     </div>
                   </div>
                 );

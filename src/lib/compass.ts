@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import type { CompassAccess } from "./compass-retakes";
 
 export type CompassResult = Tables<"compass_results">;
 export type DimensionKey = "exploration" | "persistence" | "challenge" | "questions" | "perspective" | "experiential" | "tools";
@@ -103,15 +104,19 @@ export const compassStudentQuery = (studentId: string) =>
   queryOptions({
     queryKey: ["compass", studentId],
     queryFn: async () => {
-      const [s, r, e] = await Promise.all([
+      const [s, r, e, studentAccess, parentAccess] = await Promise.all([
         supabase.from("student_records").select("*").eq("id", studentId).maybeSingle(),
         supabase.from("compass_results").select("*").eq("student_record_id", studentId).order("created_at").limit(50),
         supabase.from("enrollments").select("id").eq("student_record_id", studentId).limit(1),
+        supabase.rpc("compass_access", { _student_id: studentId, _respondent: "student" }),
+        supabase.rpc("compass_access", { _student_id: studentId, _respondent: "parent" }),
       ]);
       if (s.error) throw s.error;
       if (r.error) throw r.error;
       if (e.error) throw e.error;
-      return { student: s.data, results: r.data ?? [], enrolled: (e.data ?? []).length > 0 };
+      if (studentAccess.error) throw studentAccess.error;
+      if (parentAccess.error) throw parentAccess.error;
+      return { student: s.data, results: r.data ?? [], enrolled: (e.data ?? []).length > 0, access: { student: studentAccess.data as unknown as CompassAccess, parent: parentAccess.data as unknown as CompassAccess } };
     },
   });
 
@@ -119,13 +124,14 @@ export const compassHomeQuery = (userId: string) =>
   queryOptions({
     queryKey: ["compass-home", userId],
     queryFn: async () => {
-      const [s, p, r, e] = await Promise.all([
+      const [s, p, r, e, a] = await Promise.all([
         supabase.from("student_records").select("*").or(`parent_id.eq.${userId},user_id.eq.${userId}`).order("created_at").limit(50),
         supabase.from("payments").select("id").eq("user_id", userId).eq("kind", "compass").eq("status", "paid").limit(100),
         supabase.from("compass_results").select("id,student_record_id,entitlement,respondent,overall_score,band,created_at").order("created_at", { ascending: false }).limit(200),
         supabase.from("enrollments").select("student_record_id").limit(300),
+        supabase.rpc("compass_access_list"),
       ]);
-      for (const q of [s, p, r, e]) if (q.error) throw q.error;
+      for (const q of [s, p, r, e, a]) if (q.error) throw q.error;
       const students = s.data ?? [];
       const ids = new Set(students.map((x) => x.id));
       const results = (r.data ?? []).filter((x) => ids.has(x.student_record_id));
@@ -135,6 +141,7 @@ export const compassHomeQuery = (userId: string) =>
         parent: paid - results.filter((x) => x.entitlement === "standalone" && x.respondent === "parent").length,
       };
       const enrolled = new Set((e.data ?? []).map((x) => x.student_record_id));
-      return { students, results, credits, enrolled };
+      const access = (a.data ?? []) as unknown as { student_id: string; student: CompassAccess; parent: CompassAccess }[];
+      return { students, results, credits, enrolled, access };
     },
   });

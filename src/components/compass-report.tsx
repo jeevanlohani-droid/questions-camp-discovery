@@ -7,14 +7,16 @@ import { Lock, RefreshCw, Sparkles, TrendingUp } from "lucide-react";
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer, Legend } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { CompassRetakeControl } from "./compass-retake-control";
+import type { CompassAccess } from "@/lib/compass-retakes";
 import { davinciChat } from "@/lib/compass.functions";
 import { asRespondent, bandFor, fmtScore, GUIDANCE, readScores, strengthAndGrowth, strengthsAndGrowth, VERSION_LABEL, type CompassResult } from "@/lib/compass";
 
 export type Audience = "student" | "parent" | "teacher";
 
-type Props = { studentId: string; name: string; result: CompassResult; history: CompassResult[]; enrolled: boolean; canRetake: boolean; audience: Audience; other?: CompassResult | undefined };
+type Props = { studentId: string; name: string; result: CompassResult; history: CompassResult[]; enrolled: boolean; canRetake: boolean; audience: Audience; other?: CompassResult | undefined; access?: CompassAccess | undefined };
 
-export function CompassReport({ studentId, name, result, history: all, enrolled, canRetake, audience, other }: Props) {
+export function CompassReport({ studentId, name, result, history: all, enrolled, canRetake, audience, other, access }: Props) {
   const respondent = asRespondent(result.respondent);
   const history = all.filter((h) => asRespondent(h.respondent) === respondent);
   const { growth } = strengthAndGrowth(result);
@@ -73,13 +75,11 @@ export function CompassReport({ studentId, name, result, history: all, enrolled,
         <>
           <RetakeTracker history={history} />
           <DaVinci studentId={studentId} respondent={respondent} />
-          {canRetake && (
-            <Button asChild className="mt-6"><Link to="/compass/take" search={{ student: studentId, ...(respondent === "parent" ? { version: "parent" as const } : {}) }}><RefreshCw className="size-4" />Re-take the Compass</Link></Button>
-          )}
         </>
       ) : (
         <ConversionPlugs growthName={growth.name} courseSlug={growth.courseSlug} />
       )}
+      {canRetake && <div className="mt-6"><CompassRetakeControl studentId={studentId} respondent={respondent} access={access} /></div>}
     </div>
   );
 }
@@ -93,7 +93,7 @@ function RetakeTracker({ history }: { history: CompassResult[] }) {
       {first && last && history.length > 1 ? (
         <p className="mt-2">Baseline {fmtScore(first.overall_score)} · {first.band} ({new Date(first.created_at).toLocaleDateString()}) → latest {fmtScore(last.overall_score)} · {last.band} ({new Date(last.created_at).toLocaleDateString()}) · {history.length} takes</p>
       ) : (
-        <p className="mt-2 text-muted-foreground">This is the baseline. Re-take after a few weeks of classes to see curiosity grow.</p>
+        <p className="mt-2 text-muted-foreground">This is the baseline. Free retakes open every three months to see curiosity grow.</p>
       )}
       <ol className="mt-3 space-y-1 text-sm">
         {history.map((h, i) => (

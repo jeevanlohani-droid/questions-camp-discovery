@@ -92,6 +92,20 @@
       "when": 1796499130901,
       "tag": "0012_compass_controlled_retakes",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796499319112,
+      "tag": "0013_compass_reminder_indexes_and_access_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796499349420,
+      "tag": "0014_enable_compass_daily_reminders",
+      "breakpoints": true
     }
   ]
 }

@@ -28,10 +28,10 @@
 - [x] Assessment, saved scoring, report with radar
 - [x] Enrolled full profile (DaVinci, retakes, Journey/parent/teacher) vs standalone report + plugs
 - [x] Post-checkout entry and seeded demo results
-- [ ] Replace placeholder questions and provisional percentile norms — waiting on the official bank from the user
+- [x] Replace placeholder questions and provisional percentile norms with the authoritative v9.0 bank
 
 # Compass navigation and controlled retakes
-- [ ] Back controls on every page and previous-question navigation
-- [ ] Enforce $15 single-result standalone retakes and three-month enrolled windows
-- [ ] Parent and student refresh notifications
-- [ ] Verify navigation, locks, payment read-back, and reminder rules; do not publish
+- [x] Back controls on every page and previous-question navigation
+- [x] Enforce $15 single-result standalone retakes and three-month enrolled windows
+- [x] Parent and linked-student refresh notifications via daily checks (up to one day of delivery delay)
+- [x] Verify navigation, locks, paid/free retake read-back, backend rejection, and reminder deduplication; do not publish

@@ -28,8 +28,11 @@ export async function askDaVinci(opts: { respondent: "student" | "parent"; name:
 export async function confirmCompassSession(sessionId: string, userId: string, env: StripeEnv) {
   const stripe = createStripeClient(env);
   const s = await stripe.checkout.sessions.retrieve(sessionId);
-  if (s.metadata?.["userId"] !== userId || s.metadata?.["kind"] !== "compass") return { paid: false };
+  if (s.metadata?.["userId"] !== userId || !["compass", "compass_retake"].includes(s.metadata?.["kind"] ?? "")) return { paid: false };
   const paid = s.payment_status === "paid" || s.payment_status === "no_payment_required";
-  if (paid) await supabaseAdmin.from("payments").update({ status: "paid", updated_at: new Date().toISOString() }).eq("stripe_session_id", sessionId).eq("user_id", userId);
+  if (paid) {
+    const saved = await supabaseAdmin.from("payments").update({ status: "paid", updated_at: new Date().toISOString() }).eq("stripe_session_id", sessionId).eq("user_id", userId).eq("environment", env).select("id").maybeSingle();
+    if (saved.error || !saved.data) return { paid: false };
+  }
   return { paid };
 }

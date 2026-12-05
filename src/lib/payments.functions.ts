@@ -29,3 +29,14 @@ export const createCompassCheckout = createServerFn({ method: "POST" })
     const { data: u } = await context.supabase.auth.getUser();
     return startCheckout({ kind: "compass", userId: context.userId, email: u.user?.email ?? undefined, returnUrl: data.returnUrl, environment: data.environment });
   });
+
+export const createCompassRetakeCheckout = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ studentId: z.string().uuid(), respondent: z.enum(["student", "parent"]), returnUrl: z.string().url(), environment: z.literal("sandbox") }).parse(d))
+  .handler(async ({ data, context }): Promise<Result> => {
+    const a = await context.supabase.rpc("compass_access", { _student_id: data.studentId, _respondent: data.respondent });
+    const access = a.data as { reason?: string } | null;
+    if (a.error || access?.reason !== "payment_required") return { error: "This questionnaire does not need a paid retake, or is not on your account." };
+    const { data: u } = await context.supabase.auth.getUser();
+    return startCheckout({ kind: "compass_retake", studentId: data.studentId, respondent: data.respondent, userId: context.userId, email: u.user?.email ?? undefined, returnUrl: data.returnUrl, environment: data.environment });
+  });

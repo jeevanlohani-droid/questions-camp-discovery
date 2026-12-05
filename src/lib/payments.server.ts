@@ -1,23 +1,26 @@
 import type Stripe from "stripe";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { COMPASS_PRICE_ID, coursePriceId, courseTier } from "./pricing";
+import { RETAKE_PRICE_ID, validRetakePrice } from "./compass-retakes";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage, resolveOrCreateCustomer } from "./stripe.server";
 
 type CheckoutInput =
   | { kind: "course"; level: number; modality: string; bookingRequestId: string; userId: string; email?: string | undefined; returnUrl: string; environment: StripeEnv }
   | { kind: "compass"; userId: string; email?: string | undefined; returnUrl: string; environment: StripeEnv };
+type RetakeInput = { kind: "compass_retake"; studentId: string; respondent: "student" | "parent"; userId: string; email?: string | undefined; returnUrl: string; environment: StripeEnv };
 
-export async function startCheckout(input: CheckoutInput): Promise<{ clientSecret: string } | { error: string }> {
-  const priceId = input.kind === "course" ? coursePriceId(input.level, input.modality) : COMPASS_PRICE_ID;
+export async function startCheckout(input: CheckoutInput | RetakeInput): Promise<{ clientSecret: string } | { error: string }> {
+  const priceId = input.kind === "course" ? coursePriceId(input.level, input.modality) : input.kind === "compass_retake" ? RETAKE_PRICE_ID : COMPASS_PRICE_ID;
   if (!priceId) return { error: "This course has no online price yet — send a request instead." };
-  const months = input.kind === "course" ? courseTier(input.level, input.modality)!.months : null;
+  const months = input.kind === "course" ? courseTier(input.level, input.modality)?.months ?? null : null;
   try {
     const stripe = createStripeClient(input.environment);
     const prices = await stripe.prices.list({ lookup_keys: [priceId], expand: ["data.product"] });
     const price = prices.data[0];
     if (!price) return { error: "Price not found" };
+    if (input.kind === "compass_retake" && !validRetakePrice(price, input.environment)) return { error: "The $15 test-mode retake price is not configured correctly." };
     const customer = await resolveOrCreateCustomer(stripe, { email: input.email, userId: input.userId });
-    const metadata: Record<string, string> = { userId: input.userId, kind: input.kind, priceId, ...(months && { months: String(months) }), ...(input.kind === "course" && { bookingRequestId: input.bookingRequestId }) };
+    const metadata: Record<string, string> = { userId: input.userId, kind: input.kind, priceId, ...(months && { months: String(months) }), ...(input.kind === "course" && { bookingRequestId: input.bookingRequestId }), ...(input.kind === "compass_retake" && { studentId: input.studentId, respondent: input.respondent }) };
     const recurring = price.type === "recurring";
     const productName = typeof price.product === "object" && "name" in price.product ? price.product.name : "Curiosity Compass";
     const session = await stripe.checkout.sessions.create({
@@ -32,10 +35,12 @@ export async function startCheckout(input: CheckoutInput): Promise<{ clientSecre
         ? { subscription_data: { metadata } }
         : { managed_payments: { enabled: true }, payment_intent_data: { description: productName } }),
     } as Stripe.Checkout.SessionCreateParams);
-    await supabaseAdmin.from("payments").insert({
+    const saved = await supabaseAdmin.from("payments").insert({
       user_id: input.userId, kind: input.kind, price_id: priceId, months, stripe_session_id: session.id, stripe_customer_id: customer,
       booking_request_id: input.kind === "course" ? input.bookingRequestId : null, environment: input.environment,
+      ...(input.kind === "compass_retake" && { student_record_id: input.studentId, respondent: input.respondent }),
     });
+    if (saved.error) { await stripe.checkout.sessions.expire(session.id); throw saved.error; }
     return { clientSecret: session.client_secret ?? "" };
   } catch (error) {
     console.error("checkout failed", error);
