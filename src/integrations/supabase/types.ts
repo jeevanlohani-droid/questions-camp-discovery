@@ -170,7 +170,8 @@ export type Database = {
           entitlement: string
           id: string
           overall: number
-          percentile: number
+          overall_score: number | null
+          percentile: number | null
           scores: NonNullable<Json>
           student_record_id: string
           taken_by: string | null
@@ -183,7 +184,8 @@ export type Database = {
           entitlement: string
           id?: string
           overall: number
-          percentile: number
+          overall_score?: number | null
+          percentile?: number | null
           scores: NonNullable<Json>
           student_record_id: string
           taken_by?: string | null
@@ -195,7 +197,8 @@ export type Database = {
           entitlement?: string
           id?: string
           overall?: number
-          percentile?: number
+          overall_score?: number | null
+          percentile?: number | null
           scores?: NonNullable<Json>
           student_record_id?: string
           taken_by?: string | null

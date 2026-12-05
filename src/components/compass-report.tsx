@@ -8,7 +8,7 @@ import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, Responsi
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { davinciChat } from "@/lib/compass.functions";
-import { ordinal, readScores, strengthAndGrowth, type CompassResult } from "@/lib/compass";
+import { fmtScore, readScores, strengthAndGrowth, type CompassResult } from "@/lib/compass";
 
 type Props = { studentId: string; name: string; result: CompassResult; history: CompassResult[]; enrolled: boolean; canRetake: boolean };
 
@@ -27,24 +27,24 @@ export function CompassReport({ studentId, name, result, history, enrolled, canR
       <section className="mt-6 rounded-xl bg-hero p-6 text-hero-foreground">
         <p className="text-sm opacity-80">Overall Curiosity Profile</p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <span className="font-display text-4xl font-semibold" data-testid="compass-percentile">{ordinal(result.percentile)} percentile</span>
+          <span className="font-display text-4xl font-semibold" data-testid="compass-overall">{fmtScore(result.overall_score)} <span className="text-lg font-normal opacity-80">/ 4.00 overall</span></span>
           <span className="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground" data-testid="compass-band">{result.band}</span>
         </div>
         <p className="mt-4 max-w-2xl">
-          {name}'s strongest curiosity habit is <strong>{strongest.name}</strong> ({strongest.value}%). The primary growth opportunity is{" "}
-          <strong>{growth.name}</strong> ({growth.value}%) — a habit that grows quickly with the right practice.
+          {name}'s strongest curiosity habit is <strong>{strongest.name}</strong> ({fmtScore(strongest.value)}). The primary growth opportunity is{" "}
+          <strong>{growth.name}</strong> ({fmtScore(growth.value)}) — a habit that grows quickly with the right practice.
         </p>
       </section>
 
       <section className="mt-6 rounded-xl border border-border bg-card p-6">
         <h2 className="font-display text-2xl font-semibold">Curiosity Map</h2>
-        <p className="text-sm text-muted-foreground">Each spoke shows how often that behaviour shows up (0–100%).</p>
+        <p className="text-sm text-muted-foreground">Each spoke shows how often that behaviour shows up, from 1 (Rarely) to 4 (Very Often).</p>
         <div className="mt-4 h-[380px]" aria-label="Curiosity Map radar chart">
           <ResponsiveContainer width="100%" height="100%">
             <RadarChart data={chart} outerRadius="72%">
               <PolarGrid stroke="var(--border)" />
               <PolarAngleAxis dataKey="dim" tick={{ fill: "var(--foreground)", fontSize: 12 }} />
-              <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
+              <PolarRadiusAxis domain={[1, 4]} tick={false} axisLine={false} />
               {base && <Radar name="Baseline" dataKey="baseline" stroke="var(--accent)" fill="var(--accent)" fillOpacity={0.15} isAnimationActive={false} />}
               <Radar name={base ? "Latest" : "Profile"} dataKey="latest" stroke="var(--primary)" fill="var(--primary)" fillOpacity={0.35} isAnimationActive={false} />
               {base && <Legend />}
@@ -56,7 +56,7 @@ export function CompassReport({ studentId, name, result, history, enrolled, canR
             <li key={d.key} className="flex justify-between rounded-md bg-muted px-3 py-2 text-sm">
               <span>{d.name}</span>
               <span className="font-semibold">
-                {d.value}%{base && <span className="ml-2 text-primary">{d.value - (base[i]?.value ?? 0) >= 0 ? "+" : ""}{d.value - (base[i]?.value ?? 0)}</span>}
+                {fmtScore(d.value)}{base && <span className="ml-2 text-primary">{d.value - (base[i]?.value ?? 0) >= 0 ? "+" : ""}{(d.value - (base[i]?.value ?? 0)).toFixed(2)}</span>}
               </span>
             </li>
           ))}
@@ -85,7 +85,7 @@ function RetakeTracker({ history }: { history: CompassResult[] }) {
     <section className="mt-6 rounded-xl border border-border bg-card p-6" data-testid="retake-tracker">
       <h2 className="flex items-center gap-2 font-display text-2xl font-semibold"><TrendingUp className="size-5 text-primary" />Retake tracking</h2>
       {first && last && history.length > 1 ? (
-        <p className="mt-2">Baseline {ordinal(first.percentile)} percentile ({new Date(first.created_at).toLocaleDateString()}) → latest {ordinal(last.percentile)} percentile ({new Date(last.created_at).toLocaleDateString()}) · {history.length} takes</p>
+        <p className="mt-2">Baseline {fmtScore(first.overall_score)} · {first.band} ({new Date(first.created_at).toLocaleDateString()}) → latest {fmtScore(last.overall_score)} · {last.band} ({new Date(last.created_at).toLocaleDateString()}) · {history.length} takes</p>
       ) : (
         <p className="mt-2 text-muted-foreground">This is the baseline. Re-take after a few weeks of classes to see curiosity grow.</p>
       )}
@@ -93,7 +93,7 @@ function RetakeTracker({ history }: { history: CompassResult[] }) {
         {history.map((h, i) => (
           <li key={h.id}>
             <Link to="/compass/$resultId" params={{ resultId: h.id }} className="text-primary underline">
-              {i === 0 ? "Baseline" : `Take ${i + 1}`} · {new Date(h.created_at).toLocaleDateString()} · {ordinal(h.percentile)} · {h.band}
+              {i === 0 ? "Baseline" : `Take ${i + 1}`} · {new Date(h.created_at).toLocaleDateString()} · {fmtScore(h.overall_score)} · {h.band}
             </Link>
           </li>
         ))}
@@ -112,7 +112,7 @@ function DaVinci({ studentId }: { studentId: string }) {
       <h2 className="flex items-center gap-2 font-display text-2xl font-semibold"><Sparkles className="size-5 text-primary" />Ask DaVinci</h2>
       <p className="text-sm text-muted-foreground">Your curiosity guide, grounded on this profile.</p>
       <form className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); m.mutate(q); }}>
-        <Textarea value={q} onChange={(e) => setQ(e.target.value)} maxLength={500} placeholder="e.g. What does my Reflection score mean? What should we try this week?" aria-label="Question for DaVinci" />
+        <Textarea value={q} onChange={(e) => setQ(e.target.value)} maxLength={500} placeholder="e.g. What does my Perspective Taking score mean? What should we try this week?" aria-label="Question for DaVinci" />
         <Button type="submit" disabled={m.isPending}>{m.isPending ? "DaVinci is thinking…" : q ? "Ask" : "Explain my results"}</Button>
       </form>
       {res && ("answer" in res ? <p className="mt-4 whitespace-pre-line rounded-md bg-muted p-4" data-testid="davinci-answer">{res.answer}</p> : <p className="mt-4 text-destructive" role="alert">{res.error}</p>)}

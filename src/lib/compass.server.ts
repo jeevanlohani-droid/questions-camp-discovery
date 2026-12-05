@@ -1,15 +1,15 @@
 import { streamResponse } from "@lovable.dev/ai-gateway";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { createStripeClient, type StripeEnv } from "./stripe.server";
-import { readScores, strengthAndGrowth, ordinal, type CompassResult } from "./compass";
+import { readScores, strengthAndGrowth, fmtScore, type CompassResult } from "./compass";
 
 export async function askDaVinci(opts: { name: string; latest: CompassResult; baseline: CompassResult | null; question: string }) {
-  const fmt = (r: CompassResult) => readScores(r).map((d) => `${d.name}: ${d.value}%`).join("; ");
+  const fmt = (r: CompassResult) => readScores(r).map((d) => `${d.name}: ${fmtScore(d.value)}/4`).join("; ");
   const { strongest, growth } = strengthAndGrowth(opts.latest);
   const profile = [
     `Child: ${opts.name}`,
-    `Latest Compass (${opts.latest.created_at.slice(0, 10)}): ${ordinal(opts.latest.percentile)} percentile, ${opts.latest.band}. ${fmt(opts.latest)}`,
-    opts.baseline ? `Baseline (${opts.baseline.created_at.slice(0, 10)}): ${ordinal(opts.baseline.percentile)} percentile. ${fmt(opts.baseline)}` : "No earlier result yet.",
+    `Latest Compass (${opts.latest.created_at.slice(0, 10)}): overall ${fmtScore(opts.latest.overall_score)}/4, ${opts.latest.band}. ${fmt(opts.latest)}`,
+    opts.baseline ? `Baseline (${opts.baseline.created_at.slice(0, 10)}): overall ${fmtScore(opts.baseline.overall_score)}/4, ${opts.baseline.band}. ${fmt(opts.baseline)}` : "No earlier result yet.",
     `Strongest: ${strongest.name}. Growth area: ${growth.name}.`,
   ].join("\n");
   const stream = await streamResponse({

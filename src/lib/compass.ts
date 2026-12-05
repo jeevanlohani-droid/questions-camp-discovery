@@ -3,38 +3,42 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 
 export type CompassResult = Tables<"compass_results">;
-export type DimensionKey = "exploration" | "persistence" | "challenge" | "experiential" | "tools" | "questions" | "reflection";
+export type DimensionKey = "exploration" | "persistence" | "challenge" | "questions" | "perspective" | "experiential" | "tools";
 export type Dimension = { key: DimensionKey; name: string; courseSlug: string; questions: string[] };
 
-/** Placeholder question bank (kid-friendly) until the official bank is supplied. Order must match the database scorer. */
+/** Official Curiosity Compass student self-report bank (27 items). Order must match public.compass_compute. */
 export const DIMENSIONS: Dimension[] = [
-  { key: "exploration", name: "Exploration Drive", courseSlug: "curiosity-launch", questions: ["I like to explore new places, even if I've never been there before.", "When I see something unusual, I go and take a closer look.", "I enjoy trying things I've never done before.", "I look for new things to learn about on my own."] },
-  { key: "persistence", name: "Cognitive Persistence", courseSlug: "evidence-expedition", questions: ["When a puzzle is hard, I keep trying instead of giving up.", "I stay with a tricky problem until I figure it out.", "If my first idea doesn't work, I try another way.", "I can keep thinking about one question for a long time."] },
-  { key: "challenge", name: "Comfort with Challenge", courseSlug: "fact-finders", questions: ["I like activities that make me think hard.", "It's okay with me when I don't know the answer yet.", "I choose the harder challenge when I get the chance.", "Making mistakes helps me learn."] },
-  { key: "experiential", name: "Experiential Curiosity", courseSlug: "wonder-workshop", questions: ["I like to learn by touching, building or doing.", "I want to see how things work by trying them myself.", "I enjoy experiments, even when they get messy.", "I notice sounds, smells and textures around me."] },
-  { key: "tools", name: "Information & Tool Use", courseSlug: "source-detectives", questions: ["When I want to know something, I look it up in a book or online.", "I ask a grown-up to help me find out more.", "I use tools like rulers, maps or magnifying glasses to find answers.", "I check if what I read is true."] },
-  { key: "questions", name: "Question-Asking", courseSlug: "question-quest", questions: ["I ask 'why' and 'how' questions.", "I ask questions in class or at home.", "One question often leads me to another question.", "I wonder about things nobody has asked me about."] },
-  { key: "reflection", name: "Reflection", courseSlug: "wonder-workshop", questions: ["After I learn something, I think about what it means.", "I think about how I solved a problem.", "I can explain what I learned to someone else.", "I think about what I would do differently next time."] },
+  { key: "exploration", name: "Exploration Drive", courseSlug: "curiosity-launch", questions: ["I focused on things that caught my interest, even if they were not part of coursework.", "I explored a topic, object, or idea simply because it interested me.", "I looked for more information when something caught my interest."] },
+  { key: "persistence", name: "Cognitive Persistence", courseSlug: "evidence-expedition", questions: ["I kept working on something because I really wanted to understand it.", "I tried different ways to figure something out when my first idea didn't work.", "I stayed focused on figuring something out until I understood it better.", "When something was confusing at first, I kept trying different ways until it made more sense to me."] },
+  { key: "challenge", name: "Comfort with Challenge", courseSlug: "fact-finders", questions: ["I kept exploring an idea even when it felt difficult or confusing.", "I was willing to think about questions even when there was no clear or easy answer.", "I stayed calm and kept learning when I made mistakes.", "I kept thinking about ideas that were different from my usual way of thinking."] },
+  { key: "questions", name: "Question-Asking", courseSlug: "question-quest", questions: ["I asked questions when I wanted to understand something more clearly.", "I asked why or how questions to understand ideas more deeply.", "I asked follow-up questions when an explanation was not clear to me.", "I asked questions that helped me make sense of ideas or connect them to what I already knew."] },
+  { key: "perspective", name: "Perspective Taking", courseSlug: "debate-and-dialogue", questions: ["I was curious about how other people think about a topic or idea.", "I asked others to share their opinions or experiences because I wanted to understand their viewpoints.", "I tried to understand why people see things differently from me.", "I listened to others so I could learn from their ideas or experiences."] },
+  { key: "experiential", name: "Experiential Curiosity", courseSlug: "wonder-workshop", questions: ["I enjoyed trying new activities, tasks, or challenges.", "I tested my ideas by trying them out to see what would happen.", "I tried new ways of doing things to learn what worked best.", "I was interested in trying experiences that were different from what I normally do."] },
+  { key: "tools", name: "Information & Tool Use", courseSlug: "source-detectives", questions: ["I used books, websites, AI tools, or other resources to learn more about something I was studying.", "I compared information from different sources to understand a topic better.", "I looked for information from different sources when I wanted to learn more about something.", "I thought about what I learned after using a tool or resource."] },
 ];
 
-export const SCALE = ["Never", "Rarely", "Sometimes", "Often", "Always"] as const;
-export type Band = "Emerging" | "Developing" | "Strong" | "Exceptional";
+export const SCALE = ["Rarely", "Sometimes", "Often", "Very Often"] as const;
+export type Band = "Emerging" | "Developing" | "Strong" | "Flourishing";
 
-/** Mirrors public.compass_compute: dimension % = (mean − 1) / 4; percentile from the overall % (provisional norms). */
+const r2 = (n: number) => Math.round(n * 100) / 100;
+/** Mirrors public.compass_compute: dimension = mean of its items (1–4); overall = mean of all 27 items. */
 export function scoreCompass(answers: Record<DimensionKey, number[]>) {
   const scores = {} as Record<DimensionKey, number>;
+  let total = 0, count = 0;
   for (const d of DIMENSIONS) {
     const a = answers[d.key];
-    if (!a.length || a.some((v) => ![1, 2, 3, 4, 5].includes(v))) throw new Error(`Invalid answers for ${d.key}`);
-    scores[d.key] = Math.round(((a.reduce((s, v) => s + v, 0) / a.length - 1) / 4) * 100);
+    if (!a || a.length !== d.questions.length || a.some((v) => ![1, 2, 3, 4].includes(v))) throw new Error(`Invalid answers for ${d.key}`);
+    const sum = a.reduce((s, v) => s + v, 0);
+    scores[d.key] = r2(sum / a.length);
+    total += sum; count += a.length;
   }
-  const overall = Math.round(Object.values(scores).reduce((s, v) => s + v, 0) / DIMENSIONS.length);
-  const percentile = Math.min(99, Math.max(1, Math.round((overall - 20) * 1.25)));
-  return { scores, overall, percentile, band: bandFor(percentile) };
+  const overall = r2(total / count);
+  return { scores, overall, band: bandFor(overall) };
 }
-export function bandFor(p: number): Band {
-  return p < 25 ? "Emerging" : p < 50 ? "Developing" : p < 85 ? "Strong" : "Exceptional";
+export function bandFor(score: number): Band {
+  return score < 2 ? "Emerging" : score < 2.75 ? "Developing" : score < 3.5 ? "Strong" : "Flourishing";
 }
+export const fmtScore = (n: number | null | undefined) => (typeof n === "number" ? n.toFixed(2) : "—");
 export function readScores(r: Pick<CompassResult, "scores">) {
   const s = (r.scores ?? {}) as Record<string, unknown>;
   return DIMENSIONS.map((d) => ({ ...d, value: typeof s[d.key] === "number" ? (s[d.key] as number) : 0 }));
@@ -44,7 +48,6 @@ export function strengthAndGrowth(r: Pick<CompassResult, "scores">) {
   const sorted = [...list].sort((a, b) => b.value - a.value);
   return { strongest: sorted[0]!, growth: sorted[sorted.length - 1]! };
 }
-export const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 
 /** Full profile is decided by active course enrolment, never by owning a result. */
 export const compassStudentQuery = (studentId: string) =>
@@ -70,7 +73,7 @@ export const compassHomeQuery = (userId: string) =>
       const [s, p, r, e] = await Promise.all([
         supabase.from("student_records").select("*").or(`parent_id.eq.${userId},user_id.eq.${userId}`).order("created_at").limit(50),
         supabase.from("payments").select("id").eq("user_id", userId).eq("kind", "compass").eq("status", "paid").limit(100),
-        supabase.from("compass_results").select("id,student_record_id,entitlement,percentile,band,created_at").order("created_at", { ascending: false }).limit(200),
+        supabase.from("compass_results").select("id,student_record_id,entitlement,overall_score,band,created_at").order("created_at", { ascending: false }).limit(200),
         supabase.from("enrollments").select("student_record_id").limit(300),
       ]);
       for (const q of [s, p, r, e]) if (q.error) throw q.error;

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/_authenticated/compass/take")({
       { title: "Take the Curiosity Compass — QuestionsCamp" },
       { name: "description", content: "A short, kid-friendly curiosity questionnaire." },
       { property: "og:title", content: "Take the Curiosity Compass — QuestionsCamp" },
-      { property: "og:description", content: "28 quick questions across seven curiosity dimensions." },
+      { property: "og:description", content: "27 quick questions across seven curiosity dimensions." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -65,7 +65,7 @@ function Questionnaire({ studentId }: { studentId: string }) {
       <Progress className="mt-3" value={((step + (value ? 1 : 0)) / ITEMS.length) * 100} aria-label="Questionnaire progress" />
       <p className="mt-2 text-sm text-muted-foreground">Question {step + 1} of {ITEMS.length} · {item.dim.name}</p>
       <h1 className="mt-6 font-display text-3xl font-semibold" data-testid="compass-question">{item.q}</h1>
-      <div className="mt-6 grid gap-2 sm:grid-cols-5" role="radiogroup" aria-label="How often?">
+      <div className="mt-6 grid gap-2 sm:grid-cols-4" role="radiogroup" aria-label="How often?">
         {SCALE.map((label, i) => (
           <button
             key={label}
