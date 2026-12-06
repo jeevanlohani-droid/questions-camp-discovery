@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { FamilyPanel } from "@/components/family-panel";
 import { ParentWeeklyLearning } from "@/components/parent-weekly-learning";
+import { ParentConsentControls } from "@/components/learning-safeguards";
 import { CourseRenewalControls } from "@/components/course-renewal-controls";
 import { supabase } from "@/integrations/supabase/client";
 import { ACCOUNT_TYPES, formatDates, myProfileQuery, type BookingRequest } from "@/lib/marketplace";
@@ -89,7 +90,7 @@ export function FamilyDashboard({
               )}
             </>
           )}
-          {section === "settings" && <ProfileForm userId={userId} />}
+          {section === "settings" && <><ParentConsentControls userId={userId} /><ProfileForm userId={userId} /></>}
         </>
       )}
     </div>

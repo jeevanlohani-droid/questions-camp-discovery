@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type ReactNode } from "react";
 import { ArrowRight, BookOpen, Check, Compass, Download, Sparkles } from "lucide-react";
@@ -18,6 +18,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { courseArtwork } from "@/lib/brand";
 import { asRespondent, strengthsAndGrowth, fmtScore, bandFor } from "@/lib/compass";
 import { davinciChat } from "@/lib/compass.functions";
+import { LearningEvidence } from "@/components/learning-safeguards";
+import { consentQuery, hasConsent } from "@/lib/learning-governance";
 import { computeJourney, journeySummary } from "@/lib/program";
 import {
   chooseWeeklyCourse,
@@ -334,6 +336,7 @@ function StudentCourses({ data }: { data: StudentLearning }) {
           </Link>
         </Button>
       </div>
+      {data.student && <LearningEvidence studentId={data.student.id} />}
     </>
   );
 }
@@ -694,11 +697,12 @@ function WorksheetForm({
           updated_at: new Date().toISOString(),
         },
         { onConflict: "student_record_id,lesson_id" },
-      );
+      ).select("id").single();
       if (r.error) throw r.error;
     },
     onSuccess: (_, submitted) => {
       qc.invalidateQueries({ queryKey: ["student-learning", userId] });
+      qc.invalidateQueries({ queryKey: ["learning-evidence", studentId] });
       toast.success(
         submitted ? "Submitted — saved for your teacher to review." : "Worksheet draft saved.",
       );
@@ -937,10 +941,12 @@ function WorksheetForm({
 }
 function StudentDaVinci({ studentId }: { studentId: string }) {
   const ask = useServerFn(davinciChat);
+  const consent = useQuery(consentQuery(studentId));
   const [q, setQ] = useState("");
   const answer = useMutation({
     mutationFn: () => ask({ data: { studentId, respondent: "student", question: q } }),
   });
+  if (!hasConsent(consent.data ?? [], "ai_personalization")) return <Panel title="DaVinci is locked"><p className="text-sm text-muted-foreground">Your parent can grant separate AI-personalization consent in family settings.</p></Panel>;
   return (
     <Panel title="DaVinci · your curiosity guide">
       <p className="text-sm text-muted-foreground">

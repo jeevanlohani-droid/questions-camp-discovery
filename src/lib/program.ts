@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 
 export type Level = Tables<"levels">;
-export type Course = Tables<"courses">;
+export type Course = Pick<Tables<"courses">, "id" | "slug" | "title" | "summary" | "level_number" | "level_color" | "position"> & Partial<Pick<Tables<"courses">, "artifact_name" | "week_count">>;
 export type LevelStatus = "completed" | "in_progress" | "locked";
 export type LevelProgress = { level: Level; courses: (Course & { done: boolean })[]; doneCount: number; status: LevelStatus };
 

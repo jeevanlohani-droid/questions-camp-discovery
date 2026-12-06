@@ -122,7 +122,7 @@
 - [x] Verify role navigation and desktop/mobile presentation; preserve all existing access and payment rules; do not publish
 
 # Working e2e workflows
-Status: Stage 1 classroom-save repairs are approved. Broader work remains paused until the user reviews Stage 1; do not publish.
+Status: All remaining stages approved without review pauses. Preserve existing functionality; do not publish. Full course content remains deferred; approved legal wording and external delivery connections remain prerequisites for production.
 - [ ] Teacher attendance, session close-out, submitted-work rubric review, feedback, student questions and catch-up follow-ups
 - [ ] Child-selected parent weekly home, teacher-validated learning growth, attendance and class directions
 - [ ] Student week selection for loaded lessons, paper worksheet photos, teacher-selected support modes and earned evidence
@@ -140,3 +140,12 @@ Status: Stage 1 classroom-save repairs are approved. Broader work remains paused
 - [x] Repair attendance and session close-out persistence, including accurate save confirmation; capture form/event values before asynchronous saves
 - [x] Self-test signed in as the demo teacher; feedback insert/update, rubric/reply, attendance insert/update, 75-minute close-out, catch-up and support read back after refresh
 - [x] Report Stage 1 results and stop for review before Stage 2; retain explicitly labelled demo verification records, no publication
+
+# Master specification — continuous remaining stages
+- [ ] Stage 2: versioned learning attempts, validated evidence, purpose-specific draft consent and data-rights requests
+- [ ] Stage 3: Student/Parent saved evidence, questions, weekly progress and consent controls; verify DaVinci expiry
+- [ ] Stage 4: teacher certification/admission gates, student-specific review and training access
+- [ ] Stage 5: screened draft agreement auto-sign/counter-sign activation, negotiated commission and per-student invoice drafts
+- [ ] Stage 6: admin admissions, completed-class hours, invoices, data-rights oversight and deduplicated in-app automation
+- [ ] Admin Claude-powered author-agent: draft → share for review → edit → publish to catalogue/ladder; email and invoice agents remain in scope (full weekly lesson authoring remains deferred)
+- [ ] Signed-in verification for every relevant demo role and regression tests; preserve test Stripe and pricing, no publication

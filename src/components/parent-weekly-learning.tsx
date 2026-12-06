@@ -7,6 +7,7 @@ import { MeetingLink } from "@/components/classroom-workflows";
 import { supabase } from "@/integrations/supabase/client";
 import { studentsQuery } from "@/lib/role-data";
 import { classroomQuery, attendanceSummary } from "@/lib/classroom";
+import { LearningEvidence } from "@/components/learning-safeguards";
 
 export const parentLearningQuery = (userId: string) =>
   queryOptions({
@@ -185,6 +186,7 @@ export function ParentWeeklyLearning({
       {!enrollments.length && (
         <p className="text-muted-foreground">No active classes for {child.name} yet.</p>
       )}
+      {!atHome && <LearningEvidence studentId={child.id} title={`${child.name}'s saved learning evidence`} />}
     </section>
   );
 }

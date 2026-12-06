@@ -12,11 +12,13 @@ export const davinciChat = createServerFn({ method: "POST" })
     const [s, r, e] = await Promise.all([
       sb.from("student_records").select("name,user_id").eq("id", data.studentId).maybeSingle(),
       sb.from("compass_results").select("*").eq("student_record_id", data.studentId).eq("respondent", data.respondent).order("created_at").limit(50),
-      sb.from("enrollments").select("id").eq("student_record_id", data.studentId).limit(1),
+      sb.rpc("active_course_enrollment", { _student: data.studentId }),
     ]);
     if (!s.data) return { error: "Student not found" };
     if (s.error || r.error || e.error) return { error: "Could not verify student access." };
-    if (!canUseDaVinci((e.data ?? []).length > 0, s.data.user_id === context.userId, data.respondent)) return { error: "DaVinci is available only to actively enrolled students in their own account." };
+    if (!canUseDaVinci(e.data === true, s.data.user_id === context.userId, data.respondent)) return { error: "DaVinci is available only to actively enrolled students in their own account." };
+    const consent = await sb.rpc("has_child_consent", { _student: data.studentId, _purpose: "ai_personalization" });
+    if (consent.error || !consent.data) return { error: "A parent must grant separate AI-personalization consent before using DaVinci." };
     const results = r.data ?? [];
     const latest = results[results.length - 1];
     if (!latest) return { error: "Take the Compass first." };

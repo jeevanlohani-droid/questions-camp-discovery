@@ -11,6 +11,7 @@ import { CompassRetakeControl } from "./compass-retake-control";
 import type { CompassAccess } from "@/lib/compass-retakes";
 import { davinciChat } from "@/lib/compass.functions";
 import { canUseDaVinci } from "@/lib/davinci-access";
+import { consentQuery, hasConsent } from "@/lib/learning-governance";
 import { asRespondent, bandFor, fmtScore, GUIDANCE, readScores, strengthAndGrowth, strengthsAndGrowth, VERSION_LABEL, type CompassResult } from "@/lib/compass";
 
 import { CompassAbout, CuriosityRadar, DimensionBreakdown, OverallProfile } from "./compass-report-visuals";
@@ -91,9 +92,11 @@ function RetakeTracker({ history }: { history: CompassResult[] }) {
 
 function DaVinci({ studentId, respondent }: { studentId: string; respondent: "student" | "parent" }) {
   const ask = useServerFn(davinciChat);
+  const consent = useQuery(consentQuery(studentId));
   const [q, setQ] = useState("");
   const m = useMutation({ mutationFn: (question: string) => ask({ data: { studentId, question, respondent } }) });
   const res = m.data;
+  if (!hasConsent(consent.data ?? [], "ai_personalization")) return <section className="mt-6 compass-card p-6"><h2>DaVinci is locked</h2><p className="mt-2 text-sm text-muted-foreground">Your parent can grant separate AI-personalization consent in family settings.</p></section>;
   return (
     <section className="mt-6 compass-card border-2 border-primary p-6" data-testid="davinci-panel">
       <h2 className="flex items-center gap-2 font-display text-2xl font-semibold"><Sparkles className="size-5 text-primary" />Ask DaVinci</h2>

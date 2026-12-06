@@ -107,7 +107,7 @@ export const compassStudentQuery = (studentId: string) =>
       const [s, r, e, studentAccess, parentAccess] = await Promise.all([
         supabase.from("student_records").select("*").eq("id", studentId).maybeSingle(),
         supabase.from("compass_results").select("*").eq("student_record_id", studentId).order("created_at").limit(50),
-        supabase.from("enrollments").select("id").eq("student_record_id", studentId).limit(1),
+        supabase.rpc("active_course_enrollment", { _student: studentId }),
         supabase.rpc("compass_access", { _student_id: studentId, _respondent: "student" }),
         supabase.rpc("compass_access", { _student_id: studentId, _respondent: "parent" }),
       ]);
@@ -116,7 +116,7 @@ export const compassStudentQuery = (studentId: string) =>
       if (e.error) throw e.error;
       if (studentAccess.error) throw studentAccess.error;
       if (parentAccess.error) throw parentAccess.error;
-      return { student: s.data, results: r.data ?? [], enrolled: (e.data ?? []).length > 0, access: { student: studentAccess.data as unknown as CompassAccess, parent: parentAccess.data as unknown as CompassAccess } };
+      return { student: s.data, results: r.data ?? [], enrolled: e.data === true, access: { student: studentAccess.data as unknown as CompassAccess, parent: parentAccess.data as unknown as CompassAccess } };
     },
   });
 
@@ -140,8 +140,8 @@ export const compassHomeQuery = (userId: string) =>
         student: paid - results.filter((x) => x.entitlement === "standalone" && x.respondent === "student").length,
         parent: paid - results.filter((x) => x.entitlement === "standalone" && x.respondent === "parent").length,
       };
-      const enrolled = new Set((e.data ?? []).map((x) => x.student_record_id));
       const access = (a.data ?? []) as unknown as { student_id: string; student: CompassAccess; parent: CompassAccess }[];
+      const enrolled = new Set(access.filter(x => x.student.enrolled || x.parent.enrolled).map(x => x.student_id));
       return { students, results, credits, enrolled, access };
     },
   });
