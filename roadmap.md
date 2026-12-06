@@ -88,3 +88,9 @@
 - [x] Verify saved student work, access rules, and desktop/mobile flows; do not publish
 - [ ] Parent, Teacher, Center, Admin prototype alignment — waiting for Stage 1 review
 - [x] Standing AI correction: no Ari in app source; DaVinci only for actively enrolled students, never parent/teacher AI access
+
+# Prototype teacher onboarding and certification stage
+- [x] Persist teacher profile and private onboarding documents from the uploaded e2e prototype
+- [x] Import the prototype's three training courses and 13 modules, graded quizzes, saved progress, course certificates, and admin-reviewed endorsement
+- [x] Verify saved teacher flow, all modules and certificates, private data, database guardrails, admin review, and desktop/mobile; do not publish
+- [ ] Remaining Parent, teacher classroom, Center, Admin prototype flows — held for staged review

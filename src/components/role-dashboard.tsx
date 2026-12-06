@@ -12,6 +12,7 @@ import type { Tables } from "@/integrations/supabase/types";
 import { roleDataQuery, type Role } from "@/lib/role-data";
 import { computeJourney, ladderQuery } from "@/lib/program";
 import { CoursePriceEditor } from "@/components/course-price-editor";
+import { TeacherCertificationReview } from "@/components/teacher-certification-review";
 
 type Data = {
   listings: Tables<"listings">[];
@@ -109,6 +110,7 @@ export function RoleDashboard({ userId, role }: { userId: string; role: Role }) 
           <TabsTrigger value="requests">Requests</TabsTrigger>
           {role !== "center" && <TabsTrigger value="students">Students & progress</TabsTrigger>}
           {role === "admin" && <TabsTrigger value="courses">Courses</TabsTrigger>}
+          {role === "admin" && <TabsTrigger value="certifications">Teacher certifications</TabsTrigger>}
         </TabsList>
         <TabsContent value="listings">
           <Listings data={data} role={role} />
@@ -136,6 +138,9 @@ export function RoleDashboard({ userId, role }: { userId: string; role: Role }) 
             </TabsContent>
             <TabsContent value="courses">
               <CourseManagement />
+            </TabsContent>
+            <TabsContent value="certifications">
+              <TeacherCertificationReview />
             </TabsContent>
           </>
         )}

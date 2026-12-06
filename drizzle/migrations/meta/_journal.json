@@ -162,6 +162,34 @@
       "when": 1796515828801,
       "tag": "0022_learning_lesson_assigned_teacher_read",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796519756825,
+      "tag": "0023_teacher_onboarding_certification",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796519933923,
+      "tag": "0024_teacher_document_and_training_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796520018344,
+      "tag": "0025_teacher_training_explicit_read_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796520096077,
+      "tag": "0026_teacher_onboarding_withdrawal",
+      "breakpoints": true
     }
   ]
 }

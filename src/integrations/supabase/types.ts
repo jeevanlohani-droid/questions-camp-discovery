@@ -956,6 +956,146 @@ export type Database = {
           },
         ]
       }
+      teacher_onboarding: {
+        Row: {
+          availability: string
+          certification_requested_at: string | null
+          date_of_birth: string | null
+          emergency_contact: string
+          experience: string
+          id_document: string | null
+          languages: string
+          payment_details: string
+          phone: string
+          qualification: string
+          qualification_document: string | null
+          review_note: string
+          review_status: string
+          reviewed_at: string | null
+          submitted_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          availability?: string
+          certification_requested_at?: string | null
+          date_of_birth?: string | null
+          emergency_contact?: string
+          experience?: string
+          id_document?: string | null
+          languages?: string
+          payment_details?: string
+          phone?: string
+          qualification?: string
+          qualification_document?: string | null
+          review_note?: string
+          review_status?: string
+          reviewed_at?: string | null
+          submitted_at?: string | null
+          user_id: string
+        }
+        Update: {
+          availability?: string
+          certification_requested_at?: string | null
+          date_of_birth?: string | null
+          emergency_contact?: string
+          experience?: string
+          id_document?: string | null
+          languages?: string
+          payment_details?: string
+          phone?: string
+          qualification?: string
+          qualification_document?: string | null
+          review_note?: string
+          review_status?: string
+          reviewed_at?: string | null
+          submitted_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_onboarding_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teacher_training_modules: {
+        Row: {
+          answer_key: number[]
+          id: string
+          position: number
+          stage: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer_key: number[]
+          id: string
+          position: number
+          stage: number
+          title: string
+        }
+        Update: {
+          answer_key?: number[]
+          id?: string
+          position?: number
+          stage?: number
+          title?: string
+        }
+        Relationships: []
+      }
+      teacher_training_progress: {
+        Row: {
+          answers: number[] | null
+          attempts: number
+          module_id: string
+          passed_at: string | null
+          read_at: string | null
+          reflection: string
+          score: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: number[] | null
+          attempts?: number
+          module_id: string
+          passed_at?: string | null
+          read_at?: string | null
+          reflection?: string
+          score?: number
+          user_id: string
+        }
+        Update: {
+          answers?: number[] | null
+          attempts?: number
+          module_id?: string
+          passed_at?: string | null
+          read_at?: string | null
+          reflection?: string
+          score?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_training_progress_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "teacher_training_modules"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_training_progress_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -1082,6 +1222,10 @@ export type Database = {
         }
       }
       remove_center_teacher: { Args: { _id: string }; Returns: undefined }
+      request_teacher_certification: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       start_my_journey: { Args: Record<PropertyKey, never>; Returns: string }
       stop_course_progression: {
         Args: { _payment_id: string }
@@ -1095,6 +1239,29 @@ export type Database = {
           _student_id: string
         }
         Returns: string
+      }
+      teacher_training_action: {
+        Args: { p_answers?: number[]; p_module: string; p_reflection?: string }
+        Returns: {
+          answers: number[] | null
+          attempts: number
+          module_id: string
+          passed_at: string | null
+          read_at: string | null
+          reflection: string
+          score: number
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "teacher_training_progress"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      withdraw_teacher_onboarding: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
     }
     Enums: {

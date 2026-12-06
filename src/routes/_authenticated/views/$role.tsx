@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { RoleDashboard } from "@/components/role-dashboard";
 import { roleDataQuery, type Role } from "@/lib/role-data";
 import { ladderQuery } from "@/lib/program";
@@ -8,6 +8,7 @@ function isRole(s: string): s is Role {
 export const Route = createFileRoute("/_authenticated/views/$role")({
   beforeLoad: ({ params }) => {
     if (!isRole(params.role)) throw notFound();
+    if (params.role === "teacher") throw redirect({ to: "/teacher" });
   },
   loader: async ({ context, params }) => {
     if (!isRole(params.role)) throw notFound();

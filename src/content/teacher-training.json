@@ -1,0 +1,671 @@
+{
+  "stages": [
+    {
+      "id": "s1",
+      "n": "Course 1",
+      "title": "Facilitator Onboarding (Part I)",
+      "est": "~45 min",
+      "intro": "The foundations: what Questions Camp is, the Critical Thinking Driven Learning (CTDL) cycle, the facilitator mindset, and the Curiosity Compass.",
+      "modules": [
+        {
+          "id": "p1a",
+          "title": "Welcome to Questions Camp",
+          "mins": 8,
+          "content": "<p>Questions Camp is where students learn how to <b>ask better questions</b>. At its heart is a simple, transformative idea: learning begins with better questions. As students strengthen their ability to ask thoughtful, purposeful questions, they become more independent thinkers — they learn to evaluate information, challenge assumptions, and think for themselves.</p>\n     <h4>The power of curiosity</h4><p>Curiosity is not just an innate trait — it's a <b>skill that can be developed</b>. Drawing on learning science and psychology, the program nurtures inquiry as a driver of growth and human flourishing.</p>\n     <h4>A different approach</h4><p>Traditional education often prioritizes answers over questions. Questions Camp rebalances that by placing inquiry at the centre, through collaborative exploration and personalized curiosity journeys.</p>\n     <div class=\"ctip\">👩‍🏫 <b>Your role as facilitator:</b> you aren't just guiding activities — you're shaping mindsets. You create a space where curiosity is valued, voices are heard, and questions are celebrated.</div>",
+          "quiz": [
+            {
+              "q": "What is the primary goal of Questions Camp?",
+              "o": [
+                "Teach students to memorize information effectively",
+                "Help students become powerful questioners",
+                "Provide students with answers to complex questions",
+                "Prepare students for standardized testing"
+              ],
+              "a": 1
+            },
+            {
+              "q": "Curiosity, in the Questions Camp view, is…",
+              "o": [
+                "A fixed, innate trait you either have or don't",
+                "A skill that can be developed",
+                "Only relevant for gifted students",
+                "A distraction from real learning"
+              ],
+              "a": 1
+            }
+          ],
+          "reflect": [
+            "In your own words, what is the facilitator's role at Questions Camp?"
+          ]
+        },
+        {
+          "id": "p1b",
+          "title": "Critical Thinking Driven Learning (CTDL)",
+          "mins": 12,
+          "content": "<p>CTDL builds <b>critical thinking as the foundation for learning</b> — not memorizing answers, but learning how to think. It runs as a five-phase cycle:</p>\n     <div class=\"lkv\">\n       <div class=\"r\"><div class=\"a\">Be Curious</div><div class=\"b\">Notice something that sparks interest or uncertainty; name what you want to learn.</div></div>\n       <div class=\"r\"><div class=\"a\">Ask Qs</div><div class=\"b\">Generate &amp; refine questions, moving beyond surface-level to analytical and evaluative.</div></div>\n       <div class=\"r\"><div class=\"a\">Weigh Evidence</div><div class=\"b\">Gather from multiple sources; evaluate credibility and strength; compare perspectives.</div></div>\n       <div class=\"r\"><div class=\"a\">Reason &amp; Share</div><div class=\"b\">Form claims from evidence, articulate reasoning, share for feedback and debate.</div></div>\n       <div class=\"r\"><div class=\"a\">Reflect</div><div class=\"b\">Analyse how thinking evolved — strengthens metacognition and re-enters the cycle.</div></div></div>\n     <h4>Why it matters</h4><p>Research links curiosity and critical thinking to improved learning and memory, stronger academic achievement, intrinsic motivation and lifelong learning, future readiness, and better performance on complex tests.</p>",
+          "quiz": [
+            {
+              "q": "What is the primary purpose of CTDL?",
+              "o": [
+                "Help students memorize answers quickly",
+                "Build critical thinking as the foundation for learning",
+                "Simplify complex problems for easier understanding",
+                "Encourage fast, automatic decisions"
+              ],
+              "a": 1
+            },
+            {
+              "q": "Which is a benefit of critical thinking for adolescents?",
+              "o": [
+                "It encourages fast, automatic decisions",
+                "It simplifies problems",
+                "It improves academic success and builds a love of learning",
+                "It helps them memorize quickly"
+              ],
+              "a": 2
+            },
+            {
+              "q": "In the CTDL cycle, what directly follows <i>Weigh Evidence</i>?",
+              "o": [
+                "Be Curious",
+                "Develop Reasoning &amp; Share",
+                "Reflect",
+                "Ask Questions"
+              ],
+              "a": 1
+            }
+          ],
+          "reflect": [
+            "Pick one CTDL phase you find hardest to facilitate and why."
+          ]
+        },
+        {
+          "id": "p1c",
+          "title": "The Mindset of Questions Camp",
+          "mins": 8,
+          "content": "<p>At Questions Camp, the goal is <b>not to give answers</b> — it's to help students become powerful questioners. The facilitator mindset is to <b>guide thinking instead of giving answers</b>.</p>\n     <p>This means getting comfortable with student struggle, celebrating questions over quick answers, and modelling curiosity yourself. You hold back the answer so the thinking can happen.</p>",
+          "quiz": [
+            {
+              "q": "At Questions Camp, the facilitator's job is to…",
+              "o": [
+                "Give students the correct answer efficiently",
+                "Guide thinking instead of giving answers",
+                "Cover as much content as possible",
+                "Keep students from making mistakes"
+              ],
+              "a": 1
+            }
+          ],
+          "reflect": [
+            "Describe a moment you held back an answer to let a student think."
+          ]
+        },
+        {
+          "id": "p1d",
+          "title": "The Curiosity Compass",
+          "mins": 8,
+          "content": "<p>The Curiosity Compass is a self-assessment of a student's curiosity habits across behaviour domains. Enrolled students take it at baseline and may refresh it after three calendar months. Compare profiles alongside learning evidence; the goal is growth, not ranking.</p>\n     <div class=\"ctip\">🔑 <b>Important:</b> Compass scores are <b>maps, not labels</b> — use them to understand each student and choose the best facilitation moves, never to rank or sort kids. The <b>Curiosity Compass Guide</b> links each behaviour domain to the facilitation moves that best support it.</div>",
+          "quiz": [
+            {
+              "q": "Curiosity Compass scores are best understood as…",
+              "o": [
+                "A grade to return to students",
+                "Maps, not labels — to understand each student and guide facilitation",
+                "A ranking of who is and isn't curious",
+                "An icebreaker with no real use"
+              ],
+              "a": 1
+            }
+          ],
+          "reflect": [
+            "How might you support a growing curiosity dimension in your facilitation?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "n": "Course 2",
+      "title": "Facilitating Questions Camp (Part II)",
+      "est": "~40 min",
+      "intro": "The facilitation techniques that foster curiosity and critical thinking — the Questions Camp Facilitator Moves.",
+      "modules": [
+        {
+          "id": "p2a",
+          "title": "Three Principles of CTDL",
+          "mins": 8,
+          "content": "<p>Facilitation at Questions Camp rests on three principles:</p>\n     <ul><li><b>Principle 1 — Curiosity is the foundation of learning.</b> Curiosity is the starting point of learning and the driver of critical thinking.</li>\n       <li><b>Principle 2 — Apply critical thinking to real-world tasks.</b> Students use skills on authentic, cognitively demanding challenges: evaluating evidence, perspective-taking, logical reasoning, interpreting data in context.</li>\n       <li><b>Principle 3 — Critical reflection leads to deeper understanding.</b> Reflection transforms activity into growth.</li></ul>",
+          "quiz": [
+            {
+              "q": "Which principle says reflection transforms activity into growth?",
+              "o": [
+                "Curiosity is the foundation of learning",
+                "Apply critical thinking to real-world tasks",
+                "Critical reflection leads to deeper understanding",
+                "None of these"
+              ],
+              "a": 2
+            }
+          ],
+          "reflect": [
+            "Which principle is easiest to forget in the moment, and how will you hold onto it?"
+          ]
+        },
+        {
+          "id": "p2b",
+          "title": "Questions Camp Facilitator Moves",
+          "mins": 14,
+          "content": "<p>Your mission: create a <b>curious classroom</b>. Eight moves make it happen:</p>\n     <div class=\"lkv\">\n       <div class=\"r\"><div class=\"a\">1</div><div class=\"b\"><b>Protect productive struggle</b> — pause before helping; ask guiding questions; normalize confusion.</div></div>\n       <div class=\"r\"><div class=\"a\">2</div><div class=\"b\"><b>Respond to questions with questions</b> — turn questions back to the group; ask them to explain their reasoning.</div></div>\n       <div class=\"r\"><div class=\"a\">3</div><div class=\"b\"><b>Make thinking visible</b> — think aloud; model how you evaluate ideas and revise conclusions.</div></div>\n       <div class=\"r\"><div class=\"a\">4</div><div class=\"b\"><b>Encourage multiple perspectives</b> — invite respectful disagreement; encourage perspective-taking.</div></div>\n       <div class=\"r\"><div class=\"a\">5</div><div class=\"b\"><b>Normalize \"I don't know\"</b> — celebrate questions more than answers; model curiosity.</div></div>\n       <div class=\"r\"><div class=\"a\">6</div><div class=\"b\"><b>Use structured questioning</b> — help students ask clarifying, \"why/how\", evidence-based, and perspective questions.</div></div>\n       <div class=\"r\"><div class=\"a\">7</div><div class=\"b\"><b>Facilitate discussion (not lecture)</b> — short prompts; let students respond to each other before you step in.</div></div>\n       <div class=\"r\"><div class=\"a\">8</div><div class=\"b\"><b>Guide reflection</b> — ask how their thinking changed; use journals or brief discussion.</div></div></div>",
+          "quiz": [
+            {
+              "q": "Which move emphasizes giving students time to wrestle with ideas and normalizing confusion?",
+              "o": [
+                "Make thinking visible",
+                "Protect productive struggle",
+                "Encourage multiple perspectives",
+                "Respond to questions with questions"
+              ],
+              "a": 1
+            },
+            {
+              "q": "Instead of confirming an answer right away, a facilitator should…",
+              "o": [
+                "Give the full explanation",
+                "Respond to questions with questions",
+                "Move on to the next topic",
+                "Grade the response"
+              ],
+              "a": 1
+            },
+            {
+              "q": "To help students learn <i>how</i> to think, you should…",
+              "o": [
+                "Make thinking visible — think aloud, model evaluating ideas",
+                "Keep your reasoning to yourself",
+                "Only call on confident students",
+                "Give a lecture"
+              ],
+              "a": 0
+            }
+          ],
+          "reflect": [
+            "Choose one move to practise next session and note how you'll use it."
+          ]
+        },
+        {
+          "id": "p2c",
+          "title": "The Facilitator Guide",
+          "mins": 8,
+          "content": "<p>The <b>Questions Camp Facilitator Guide</b> gives specific actions and prompts for each move, and works alongside the Curiosity Compass Guide (Compass = <i>which</i> behaviour to support; Facilitator Guide = <i>how</i>). How to use it:</p>\n     <ul><li><b>Review before facilitating</b> — scan the moves and prompts so they're fresh.</li>\n       <li><b>Use prompts in real time</b> — when students are stuck, glance at the prompts instead of giving an answer.</li>\n       <li><b>Choose one move to practise</b> — embed them one at a time until they're habits.</li>\n       <li><b>Reflect and adapt</b> — after each session, note what worked and what to try next.</li></ul>",
+          "quiz": [
+            {
+              "q": "Best way to build the facilitation moves into habit?",
+              "o": [
+                "Apply all eight at once every session",
+                "Choose one move to practise at a time and embed it",
+                "Memorize the guide word-for-word",
+                "Only use them when a lesson is going badly"
+              ],
+              "a": 1
+            }
+          ],
+          "reflect": [
+            "Which move will you make your first habit?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "n": "Course 3",
+      "title": "Virtual Teacher Training",
+      "est": "~60–75 min",
+      "intro": "Delivering your course virtually: your virtual classroom, the course walkthrough (customized to your assigned course), virtual facilitation, assessment, and the go/no-go check.",
+      "modules": [
+        {
+          "id": "m1",
+          "title": "Module 1 · Your Virtual Classroom",
+          "mins": 12,
+          "content": "<p>Your virtual course runs on two platforms working together — know what each is for before day one.</p>\n     <div class=\"lkv\"><div class=\"r\"><div class=\"a\">Zoom</div><div class=\"b\">Live sessions — whole-group discussion, breakout team work, presentations.</div></div>\n       <div class=\"r\"><div class=\"a\">Learning Portal</div><div class=\"b\">the Questions Camp Learning Portal — lesson materials, student journals, assessments.</div></div></div>\n     <p>Students should be set up on both before Day 1. If a student can't access Learning Portal, use a shared Google Doc as a temporary journal and notify the QCamp team so tech support can resolve it before Day 2.</p>\n     <h4>Zoom setup — before every session</h4>\n     <ul><li>Enable breakout rooms in settings, and <b>pre-assign</b> teams where possible (random assignment slows transitions).</li>\n       <li>Open the <b>chat and reactions</b> panel — students signal participation with thumbs-up and raised hand.</li>\n       <li>Have the day's resource link ready to paste in chat before you open the room.</li>\n       <li>Turn on the <b>waiting room</b> so latecomers don't disrupt an activity in progress.</li>\n       <li>Keep a <b>timer</b> visible during timed activities — it removes the need to announce time repeatedly.</li></ul>\n     <h4>Managing breakout rooms</h4>\n     <ul><li>Keep teams <b>consistent</b> across sessions — students build trust and rhythm with the same group.</li>\n       <li>Assign roles before sending to rooms: <b>Facilitator, Recorder, Connector, Reflector</b> (rotate session to session).</li>\n       <li>Visit each room briefly (30–60s) without taking over — ask \"What question is your team working on right now?\"</li>\n       <li>Broadcast time warnings; debrief publicly after rooms close — one insight or open question per team.</li></ul>\n     <h4>Keeping virtual learners engaged</h4>\n     <ul><li><b>No passive stretch longer than 7 minutes</b> — if you've talked that long, add an interaction (poll, chat, quick breakout).</li>\n       <li>Use the <b>chat as a thinking space</b> — have students type before unmuting.</li>\n       <li><b>Cold-call with warmth</b> — pick by name, framed as curiosity, not a check.</li>\n       <li>Open each session with a 2-minute, low-stakes <b>connection question</b>.</li>\n       <li><b>Cameras:</b> encourage on, don't require — camera-off students still take part via chat and reactions.</li></ul>\n     <div class=\"ctip\">💡 <b>Teacher tip:</b> if energy drops mid-session, call a 2-minute movement break — stand, stretch, return. The physical transition signals a restart, and it works better on Zoom than in person.</div>",
+          "quiz": [
+            {
+              "q": "What should you do before every Zoom session?",
+              "o": [
+                "Enable &amp; pre-assign breakout rooms, open chat and reactions",
+                "Disable the waiting room so students join immediately",
+                "Use random breakout assignment each time",
+                "Share resources only at the end of class"
+              ],
+              "a": 0
+            },
+            {
+              "q": "8 minutes into an explanation, cameras go off and chat is quiet. You…",
+              "o": [
+                "Continue — they're listening",
+                "Stop and introduce an interaction (poll, chat, quick breakout)",
+                "Call on a camera-off student",
+                "End early and move to independent work"
+              ],
+              "a": 1
+            },
+            {
+              "q": "Max length for a passive, uninterrupted stretch?",
+              "o": [
+                "15 minutes",
+                "10 minutes",
+                "7 minutes",
+                "5 minutes"
+              ],
+              "a": 2
+            },
+            {
+              "q": "A student always participates with camera off. You…",
+              "o": [
+                "Require the camera on",
+                "Accept it — use chat &amp; reactions to engage them",
+                "Move them to a solo breakout",
+                "Exclude them from breakouts"
+              ],
+              "a": 1
+            }
+          ],
+          "reflect": [
+            "Name two Zoom features you'll use regularly and how each supports learning."
+          ]
+        },
+        {
+          "id": "m2",
+          "title": "Module 2 · Phase 1 — Days 1–6 (Prototype &amp; Community)",
+          "mins": 12,
+          "content": "<p>Phase 1 is where students learn to work together as a Research Team and move through the full CTDL cycle — collaboratively. By Day 6, each team has built and presented a prototype.</p>\n     <div class=\"lkv\">\n       <div class=\"r\"><div class=\"a\">Day 1</div><div class=\"b\">Curiosity Compass + team formation — diagnostic &amp; Research Team intros.</div></div>\n       <div class=\"r\"><div class=\"a\">Day 2</div><div class=\"b\">Questions &amp; claims — claim vs. opinion; introduce CER.</div></div>\n       <div class=\"r\"><div class=\"a\">Day 3</div><div class=\"b\">Finding evidence — source evaluation; Evidence Tracker.</div></div>\n       <div class=\"r\"><div class=\"a\">Day 4</div><div class=\"b\">Strengthening arguments — CER drafts; peer critique.</div></div>\n       <div class=\"r\"><div class=\"a\">Day 5</div><div class=\"b\">Design Day — teams build their prototype (low-intervention).</div></div>\n       <div class=\"r\"><div class=\"a\">Day 6</div><div class=\"b\">Zoom presentations — glow-and-grow peer feedback.</div></div></div>\n     <h4>Day 1 — the Curiosity Compass</h4>\n     <p>Students complete the Compass diagnostic at the start of Day 1. It's <b>not a test</b> — it's a self-assessment of curiosity habits. Keep the results; you can compare them at the next eligible three-month refresh to track growth.</p>\n     <h4>Days 2–4 — the CER framework</h4>\n     <p>Claim–Evidence–Reasoning is the backbone of Phase 1. Students learn to make a <b>claim</b> (a specific, arguable statement — not a topic), support it with <b>evidence</b> from credible sources, and connect the two with <b>reasoning</b>. Expect early claims to be vague (\"Climate change is bad\"); coach toward specificity (\"Rising temperatures in Texas are reducing winter wheat yields by 15–20%\"). This coaching is the core facilitation work of these days.</p>\n     <h4>Day 5 — Design Day</h4>\n     <p>Intentionally <b>low-intervention</b>. Students run their own work time; you circulate breakout rooms briefly and step in only if a team is completely blocked. Resist a check-in every 10 minutes — it signals you don't trust the process.</p>\n     <h4>Day 6 — Zoom presentations</h4>\n     <p>Each team presents: <b>5 minutes to present, 3 for peer feedback</b>, using <b>glow-and-grow</b> (one specific strength, one specific growth point). Record (with consent) so students can review their own presentation.</p>",
+          "quiz": [
+            {
+              "q": "What do you do with Day 1 Curiosity Compass results?",
+              "o": [
+                "Grade &amp; return before Day 2",
+                "Use them as a starting point; revisit at the next eligible quarterly refresh",
+                "Share with parents",
+                "Discard — it's an icebreaker"
+              ],
+              "a": 1
+            },
+            {
+              "q": "CER stands for…",
+              "o": [
+                "Curiosity, Evidence, Reflection",
+                "Claim, Evidence, Reasoning",
+                "Claim, Evaluation, Reasoning",
+                "Curiosity, Exploration, Reasoning"
+              ],
+              "a": 1
+            },
+            {
+              "q": "Day 5 is low-intervention. Your role is to…",
+              "o": [
+                "Leave the session entirely",
+                "Circulate briefly; intervene only if a team is completely stuck",
+                "Put an aide in each room",
+                "Run a whole-group check-in every 10 min"
+              ],
+              "a": 1
+            },
+            {
+              "q": "A student submits \"Pollution is a problem.\" You…",
+              "o": [
+                "Accept it — specificity develops naturally",
+                "Coach toward what kind/where/what effect — make it arguable &amp; testable",
+                "Reject and assign a new topic",
+                "Have the team vote on it"
+              ],
+              "a": 1
+            }
+          ],
+          "reflect": [
+            "What is the purpose of the glow-and-grow feedback structure?"
+          ]
+        },
+        {
+          "id": "m3",
+          "title": "Module 3 · Phase 2 — Days 7–16 (Voice &amp; Choice)",
+          "mins": 12,
+          "content": "<p>In Phase 2, students shift from collaborative group work to an <b>independent curiosity project</b> — a topic they personally chose and will investigate, prototype, and present.</p>\n     <div class=\"lkv\">\n       <div class=\"r\"><div class=\"a\">Day 7</div><div class=\"b\">Transition to independence — reflect on Phase 1; introduce independent inquiry.</div></div>\n       <div class=\"r\"><div class=\"a\">Day 8</div><div class=\"b\">AI as a thinking tool — what AI can and cannot do.</div></div>\n       <div class=\"r\"><div class=\"a\">Day 9</div><div class=\"b\">The independent question — students choose their driving question.</div></div>\n       <div class=\"r\"><div class=\"a\">Day 10</div><div class=\"b\">Critical consumption of AI — evaluate AI claims; responsible prompting.</div></div>\n       <div class=\"r\"><div class=\"a\">11–13</div><div class=\"b\">Research &amp; building — independent research; Evidence Tracker.</div></div>\n       <div class=\"r\"><div class=\"a\">Day 14</div><div class=\"b\">Prototype Choice Board — pick the output format.</div></div>\n       <div class=\"r\"><div class=\"a\">Day 15</div><div class=\"b\">Refinement + peer feedback; Collaboration Reflection Survey.</div></div>\n       <div class=\"r\"><div class=\"a\">Day 16</div><div class=\"b\">Final presentations — each student presents; celebration.</div></div></div>\n     <h4>Days 8 &amp; 10 — AI integration</h4>\n     <p>Among the most important sessions. Students aren't taught to <i>use</i> AI — they're taught to think critically <b>about</b> it: that it can generate answers but cannot question, wonder, or evaluate the way a curious person can, and how to prompt purposefully and evaluate output rather than accept it. If a student uses AI to do their project, that's a <b>teaching moment, not a disciplinary one</b>: \"Let's look at what it produced. What does it get right? What does it miss? What question did it never think to ask?\"</p>\n     <h4>Day 9 — the independent question</h4>\n     <p>Pivotal. A good curiosity question is <b>specific enough to research</b> (not \"Why is the ocean important?\"), <b>genuinely interesting</b> to the student, and <b>arguable</b> (more than one defensible answer). Coach individually — this question drives Days 10–16 and <b>cannot be skipped</b>.</p>\n     <h4>Day 14 — Prototype Choice Board</h4>\n     <p>Students choose their output from a menu — written report, infographic, video, podcast, model, presentation, or another approved format. There's no wrong choice; the format should serve the question.</p>\n     <h4>Day 16 — final presentations</h4>\n     <p>A celebration, not an exam: 5–7 minutes each, one genuine audience question, and a specific observation about each student's growth — not a grade, a moment of recognition.</p>\n     <div class=\"ctip\">💡 <b>Teacher tip:</b> the most powerful close on Day 16 — \"You had a question. You investigated it. You built something. That is what thinking looks like.\"</div>",
+          "quiz": [
+            {
+              "q": "The primary shift from Phase 1 to Phase 2 is…",
+              "o": [
+                "Virtual to in-person",
+                "Collaborative group inquiry to an independent curiosity project",
+                "Structured to fully unguided exploration",
+                "CER practice to memorizing CTDL"
+              ],
+              "a": 1
+            },
+            {
+              "q": "\"Why is social media popular?\" as a Day 9 question — you…",
+              "o": [
+                "Accept as-is",
+                "Coach toward specific &amp; arguable (e.g., algorithm's effect on teens' views)",
+                "Add 'in my opinion'",
+                "Reject; require an academic topic"
+              ],
+              "a": 1
+            },
+            {
+              "q": "Primary AI learning goal (Days 8 &amp; 10)?",
+              "o": [
+                "Use AI efficiently to speed research",
+                "AI is unreliable, never use it",
+                "Think critically about AI output — evaluate, not accept",
+                "Prompt engineering as a career skill"
+              ],
+              "a": 2
+            },
+            {
+              "q": "A student submits an AI-generated claim verbatim. You…",
+              "o": [
+                "Give a zero, redo independently",
+                "Teaching moment — evaluate it together, revise with their own reasoning",
+                "Accept — AI is valid research",
+                "Report academic dishonesty to parents"
+              ],
+              "a": 1
+            }
+          ],
+          "reflect": [
+            "Give two qualities of a strong curiosity question; rewrite a weak one as strong."
+          ]
+        },
+        {
+          "id": "m4",
+          "title": "Module 4 · Virtual-Specific Facilitation",
+          "mins": 10,
+          "content": "<p>Onboarding Part II covers the core Facilitator Moves (wait time, revoicing, press for reasoning). This module adds what works <b>differently on Zoom</b> than in a physical room.</p>\n     <h4>Breakout-room debrief</h4>\n     <p>The transition back to the main room is a high-loss moment — students re-enter without their thinking. Before closing rooms, broadcast: \"In 2 minutes we're coming back — Recorders, write the one thing your team most wants to share.\" When the main room reopens, don't ask \"How did it go?\" — ask <b>\"What question did your team end up with?\"</b> Cycle one team per debrief; each gets a turn across the week.</p>\n     <h4>Managing asynchronous gaps</h4>\n     <ul><li>Have the Recorder post a 3-sentence <b>team update</b> in the Learning Portal journal each session; absent students read it before the next.</li>\n       <li>Don't hold the team back — debrief a returning student in a 5-minute breakout at the start of the next session.</li>\n       <li>If a student misses <b>Day 9</b> (the independent question), schedule a 15-minute 1:1 before Day 10 — it can't be skipped.</li></ul>\n     <h4>Handling technical failures mid-session</h4>\n     <div class=\"lkv\">\n       <div class=\"r\"><div class=\"a\">Drops</div><div class=\"b\">Student drops from Zoom → continue; they rejoin from Learning Portal (resources are there).</div></div>\n       <div class=\"r\"><div class=\"a\">Breakouts</div><div class=\"b\">Tool fails → run the activity in the main room with numbered turns.</div></div>\n       <div class=\"r\"><div class=\"a\">Share</div><div class=\"b\">Screen share fails → paste the resource link in chat; students navigate independently.</div></div>\n       <div class=\"r\"><div class=\"a\">You</div><div class=\"b\">Your connection drops → students continue in breakouts; message via Learning Portal, rejoin, debrief.</div></div></div>\n     <p>Always paste the Learning Portal lesson link in chat before the session — it's the fallback for every platform issue.</p>\n     <h4>When a student is disengaged virtually</h4>\n     <p>Signs: camera off <i>and</i> no chat, one-word responses, missing breakout contributions. Respond: (1) a <b>private</b>, low-pressure chat (\"Hey, checking in — how's today going?\"); (2) a concrete role next breakout (\"You're Recorder — capture the team's question\"); (3) if it continues, flag the QCamp team early. <b>Never</b> call out disengagement publicly — virtual settings heighten social exposure.</p>",
+          "quiz": [
+            {
+              "q": "A student drops from Zoom mid-session. Best response?",
+              "o": [
+                "Pause and wait for them",
+                "Continue — they rejoin via Learning Portal materials",
+                "End breakouts so the team doesn't work without them",
+                "Email parents"
+              ],
+              "a": 1
+            },
+            {
+              "q": "Camera off + no chat for 15 min. First step?",
+              "o": [
+                "Call them out in the main room",
+                "Send a private, low-pressure chat check-in",
+                "Move them to the main room alone",
+                "Mark them absent"
+              ],
+              "a": 1
+            },
+            {
+              "q": "To refocus a breakout debrief on inquiry, ask…",
+              "o": [
+                "\"How did it go?\"",
+                "\"Did you finish everything?\"",
+                "\"What question did your team end up with?\"",
+                "\"Who contributed most?\""
+              ],
+              "a": 2
+            },
+            {
+              "q": "Your screen share fails mid-session. Best response?",
+              "o": [
+                "End the session",
+                "Paste the resource link into chat; students navigate independently",
+                "Ask everyone to refresh Zoom",
+                "Switch devices first"
+              ],
+              "a": 1
+            }
+          ],
+          "reflect": [
+            "A student returns on Day 10 after missing 3 sessions. What do you do before the session?"
+          ]
+        },
+        {
+          "id": "m5",
+          "title": "Module 5 · Assessment &amp; Progress Tracking",
+          "mins": 10,
+          "content": "<h4>The Learning Portal Journal</h4>\n     <p>Students keep a running journal — one entry per session, answering: <i>What did I do? What did I learn or realize? What question do I still have?</i> It's a thinking record, not graded writing. <b>Check once a week</b> and leave one specific comment per entry, not a grade — e.g., \"You said the source 'seemed credible.' What specific thing made it credible? Try naming it next time.\"</p>\n     <h4>The Curiosity Compass</h4>\n     <p>Enrolled students take a baseline and may refresh it after three calendar months. Compare profiles alongside learning evidence; the goal is growth, not ranking. Keep it individual, never competitive. If a score drops, review authorized submitted work before drawing conclusions — self-assessment fluctuates with mood and context.</p>\n     <h4>Collaboration Reflection Survey</h4>\n     <p>Completed on <b>Day 5 and Day 15</b>. Students rate their own and their team's collaboration. Use it to spot who feels they're carrying the team, which teams need role clarity, and where to focus breakout check-ins.</p>\n     <h4>What success looks like</h4>\n     <p>Don't measure success by prototype polish. Measure whether students can say <i>why</i> they made each decision, whether their claim became more specific, whether their questions got sharper, whether they pushed back on AI output, and whether they can give <b>specific</b> peer feedback — not just \"good job.\"</p><p>In this portal, student journals are private. Review only student work shared with you through your assigned classes; training guidance does not grant access to private journals.</p>",
+          "quiz": [
+            {
+              "q": "How often to check journals, and what feedback?",
+              "o": [
+                "Every session; grade out of 10",
+                "Weekly; one specific comment that pushes thinking",
+                "End of program; a participation grade",
+                "Only when asked"
+              ],
+              "a": 1
+            },
+            {
+              "q": "The Collaboration Reflection Survey is on…",
+              "o": [
+                "Day 1 &amp; 16",
+                "Day 3 &amp; 12",
+                "Day 5 &amp; 15",
+                "Day 6 &amp; 14"
+              ],
+              "a": 2
+            },
+            {
+              "q": "Best indicator of success?",
+              "o": [
+                "Polish of the final prototype",
+                "Number of sources cited",
+                "Sharper questions &amp; more specific claims over time",
+                "Camera on every session"
+              ],
+              "a": 2
+            },
+            {
+              "q": "Compass scores barely change between eligible quarterly refreshes. You…",
+              "o": [
+                "Flag as a failed outcome",
+                "Review journal &amp; prototype — growth may show there",
+                "Ignore it",
+                "Have them retake Day 1"
+              ],
+              "a": 1
+            }
+          ],
+          "reflect": [
+            "Write a specific journal comment for an entry that says \"the source seemed credible.\""
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Module 6 · Before You Start — Go/No-Go",
+          "mins": 8,
+          "content": "<p>Before you deliver your first virtual session, confirm each of these:</p>\n     <ul><li>✅ Onboarding Parts I &amp; II completed.</li>\n       <li>✅ You've logged into the Questions Camp Learning Portal and can navigate the course <b>as a student would</b>.</li>\n       <li>✅ You've tested Zoom breakout rooms <b>with a colleague</b> — create, manage, and close them (so you've seen both the host and student side of the transition).</li>\n       <li>✅ You've reviewed all of your course's lesson plans and flagged any session where you need support.</li>\n       <li>✅ You've shared all resource links in Learning Portal so students can work independently if Zoom fails.</li>\n       <li>✅ You know which students may have tech-access issues and have a backup (shared Google Doc journal).</li>\n       <li>✅ You're comfortable using Learning Portal chat to message students between sessions.</li>\n       <li>✅ You can coach a student from a <b>topic → a question → a claim</b>.</li></ul>\n     <div class=\"ctip\">🧭 Questions about certification or delivery? Contact the QCamp team — info@questionscamp.com.</div>",
+          "quiz": [
+            {
+              "q": "Confirm before your first session…",
+              "o": [
+                "You can navigate Learning Portal as a student would",
+                "You've memorized every lesson plan word-for-word",
+                "You've called every parent",
+                "You read onboarding but skipped the quizzes"
+              ],
+              "a": 0
+            },
+            {
+              "q": "Why test breakout rooms <i>with a colleague</i>?",
+              "o": [
+                "Zoom needs two users to enable breakouts",
+                "You experience both host and student side of the transition",
+                "A witness signature is required",
+                "Solo testing doesn't count"
+              ],
+              "a": 1
+            },
+            {
+              "q": "True/False: No reliable internet → the program can't run virtually and must wait for in-person.",
+              "o": [
+                "True",
+                "False — use Learning Portal fallback + shared-doc journals; notify QCamp"
+              ],
+              "a": 1
+            }
+          ],
+          "reflect": [
+            "Which Phase 2 session must never be skipped, and why?"
+          ]
+        }
+      ]
+    }
+  ],
+  "frames": {
+    "p1b": [
+      [
+        "🔄",
+        "Critical Thinking Driven Learning",
+        "Learning how to <b>think</b> — not memorizing answers."
+      ],
+      [
+        "❓",
+        "Be Curious → Ask Questions",
+        "Notice what sparks interest; turn it into sharp questions."
+      ],
+      [
+        "⚖️",
+        "Weigh Evidence",
+        "Gather from many sources; judge credibility and strength."
+      ],
+      [
+        "💬",
+        "Reason & Share",
+        "Form a claim, explain your reasoning, invite feedback."
+      ],
+      [
+        "🪞",
+        "Reflect",
+        "How did my thinking change? — then re-enter the cycle."
+      ]
+    ],
+    "p1d": [
+      [
+        "🧭",
+        "The Curiosity Compass",
+        "A self-assessment of each student's curiosity habits."
+      ],
+      [
+        "📅",
+        "Baseline and quarterly refresh",
+        "Enrolled students can refresh after three calendar months; consider growth alongside learning evidence."
+      ],
+      [
+        "🗺️",
+        "Maps, not labels",
+        "Use scores to understand a student — never to rank."
+      ],
+      [
+        "🎯",
+        "The Compass Guide",
+        "Links each behaviour domain to the best facilitation move."
+      ]
+    ],
+    "p2a": [
+      [
+        "1️⃣",
+        "Curiosity is the foundation",
+        "The starting point of all learning."
+      ],
+      [
+        "2️⃣",
+        "Apply to real-world tasks",
+        "Evidence, perspective-taking, reasoning in context."
+      ],
+      [
+        "3️⃣",
+        "Critical reflection",
+        "Turns activity into real growth."
+      ]
+    ],
+    "p2b": [
+      [
+        "🎯",
+        "Create a curious classroom",
+        "Eight facilitator moves make it happen."
+      ],
+      [
+        "⏳",
+        "Protect productive struggle",
+        "Pause before helping; normalize confusion."
+      ],
+      [
+        "🔁",
+        "Questions with questions",
+        "Turn it back to the group; ask them to explain."
+      ],
+      [
+        "👁️",
+        "Make thinking visible",
+        "Think aloud; model how you evaluate ideas."
+      ],
+      [
+        "🗣️",
+        "Discussion, not lecture",
+        "Short prompts; let students respond to each other."
+      ]
+    ],
+    "m1": [
+      [
+        "💻",
+        "Two platforms",
+        "Zoom for live sessions · Learning Portal for materials & journals."
+      ],
+      [
+        "✅",
+        "Before every session",
+        "Breakouts pre-assigned · chat open · timer up · waiting room on."
+      ],
+      [
+        "⏱️",
+        "No passive stretch > 7 min",
+        "Add a poll, a chat prompt, or a quick breakout."
+      ],
+      [
+        "📷",
+        "Cameras encouraged, not required",
+        "Chat & reactions keep camera-off kids engaged."
+      ]
+    ],
+    "m5": [
+      [
+        "📓",
+        "The Learning Portal Journal",
+        "Did / learned / still wonder — check weekly, comment not grade."
+      ],
+      [
+        "🧭",
+        "Curiosity Compass",
+        "Baseline and quarterly refresh; maps, not labels."
+      ],
+      [
+        "🤝",
+        "Collaboration survey",
+        "Day 5 & 15 — who needs support, which teams need clarity."
+      ],
+      [
+        "🌟",
+        "What success looks like",
+        "Sharper questions, more specific claims — not polish."
+      ]
+    ]
+  },
+  "courseStructure": {
+    "Evidence Expedition": {
+      "p1": "<p>Phase 1 (Weeks 1–6) builds the investigation skills behind this course's take-home artifact — <b>The Truth Test</b>. Students work in Research Teams through the CTDL cycle.</p>\n      <div class=\"lkv\">\n        <div class=\"r\"><div class=\"a\">Wk 1</div><div class=\"b\">How Do We Know? — claim vs. proof; the three checks.</div></div>\n        <div class=\"r\"><div class=\"a\">Wk 2</div><div class=\"b\">Finding proof — where proof comes from; starting an Evidence Tracker.</div></div>\n        <div class=\"r\"><div class=\"a\">Wk 3</div><div class=\"b\">Strong vs. weak proof — ranking proof against the three checks.</div></div>\n        <div class=\"r\"><div class=\"a\">Wk 4</div><div class=\"b\">Spotting misleading claims — claims that sound like proof.</div></div>\n        <div class=\"r\"><div class=\"a\">Wk 5</div><div class=\"b\">Reading the numbers — misleading data (critical numeracy).</div></div>\n        <div class=\"r\"><div class=\"a\">Wk 6</div><div class=\"b\">Build Bit — assemble the first Truth Test (prototype), low-intervention.</div></div></div>\n      <h4>What to coach in Phase 1</h4>\n      <p>The core move is <b>claim → proof → how strong</b>. Expect vague claims early (\"phones are bad\") and coach toward checkable, specific ones. Keep the \"three checks\" anchor visible every session. Week 6 is low-intervention — circulate, step in only if a team is stuck.</p>",
+      "p2": "<p>Phase 2 (Weeks 7–12) shifts to an <b>independent Truth Test</b> — each student investigates a claim they chose, and presents their verdict.</p>\n      <div class=\"lkv\">\n        <div class=\"r\"><div class=\"a\">Wk 7</div><div class=\"b\">Choose a claim worth checking — specific &amp; arguable.</div></div>\n        <div class=\"r\"><div class=\"a\">Wk 8</div><div class=\"b\">Two-sided search — proof for and against (steelman the other side).</div></div>\n        <div class=\"r\"><div class=\"a\">Wk 9</div><div class=\"b\">Judging sources — would they really know? AI as a tool, evaluated not accepted.</div></div>\n        <div class=\"r\"><div class=\"a\">10–11</div><div class=\"b\">Draft &amp; refine the Truth Test; peer critique.</div></div>\n        <div class=\"r\"><div class=\"a\">Wk 12</div><div class=\"b\">Present the verdict — celebration, specific growth recognition.</div></div></div>\n      <h4>What to coach in Phase 2</h4>\n      <p>Week 7's claim choice is pivotal — coach individually; it drives Weeks 8–12. On the AI sessions, teach students to <b>evaluate</b> output, not accept it. Measure success by sharper questions and more specific claims — not polish.</p>"
+    },
+    "Curious Minds · Beginner": {
+      "p1": "<p>Phase 1 (first half) builds the Research Team and the full CTDL cycle, ending in a built &amp; presented prototype.</p>\n      <div class=\"lkv\"><div class=\"r\"><div class=\"a\">Day 1</div><div class=\"b\">Curiosity Compass + team formation.</div></div>\n      <div class=\"r\"><div class=\"a\">2–4</div><div class=\"b\">Claims, evidence &amp; the CER framework.</div></div>\n      <div class=\"r\"><div class=\"a\">Day 5</div><div class=\"b\">Design Day — low-intervention build.</div></div>\n      <div class=\"r\"><div class=\"a\">Day 6</div><div class=\"b\">Zoom presentations; glow-and-grow.</div></div></div>",
+      "p2": "<p>Phase 2 (Days 7–16) is the independent curiosity project — choose a question, investigate, prototype, present.</p>\n      <div class=\"lkv\"><div class=\"r\"><div class=\"a\">8 &amp; 10</div><div class=\"b\">AI as a thinking tool; critical consumption.</div></div>\n      <div class=\"r\"><div class=\"a\">Day 9</div><div class=\"b\">The independent question (pivotal).</div></div>\n      <div class=\"r\"><div class=\"a\">14–16</div><div class=\"b\">Choice board, refine, final presentations.</div></div></div>"
+    }
+  }
+}

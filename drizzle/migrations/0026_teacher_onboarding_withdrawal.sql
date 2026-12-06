@@ -1,0 +1,3 @@
+CREATE FUNCTION public.withdraw_teacher_onboarding() RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE uid uuid:=auth.uid(); BEGIN IF uid IS NULL OR NOT public.has_role(uid,'teacher') THEN RAISE EXCEPTION 'Approved teacher access required' USING ERRCODE='42501'; END IF; PERFORM pg_advisory_xact_lock(hashtextextended(uid::text,71)); DELETE FROM public.teacher_training_progress WHERE user_id=uid; DELETE FROM public.teacher_onboarding WHERE user_id=uid; END $$;
+REVOKE ALL ON FUNCTION public.withdraw_teacher_onboarding() FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.withdraw_teacher_onboarding() TO authenticated,service_role;
