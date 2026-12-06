@@ -14,6 +14,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { EmbeddedCheckoutPanel } from "@/components/embedded-checkout";
 import { createCourseCheckout } from "@/lib/payments.functions";
+import { parentAgreementQuery } from "@/lib/parent-agreement";
+import { ParentAgreementStep } from "@/components/parent-agreement";
 import { coursePriceId, qcCardCheckoutAllowed, storedCourseTier } from "@/lib/pricing";
 import { courseArtwork } from "@/lib/brand";
 import { programPricesQuery } from "@/lib/course-catalogue";
@@ -162,6 +164,21 @@ function RequestForm({
   const selectedChild = children.data?.find((s) => s.id === childId);
   const qc = useQueryClient();
   const [sent, setSent] = useState(false);
+  const agreement = useQuery({ ...parentAgreementQuery(childId), enabled: !!childId });
+  const addChild = useMutation({
+    mutationFn: async (v: { name: string; age: number | null }) => {
+      if (!user) throw new Error("Sign in required");
+      const id = crypto.randomUUID();
+      const r = await supabase.from("student_records").insert({ id, parent_id: user.id, name: v.name, age: v.age });
+      if (r.error) throw r.error;
+      return id;
+    },
+    onSuccess: async (id) => {
+      await qc.invalidateQueries();
+      setChildId(id);
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
   const mutation = useMutation({
     mutationFn: async (v: {
       child_name: string;
@@ -239,70 +256,103 @@ function RequestForm({
       </div></>
     );
 
+  if (!selectedChild)
+    return (
+      <form
+        className="mt-5 space-y-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const fd = new FormData(e.currentTarget);
+          const age = String(fd.get("child_age") ?? "");
+          addChild.mutate({ name: String(fd.get("child_name") ?? "").trim(), age: age ? Number(age) : null });
+        }}
+      >
+        <p className="text-sm font-medium">Who are you enrolling?</p>
+        {!!children.data?.length && (
+          <div className="space-y-1.5">
+            <Label htmlFor="student_record_id">Child</Label>
+            <select
+              id="student_record_id"
+              value={childId}
+              onChange={(e) => setChildId(e.target.value)}
+              className="h-9 w-full rounded-md border border-input bg-card px-3"
+            >
+              <option value="">Add a new child below</option>
+              {children.data.map((s) => (
+                <option key={s.id} value={s.id}>{s.name}</option>
+              ))}
+            </select>
+          </div>
+        )}
+        <div className="space-y-1.5">
+          <Label htmlFor="child_name">Child's first name</Label>
+          <Input id="child_name" name="child_name" required minLength={1} maxLength={80} />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="child_age">Child's age</Label>
+          <Input id="child_age" name="child_age" type="number" min={0} max={99} />
+        </div>
+        <Button type="submit" className="w-full" disabled={addChild.isPending}>
+          {addChild.isPending ? "Saving…" : "Add child & continue"}
+        </Button>
+      </form>
+    );
+
+  if (agreement.isPending) return <p className="mt-5 text-sm text-muted-foreground">Checking agreement…</p>;
+  if (!agreement.data)
+    return (
+      <>
+        {!!children.data?.length && (
+          <div className="mt-5 space-y-1.5">
+            <Label htmlFor="student_record_id">Child</Label>
+            <select id="student_record_id" value={childId} onChange={(e) => setChildId(e.target.value)} className="h-9 w-full rounded-md border border-input bg-card px-3">
+              <option value="">Add a new child</option>
+              {children.data.map((s) => (<option key={s.id} value={s.id}>{s.name}</option>))}
+            </select>
+          </div>
+        )}
+        <ParentAgreementStep studentId={selectedChild.id} childName={selectedChild.name} />
+      </>
+    );
+
   return (
     <form
       className="mt-5 space-y-3"
       onSubmit={(e) => {
         e.preventDefault();
         const fd = new FormData(e.currentTarget);
-        const age = String(fd.get("child_age") ?? "");
         mutation.mutate({
-          student_record_id: String(fd.get("student_record_id") ?? "") || null,
-          child_name: String(fd.get("child_name") ?? "").trim(),
-          child_age: age ? Number(age) : null,
+          student_record_id: selectedChild.id,
+          child_name: selectedChild.name,
+          child_age: selectedChild.age ?? null,
           contact_email: String(fd.get("contact_email") ?? "").trim(),
           message: String(fd.get("message") ?? "").trim(),
         });
       }}
     >
-      {!!children.data?.length && (
-        <div className="space-y-1.5">
-          <Label htmlFor="student_record_id">Child</Label>
-          <select
-            id="student_record_id"
-            name="student_record_id"
-            value={childId}
-            onChange={(e) => setChildId(e.target.value)}
-            className="h-9 w-full rounded-md border border-input bg-card px-3"
-          >
-            <option value="">Add a new child below</option>
-            {children.data.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
       <div className="space-y-1.5">
-        <Label htmlFor="child_name">Child's first name</Label>
-        <Input key={`name-${selectedChild?.id ?? "new"}`} id="child_name" name="child_name" maxLength={80} defaultValue={selectedChild?.name ?? ""} />
+        <Label htmlFor="student_record_id">Child</Label>
+        <select id="student_record_id" value={childId} onChange={(e) => setChildId(e.target.value)} className="h-9 w-full rounded-md border border-input bg-card px-3">
+          <option value="">Add a new child</option>
+          {children.data?.map((s) => (<option key={s.id} value={s.id}>{s.name}</option>))}
+        </select>
       </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="child_age">Child's age</Label>
-        <Input key={`age-${selectedChild?.id ?? "new"}`} id="child_age" name="child_age" type="number" min={0} max={99} defaultValue={selectedChild?.age ?? ""} />
-      </div>
+      <p className="text-xs text-muted-foreground">
+        Parental Agreement signed by {agreement.data.signed_name} on {new Date(agreement.data.signed_at).toLocaleDateString()}.
+      </p>
       <div className="space-y-1.5">
         <Label htmlFor="contact_email">Contact email</Label>
-        <Input
-          id="contact_email"
-          name="contact_email"
-          type="email"
-          required
-          defaultValue={user.email ?? ""}
-        />
+        <Input id="contact_email" name="contact_email" type="email" required defaultValue={user.email ?? ""} />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="message">Message (optional)</Label>
-        <Textarea
-          id="message"
-          name="message"
-          rows={3}
-          placeholder="Anything the teacher should know?"
-        />
+        <Textarea id="message" name="message" rows={3} placeholder="Anything the teacher should know?" />
       </div>
       {canPay && (
         <p className="text-xs text-muted-foreground">Your monthly price is locked for this course. In test mode, the next course auto-starts at its then-current price with the same provider and modality; you can cancel the next course from My requests. Unavailable courses pause without charging.</p>
+      )}
+      {!canPay && (
+        <p className="text-xs text-muted-foreground">No card payment here — the center or provider confirms your spot and bills you directly.</p>
       )}
       {canPay && (
         <Button type="submit" className="w-full" disabled={mutation.isPending} onClick={() => (payNext.current = true)}>

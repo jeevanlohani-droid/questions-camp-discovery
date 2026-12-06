@@ -120,3 +120,13 @@ describe.skipIf(!configuration)("live role permissions", () => {
     expect(r.ok).toBe(true);
   });
 });
+
+describe("parental agreement at enrolment", () => {
+  it("needs the parent's name, acceptance and learning data consent; other consents are optional", async () => {
+    const { canSignParentAgreement } = await import("@/lib/parent-agreement");
+    expect(canSignParentAgreement("Ana Lee", { learning_data: true }, true)).toBe(true);
+    expect(canSignParentAgreement("Ana Lee", { learning_data: false, compass: true }, true)).toBe(false);
+    expect(canSignParentAgreement("Ana Lee", { learning_data: true }, false)).toBe(false);
+    expect(canSignParentAgreement(" ", { learning_data: true }, true)).toBe(false);
+  });
+});

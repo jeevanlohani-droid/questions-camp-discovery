@@ -253,6 +253,34 @@
       "when": 1796579083586,
       "tag": "0035_expandable_course_positions_and_level_color",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796579797726,
+      "tag": "0036_email_draft_sending",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796579912269,
+      "tag": "0037_parent_agreements_at_enrolment",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796579986762,
+      "tag": "0038_parent_agreement_progression_exemption",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796580230317,
+      "tag": "0039_fix_parent_agreement_audit",
+      "breakpoints": true
     }
   ]
 }

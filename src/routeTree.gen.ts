@@ -42,6 +42,7 @@ import { Route as AuthenticatedTeacherClassesIndexRouteImport } from './routes/_
 import { Route as AuthenticatedTeacherClassesIdRouteImport } from './routes/_authenticated/teacher/classes/$id'
 import { Route as AuthenticatedViewsRoleIndexRouteImport } from './routes/_authenticated/views/$role/index'
 import { Route as AuthenticatedViewsRoleSectionRouteImport } from './routes/_authenticated/views/$role/$section'
+import { Route as ApiPublicJobsSendScheduledEmailsRouteImport } from './routes/api/public/jobs/send-scheduled-emails'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -227,6 +228,12 @@ const AuthenticatedViewsRoleSectionRoute =
     path: '/$section',
     getParentRoute: () => AuthenticatedViewsRoleRoute,
   } as any)
+const ApiPublicJobsSendScheduledEmailsRoute =
+  ApiPublicJobsSendScheduledEmailsRouteImport.update({
+    id: '/api/public/jobs/send-scheduled-emails',
+    path: '/api/public/jobs/send-scheduled-emails',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -265,6 +272,7 @@ export interface FileRoutesByFullPath {
   '/teacher/': typeof AuthenticatedTeacherIndexRoute
   '/teacher/classes/$id': typeof AuthenticatedTeacherClassesIdRoute
   '/views/$role/$section': typeof AuthenticatedViewsRoleSectionRoute
+  '/api/public/jobs/send-scheduled-emails': typeof ApiPublicJobsSendScheduledEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/teacher/classes/': typeof AuthenticatedTeacherClassesIndexRoute
   '/views/$role/': typeof AuthenticatedViewsRoleIndexRoute
@@ -296,6 +304,7 @@ export interface FileRoutesByTo {
   '/teacher': typeof AuthenticatedTeacherIndexRoute
   '/teacher/classes/$id': typeof AuthenticatedTeacherClassesIdRoute
   '/views/$role/$section': typeof AuthenticatedViewsRoleSectionRoute
+  '/api/public/jobs/send-scheduled-emails': typeof ApiPublicJobsSendScheduledEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/teacher/classes': typeof AuthenticatedTeacherClassesIndexRoute
   '/views/$role': typeof AuthenticatedViewsRoleIndexRoute
@@ -333,6 +342,7 @@ export interface FileRoutesById {
   '/_authenticated/teacher/': typeof AuthenticatedTeacherIndexRoute
   '/_authenticated/teacher/classes/$id': typeof AuthenticatedTeacherClassesIdRoute
   '/_authenticated/views/$role/$section': typeof AuthenticatedViewsRoleSectionRoute
+  '/api/public/jobs/send-scheduled-emails': typeof ApiPublicJobsSendScheduledEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/_authenticated/teacher/classes/': typeof AuthenticatedTeacherClassesIndexRoute
   '/_authenticated/views/$role/': typeof AuthenticatedViewsRoleIndexRoute
@@ -370,6 +380,7 @@ export interface FileRouteTypes {
     | '/teacher/'
     | '/teacher/classes/$id'
     | '/views/$role/$section'
+    | '/api/public/jobs/send-scheduled-emails'
     | '/api/public/payments/webhook'
     | '/teacher/classes/'
     | '/views/$role/'
@@ -401,6 +412,7 @@ export interface FileRouteTypes {
     | '/teacher'
     | '/teacher/classes/$id'
     | '/views/$role/$section'
+    | '/api/public/jobs/send-scheduled-emails'
     | '/api/public/payments/webhook'
     | '/teacher/classes'
     | '/views/$role'
@@ -437,6 +449,7 @@ export interface FileRouteTypes {
     | '/_authenticated/teacher/'
     | '/_authenticated/teacher/classes/$id'
     | '/_authenticated/views/$role/$section'
+    | '/api/public/jobs/send-scheduled-emails'
     | '/api/public/payments/webhook'
     | '/_authenticated/teacher/classes/'
     | '/_authenticated/views/$role/'
@@ -450,6 +463,7 @@ export interface RootRouteChildren {
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   ListingsIdRoute: typeof ListingsIdRoute
   ListingsIndexRoute: typeof ListingsIndexRoute
+  ApiPublicJobsSendScheduledEmailsRoute: typeof ApiPublicJobsSendScheduledEmailsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -686,6 +700,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedViewsRoleSectionRouteImport
       parentRoute: typeof AuthenticatedViewsRoleRoute
     }
+    '/api/public/jobs/send-scheduled-emails': {
+      id: '/api/public/jobs/send-scheduled-emails'
+      path: '/api/public/jobs/send-scheduled-emails'
+      fullPath: '/api/public/jobs/send-scheduled-emails'
+      preLoaderRoute: typeof ApiPublicJobsSendScheduledEmailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -816,6 +837,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutReturnRoute: CheckoutReturnRoute,
   ListingsIdRoute: ListingsIdRoute,
   ListingsIndexRoute: ListingsIndexRoute,
+  ApiPublicJobsSendScheduledEmailsRoute: ApiPublicJobsSendScheduledEmailsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport

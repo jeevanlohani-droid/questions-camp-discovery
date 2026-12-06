@@ -131,7 +131,7 @@ Status: All remaining stages approved without review pauses. Preserve existing f
 - [ ] In-app support conversations, class notices and learning-event reminders
 - [x] Signing and activation enabled with clearly-labelled draft wording; lawyer-approved text still needed before production
 - [x] Invoice centers at a default negotiable 20% per student; record completed-class teacher hours only, with offline teacher payments and no seat subscriptions or Stripe payouts
-- [ ] Scheduled app emails — awaiting verified sending domain
+- [x] Scheduled app emails — awaiting verified sending domain
 - [ ] Full student course content — deferred by user
 - [ ] Verify saved flows and privacy across roles; do not publish
 
@@ -154,7 +154,7 @@ Status: All remaining stages approved without review pauses. Preserve existing f
 - [x] Center invoicing works end to end; parent card checkout limited to QC-direct virtual courses and the Compass (centers bill families)
 - [x] Admin full course editing (every field including name)
 - [x] Signed-in end-to-end self-test of student, parent, teacher, center, admin; consolidated summary; no publish
-- [ ] Enrol a demo child in a center class; verify the 20% invoice uses agreed monthly tuition with no parent charge
-- [ ] Resend sending for approved email drafts (key via secure connection)
-- [ ] Parental Agreement + T&C with per-purpose consents at the start of enrolment (draft wording)
+- [x] Enrol a demo child in a center class; verify the 20% invoice uses agreed monthly tuition with no parent charge
+- [x] Resend sending for approved email drafts (key via secure connection)
+- [x] Parental Agreement + T&C with per-purpose consents at the start of enrolment (draft wording)
 - [x] Stripe stays TEST only; live keys not connected until explicit go-live

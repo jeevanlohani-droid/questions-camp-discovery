@@ -17,6 +17,7 @@ import {
 import { SupportConversations, ClassNoticeComposer } from "@/components/support-conversations";
 import { AdminDataRights } from "@/components/learning-safeguards";
 import { AdminDraftAgent, CourseAuthorAgent } from "@/components/admin-agents";
+import { EmailDraftReview } from "@/components/email-draft-review";
 import { CenterInvoices } from "@/components/center-invoices";
 import { TeacherAdmissionsAdmin } from "@/components/teacher-admissions-admin";
 import { supabase } from "@/integrations/supabase/client";
@@ -277,7 +278,7 @@ export function WorkspaceSections({
         )}
       </>
     );
-  if (section === "email") return <><AdminDraftAgent kind="email" /><EmailComposer /></>;
+  if (section === "email") return <><AdminDraftAgent kind="email" /><EmailDraftReview /></>;
   if (section === "courses" && role === "admin") return <CourseAuthorAgent userId={userId} />;
   if (section === "teachers" && role === "admin") return <TeacherAdmissionsAdmin userId={userId} />;
   if (section === "automations")
@@ -397,51 +398,3 @@ function WorkspaceBilling({
   );
 }
 
-function EmailComposer() {
-  const [to, setTo] = useState("");
-  const [subject, setSubject] = useState("");
-  const [body, setBody] = useState("");
-  return (
-    <form
-      className="max-w-2xl space-y-4"
-      onSubmit={(event) => {
-        event.preventDefault();
-        window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      }}
-    >
-      <div className="space-y-1.5">
-        <Label htmlFor="workspace-email-to">To</Label>
-        <Input
-          id="workspace-email-to"
-          type="email"
-          required
-          value={to}
-          onChange={(e) => setTo(e.target.value)}
-        />
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="workspace-email-subject">Subject</Label>
-        <Input
-          id="workspace-email-subject"
-          required
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-        />
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="workspace-email-body">Message</Label>
-        <Textarea
-          id="workspace-email-body"
-          rows={6}
-          required
-          value={body}
-          onChange={(e) => setBody(e.target.value)}
-        />
-      </div>
-      <Button type="submit">
-        <Mail className="size-4" />
-        Open in email app
-      </Button>
-    </form>
-  );
-}

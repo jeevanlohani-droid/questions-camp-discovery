@@ -61,3 +61,5 @@ use the editor.
 - DaVinci/free Compass use active_course_enrollment. Why: access ends with the course.
 - Centers activate after QC auto-sign + Sign & activate; invoices are agreed monthly tuition × negotiated commission drafts. Why: no client-trusted activation/charges.
 - Admin AI agents are admin server functions; only reviewed current course revisions publish. Why: generated content needs approval.
+- Emails send only from approved admin_agent_drafts via Resend gateway (src/lib/email-send.server.ts); an hourly managed job sends due scheduled ones. Why: drafts need admin approval.
+- Booking inserts by families require a signed parent_agreements row (trigger); sign_parent_agreement writes all consents. Why: consent captured once at enrolment.

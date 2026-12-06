@@ -16,34 +16,65 @@ export type Database = {
     Tables: {
       admin_agent_drafts: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
           body: string
           brief: string
           created_at: string
           created_by: string
           id: string
           kind: string
+          provider_message_id: string | null
+          recipient: string | null
+          send_after: string | null
+          send_error: string | null
+          sent_at: string | null
           status: string
+          subject: string | null
         }
         ComputedFields: never
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
           body: string
           brief: string
           created_at?: string
           created_by: string
           id?: string
           kind: string
+          provider_message_id?: string | null
+          recipient?: string | null
+          send_after?: string | null
+          send_error?: string | null
+          sent_at?: string | null
           status?: string
+          subject?: string | null
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
           body?: string
           brief?: string
           created_at?: string
           created_by?: string
           id?: string
           kind?: string
+          provider_message_id?: string | null
+          recipient?: string | null
+          send_after?: string | null
+          send_error?: string | null
+          sent_at?: string | null
           status?: string
+          subject?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "admin_agent_drafts_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "admin_agent_drafts_created_by_fkey"
             columns: ["created_by"]
@@ -1519,6 +1550,58 @@ export type Database = {
           },
         ]
       }
+      parent_agreements: {
+        Row: {
+          agreement_text: string
+          consents: NonNullable<Json>
+          draft_only: boolean
+          id: string
+          parent_id: string
+          signed_at: string
+          signed_name: string
+          student_record_id: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          agreement_text: string
+          consents: NonNullable<Json>
+          draft_only?: boolean
+          id?: string
+          parent_id: string
+          signed_at?: string
+          signed_name: string
+          student_record_id: string
+          version: string
+        }
+        Update: {
+          agreement_text?: string
+          consents?: NonNullable<Json>
+          draft_only?: boolean
+          id?: string
+          parent_id?: string
+          signed_at?: string
+          signed_name?: string
+          student_record_id?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "parent_agreements_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "parent_agreements_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payments: {
         Row: {
           auto_progression: boolean
@@ -2646,6 +2729,16 @@ export type Database = {
         Returns: boolean
       }
       sign_center_agreement: { Args: { _name: string }; Returns: undefined }
+      sign_parent_agreement: {
+        Args: {
+          _consents: Json
+          _name: string
+          _student: string
+          _text: string
+          _version: string
+        }
+        Returns: string
+      }
       start_my_journey: { Args: Record<PropertyKey, never>; Returns: string }
       stop_course_progression: {
         Args: { _payment_id: string }
