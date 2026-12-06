@@ -455,7 +455,7 @@ function StudentWeek({ data, enrollmentId }: { data: StudentLearning; enrollment
             <div className="portal-question">
               <b>Big question:</b> {lesson.big_question}
             </div>
-            <DeliveryLinks lessonId={lesson.id} {...(data.student?.id ? { studentRecordId: data.student.id } : {})} />
+            <DeliveryLinks lessonId={lesson.id} />
             {lesson.full_content ? (
               <CourseWeekContent content={lesson.full_content} />
             ) : (
