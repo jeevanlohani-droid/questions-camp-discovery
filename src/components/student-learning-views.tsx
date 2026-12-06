@@ -697,7 +697,7 @@ function WorksheetForm({
   return (
     <>
       <section className="portal-panel">
-        <h2 className="font-bold">How do you want to work on worksheet 2.1?</h2>
+        <h2 className="font-bold">How do you want to work on this worksheet?</h2>
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Worksheet mode">
           <Button
             size="sm"

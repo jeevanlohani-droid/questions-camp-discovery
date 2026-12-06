@@ -18,7 +18,7 @@ const entries = [
   { to: "/journey", label: "My Journey", icon: Map },
   { to: "/student/courses", label: "My Courses", icon: BookOpen },
   { to: "/student/week", label: "This Week", icon: CalendarDays },
-  { to: "/student/worksheet", label: "Worksheet 2.1", icon: ClipboardList },
+  { to: "/student/worksheet", label: "My Worksheet", icon: ClipboardList },
   { to: "/student/journal", label: "Journal", icon: NotebookPen },
   { to: "/student/profile", label: "Curiosity Profile", icon: Compass },
 ] as const;
