@@ -18,12 +18,12 @@ export const Route = createFileRoute("/_authenticated/journey")({
       { title: "My Curiosity Journey — QuestionsCamp" },
       {
         name: "description",
-        content: "Track your saved progress through the 15-course QuestionsCamp ladder.",
+        content: "Track your saved progress through the QuestionsCamp ladder.",
       },
       { property: "og:title", content: "My Curiosity Journey — QuestionsCamp" },
       {
         property: "og:description",
-        content: "Track your saved progress through the 15-course ladder.",
+        content: "Track your saved progress through the ordered ladder.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

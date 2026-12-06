@@ -451,7 +451,7 @@ export function Roster({ data, admin }: { data: Data; admin: boolean }) {
           <article key={s.id} className="rounded-lg border border-border bg-card p-5">
             <h2 className="text-2xl font-semibold">{s.name}</h2>
             <p className="mt-1 text-primary">
-              {j.totalDone} of 15 courses ·{" "}
+              {j.totalDone} of {j.totalCourses} courses ·{" "}
               {j.current ? `Level ${j.current.level.number}` : "All levels complete"}
             </p>
             <div className="my-3 space-y-1">

@@ -28,11 +28,11 @@ export function StudentJourney({ id, readOnly = false }: { id: string; readOnly?
       </h1>
       <div className="my-6">
         <p className="font-medium" data-testid="journey-summary">
-          {journeySummary(j.totalDone, j.current)}
+          {journeySummary(j.totalDone, j.current, j.totalCourses)}
         </p>
         <Progress
           className="mt-3"
-          value={(j.totalDone / TOTAL_COURSES) * 100}
+          value={(j.totalDone / Math.max(j.totalCourses, 1)) * 100}
           aria-label="Overall progress"
         />
       </div>

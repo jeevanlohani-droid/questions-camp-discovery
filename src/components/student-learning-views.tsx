@@ -173,8 +173,8 @@ function StudentHome({ data }: { data: StudentLearning }) {
       </section>
       <div className="portal-columns">
         <Panel title="Courses">
-          <p className="text-sm">{journeySummary(journey.totalDone, journey.current)}</p>
-          <Progress value={(journey.totalDone / 15) * 100} className="my-3" />
+          <p className="text-sm">{journeySummary(journey.totalDone, journey.current, journey.totalCourses)}</p>
+          <Progress value={(journey.totalDone / Math.max(journey.totalCourses, 1)) * 100} className="my-3" />
           {data.enrollments.map((e) => (
             <p key={e.id} className="mb-2 text-sm">
               {data.ladder.courses.find((c) => c.id === e.listing?.course_id)?.title ??

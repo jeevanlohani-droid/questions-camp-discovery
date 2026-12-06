@@ -14,6 +14,7 @@ import {
   hoursFromSessions,
 } from "@/lib/center-operations";
 import { classroomQuery, attendanceSummary, openLearningFile } from "@/lib/classroom";
+import { DRAFT_CENTER_AGREEMENT } from "@/lib/center-agreement";
 
 const selectClass = "h-9 w-full rounded-md border border-input bg-card px-2 text-sm";
 type Data = {
@@ -478,13 +479,14 @@ export function CenterDocuments({
             </div>
             <div>
               <Label htmlFor="agreement-version">Agreement version</Label>
-              <Input id="agreement-version" name="version" required maxLength={80} />
+              <Input id="agreement-version" name="version" required maxLength={80} defaultValue="Draft trial v1" />
             </div>
             <div>
-              <Label htmlFor="agreement-terms">Approved agreement text</Label>
-              <Textarea id="agreement-terms" name="terms" rows={8} minLength={50} required />
+              <Label htmlFor="agreement-terms">Draft trial agreement text</Label>
+              <Textarea id="agreement-terms" name="terms" rows={8} minLength={50} required defaultValue={DRAFT_CENTER_AGREEMENT} />
+              <p className="mt-1 text-xs text-muted-foreground">Draft placeholder — approved legal wording is required before production.</p>
             </div>
-            <Button disabled={save.isPending}>Issue agreement</Button>
+            <Button disabled={save.isPending}>Issue with QC auto-signature</Button>
           </form>
           {ops.agreements.map((a) => (
             <div className="mt-4 border-b border-border pb-4" key={a.center_id}>
@@ -494,7 +496,7 @@ export function CenterDocuments({
               <p className="mt-1 text-sm">
                 {a.signed_at
                   ? `Signed by ${a.signed_name} on ${new Date(a.signed_at).toLocaleDateString()}`
-                  : "Awaiting owner signature"}
+                  : `QC auto-signed ${a.qc_signed_at ? new Date(a.qc_signed_at).toLocaleDateString() : ""} · awaiting center counter-signature`}
               </p>
               <details className="mt-2">
                 <summary className="cursor-pointer text-primary">Review agreement</summary>
@@ -506,13 +508,13 @@ export function CenterDocuments({
       ) : agreement ? (
         <>
           <p className="text-sm text-muted-foreground">
-            Version {agreement.version} · Issued by Questions Camp
+            Version {agreement.version} · QC auto-signed{agreement.qc_signed_at ? ` ${new Date(agreement.qc_signed_at).toLocaleDateString()}` : ""} · draft trial wording
           </p>
           <p className="my-4 whitespace-pre-line">{agreement.agreement_text}</p>
           {agreement.signed_at ? (
             <p className="font-bold text-primary">
               <Check className="mr-2 inline size-4" />
-              Signed by {agreement.signed_name} ·{" "}
+              Counter-signed and active · {agreement.signed_name} ·{" "}
               {new Date(agreement.signed_at).toLocaleDateString()}
             </p>
           ) : (
@@ -542,7 +544,7 @@ export function CenterDocuments({
                   )
                 }
               >
-                Sign agreement
+                Sign & activate
               </Button>
               {!canSignAgreement(
                 docs.map((d) => d.review_status),

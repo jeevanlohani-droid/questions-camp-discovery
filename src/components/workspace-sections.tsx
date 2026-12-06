@@ -15,6 +15,10 @@ import {
   OperationalAudit,
 } from "@/components/center-operations";
 import { SupportConversations, ClassNoticeComposer } from "@/components/support-conversations";
+import { AdminDataRights } from "@/components/learning-safeguards";
+import { AdminDraftAgent, CourseAuthorAgent } from "@/components/admin-agents";
+import { CenterInvoices } from "@/components/center-invoices";
+import { TeacherAdmissionsAdmin } from "@/components/teacher-admissions-admin";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { formatDates, formatPrice } from "@/lib/marketplace";
@@ -273,10 +277,13 @@ export function WorkspaceSections({
         )}
       </>
     );
-  if (section === "email") return <EmailComposer />;
+  if (section === "email") return <><AdminDraftAgent kind="email" /><EmailComposer /></>;
+  if (section === "courses" && role === "admin") return <CourseAuthorAgent userId={userId} />;
+  if (section === "teachers" && role === "admin") return <TeacherAdmissionsAdmin userId={userId} />;
   if (section === "automations")
     return (
       <>
+        <AdminDraftAgent kind="invoice" />
         <h2 className="mb-3 font-bold">Current learning reminders</h2>
         <div className="portal-list bg-card">
           <div className="portal-list-row">
@@ -326,6 +333,7 @@ export function WorkspaceSections({
             Consent wording must be approved before collecting new consent records.
           </p>
           <OperationalAudit userId={userId} />
+          <AdminDataRights userId={userId} />
           <CenterDocuments userId={userId} data={data} admin />
         </section>
       </>
@@ -383,15 +391,8 @@ function WorkspaceBilling({
       </div>
       <section className="portal-workspace-section">
         <OperationalReports userId={userId} data={data} />
-        <h2>
-          {role === "center"
-            ? "Center subscription & family invoices"
-            : "Center subscriptions & invoice runs"}
-        </h2>
-        <p className="text-muted-foreground">
-          Center seat plans and invoice generation are not connected yet.
-        </p>
       </section>
+      <CenterInvoices admin={role === "admin"} userId={userId} />
     </>
   );
 }

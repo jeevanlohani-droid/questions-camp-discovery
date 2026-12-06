@@ -105,7 +105,7 @@ export function FamilyPanel({ userId }: { userId: string }) {
                     ? "All levels complete"
                     : "Loading…"}
               </p>
-              <p className="mt-2 text-sm">{j?.totalDone ?? 0} of 15 completed</p>
+              <p className="mt-2 text-sm">{j?.totalDone ?? 0} of {j?.totalCourses ?? 0} completed</p>
               <h4 className="mt-4 font-medium">Courses in progress</h4>
               {active.length ? (
                 active.map((b) => (

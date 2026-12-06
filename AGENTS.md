@@ -57,3 +57,7 @@ use the editor.
 - Student learning pages share studentLearningQuery under /student; worksheet writes require owned active course enrollment and journals are student-private. Why: prototype screens must persist real work without granting progress or role privileges.
 - Teacher training uses fixed prototype content, database-graded sequential courses, private onboarding storage and admin-reviewed endorsement without changing roles. Why: training completion must not grant privileges.
 - All role pages share PortalShell; sections use child routes. Why: consistent e2e navigation.
+- Child-data writes need parent purpose consent; worksheets make immutable attempts and reviews make validated evidence. Why: DB-enforced privacy/progress.
+- DaVinci/free Compass use active_course_enrollment. Why: access ends with the course.
+- Centers activate after QC auto-sign + Sign & activate; invoices are agreed monthly tuition × negotiated commission drafts. Why: no client-trusted activation/charges.
+- Admin AI agents are admin server functions; only reviewed current course revisions publish. Why: generated content needs approval.

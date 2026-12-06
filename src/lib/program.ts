@@ -38,9 +38,9 @@ export function computeJourney(levels: Level[], courses: Course[], completedCour
   });
   const totalDone = progress.filter((p) => p.status !== "locked").reduce((n, p) => n + p.doneCount, 0);
   const current = progress.find((p) => p.status === "in_progress") ?? null;
-  return { progress, totalDone, current };
+  return { progress, totalDone, current, totalCourses: courses.length };
 }
 
-export function journeySummary(totalDone: number, current: LevelProgress | null) {
-  return `${totalDone} of ${TOTAL_COURSES} courses · ${current ? `Level ${current.level.number} in progress` : "All levels complete"}`;
+export function journeySummary(totalDone: number, current: LevelProgress | null, totalCourses = TOTAL_COURSES) {
+  return `${totalDone} of ${totalCourses} courses · ${current ? `Level ${current.level.number} in progress` : "All levels complete"}`;
 }

@@ -185,7 +185,7 @@ function Index() {
             Browse Courses
           </h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">
-            The Questions Camp Program Ladder · 15 courses, 5 levels of curiosity.
+            The Questions Camp Program Ladder · five ordered levels of curiosity.
           </p>
           <div className="mx-auto mt-8 flex max-w-3xl flex-wrap gap-3">
             <div className="relative min-w-48 flex-1">
