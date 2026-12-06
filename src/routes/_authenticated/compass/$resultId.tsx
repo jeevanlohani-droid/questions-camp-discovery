@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { CompassReport } from "@/components/compass-report";
@@ -42,6 +43,8 @@ function ReportPage() {
   const { user } = Route.useRouteContext();
   const { data: r } = useSuspenseQuery(resultQuery(resultId));
   const { data } = useSuspenseQuery(compassStudentQuery(r.student_record_id));
+  // Child-data access audit: each opened report is logged (who, which child, when).
+  useEffect(() => { void supabase.rpc("record_child_access", { _student: r.student_record_id, _action: "read" }).then(() => undefined); }, [r.student_record_id, resultId]);
   const result = data.results.find((x) => x.id === resultId);
   if (!data.student || !result) return <p className="p-10">This report isn't available to your account.</p>;
   const audience = data.student.parent_id === user.id ? "parent" : data.student.user_id === user.id ? "student" : "teacher";

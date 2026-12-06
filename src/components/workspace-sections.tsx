@@ -15,7 +15,7 @@ import {
   OperationalAudit,
 } from "@/components/center-operations";
 import { SupportConversations, ClassNoticeComposer } from "@/components/support-conversations";
-import { AdminDataRights } from "@/components/learning-safeguards";
+import { AdminDataRights, AdminChildAccessLog } from "@/components/learning-safeguards";
 import { AdminDraftAgent, CourseAuthorAgent } from "@/components/admin-agents";
 import { EmailDraftReview } from "@/components/email-draft-review";
 import { CenterInvoices } from "@/components/center-invoices";
@@ -336,6 +336,7 @@ export function WorkspaceSections({
           </p>
           <OperationalAudit userId={userId} />
           <AdminDataRights userId={userId} />
+          <AdminChildAccessLog />
           <CenterDocuments userId={userId} data={data} admin />
         </section>
       </>

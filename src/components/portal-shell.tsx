@@ -216,10 +216,10 @@ export function PortalShell({ children }: { children: ReactNode }) {
             </>
           )}
           <Button asChild variant="ghost" className="student-nav">
-            <a href="mailto:info@questionscamp.com">
+            <Link to="/help">
               <CircleHelp className="size-4 shrink-0" />
               Help & contact
-            </a>
+            </Link>
           </Button>
         </nav>
       </aside>
