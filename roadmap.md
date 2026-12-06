@@ -142,10 +142,10 @@ Status: All remaining stages approved without review pauses. Preserve existing f
 - [x] Report Stage 1 results and stop for review before Stage 2; retain explicitly labelled demo verification records, no publication
 
 # Master specification — continuous remaining stages
-- [ ] Stage 2: versioned learning attempts, validated evidence, purpose-specific draft consent and data-rights requests
-- [ ] Stage 3: Student/Parent saved evidence, questions, weekly progress and consent controls; verify DaVinci expiry
-- [ ] Stage 4: teacher certification/admission gates, student-specific review and training access
-- [ ] Stage 5: screened draft agreement auto-sign/counter-sign activation, negotiated commission and per-student invoice drafts
-- [ ] Stage 6: admin admissions, completed-class hours, invoices, data-rights oversight and deduplicated in-app automation
-- [ ] Admin Claude-powered author-agent: draft → share for review → edit → publish new courses into catalogue/ladder beyond the original 15; email and invoice agents remain in scope (full weekly lesson authoring remains deferred)
+- [x] Stage 2: versioned learning attempts, validated evidence, purpose-specific draft consent and data-rights requests
+- [x] Stage 3: Student/Parent saved evidence, questions, weekly progress and consent controls; verify DaVinci expiry
+- [x] Stage 4: teacher certification/admission gates, student-specific review and training access
+- [x] Stage 5: screened draft agreement auto-sign/counter-sign activation, negotiated commission and per-student invoice drafts
+- [x] Stage 6: admin admissions, completed-class hours, invoices, data-rights oversight and deduplicated in-app automation
+- [x] Admin Claude-powered author-agent: draft → share for review → edit → publish new courses into catalogue/ladder beyond the original 15; email and invoice agents remain in scope (full weekly lesson authoring remains deferred)
 - [ ] Signed-in verification for every relevant demo role and regression tests; preserve test Stripe and pricing, no publication
