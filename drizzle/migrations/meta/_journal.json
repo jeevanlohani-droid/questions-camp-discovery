@@ -239,6 +239,13 @@
       "when": 1796576239721,
       "tag": "0033_admissions_activation_invoices_authoring",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796577288731,
+      "tag": "0034_expandable_authoring_and_agreed_tuition_invoices",
+      "breakpoints": true
     }
   ]
 }

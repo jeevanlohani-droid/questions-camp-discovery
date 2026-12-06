@@ -860,15 +860,17 @@ export type Database = {
         Row: {
           created_by: string
           id: string
+          level_number: number | null
           outline: string
           published_at: string | null
           review_note: string
           review_status: string
           reviewer_id: string | null
           revision: number
+          slug: string | null
           status: string
           summary: string
-          target_course_id: string
+          target_course_id: string | null
           title: string
           updated_at: string
         }
@@ -876,30 +878,34 @@ export type Database = {
         Insert: {
           created_by: string
           id?: string
+          level_number?: number | null
           outline?: string
           published_at?: string | null
           review_note?: string
           review_status?: string
           reviewer_id?: string | null
           revision?: number
+          slug?: string | null
           status?: string
           summary?: string
-          target_course_id: string
+          target_course_id?: string | null
           title: string
           updated_at?: string
         }
         Update: {
           created_by?: string
           id?: string
+          level_number?: number | null
           outline?: string
           published_at?: string | null
           review_note?: string
           review_status?: string
           reviewer_id?: string | null
           revision?: number
+          slug?: string | null
           status?: string
           summary?: string
-          target_course_id?: string
+          target_course_id?: string | null
           title?: string
           updated_at?: string
         }
@@ -910,6 +916,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_author_drafts_level_number_fkey"
+            columns: ["level_number"]
+            isOneToOne: false
+            referencedRelation: "levels"
+            referencedColumns: ["number"]
           },
           {
             foreignKeyName: "course_author_drafts_reviewer_id_fkey"
