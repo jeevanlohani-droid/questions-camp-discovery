@@ -154,3 +154,7 @@ Status: All remaining stages approved without review pauses. Preserve existing f
 - [x] Center invoicing works end to end; parent card checkout limited to QC-direct virtual courses and the Compass (centers bill families)
 - [x] Admin full course editing (every field including name)
 - [x] Signed-in end-to-end self-test of student, parent, teacher, center, admin; consolidated summary; no publish
+- [ ] Enrol a demo child in a center class; verify the 20% invoice uses agreed monthly tuition with no parent charge
+- [ ] Resend sending for approved email drafts (key via secure connection)
+- [ ] Parental Agreement + T&C with per-purpose consents at the start of enrolment (draft wording)
+- [x] Stripe stays TEST only; live keys not connected until explicit go-live
