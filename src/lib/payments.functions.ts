@@ -1,3 +1,4 @@
+import { qcCardCheckoutAllowed } from "./pricing";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -14,12 +15,15 @@ export const createCourseCheckout = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<Result> => {
     const { data: req } = await context.supabase
       .from("booking_requests")
-      .select("id, family_id, contact_email, listing:listings(format, course:courses(level_number))")
+      .select("id, family_id, contact_email, provider_id, listing:listings(format, course:courses(level_number))")
       .eq("id", data.bookingRequestId)
       .maybeSingle();
-    const r = req as unknown as { family_id: string; contact_email: string; listing: { format: string; course: { level_number: number } | null } | null } | null;
+    const r = req as unknown as { family_id: string; contact_email: string; provider_id: string; listing: { format: string; course: { level_number: number } | null } | null } | null;
     if (!r || r.family_id !== context.userId) return { error: "Booking request not found" };
     if (!r.listing?.course) return { error: "This listing isn't a priced program course" };
+    const center = await context.supabase.rpc("has_role", { _user_id: r.provider_id, _role: "center" });
+    if (center.error) return { error: "Could not confirm who runs this course" };
+    if (!qcCardCheckoutAllowed(r.listing.format, center.data === true)) return { error: "This course is paid directly to the center or provider — send a request instead." };
     const tier = await context.supabase.from("program_pricing").select("monthly_cents,months,sandbox_monthly_cents,sandbox_stripe_price_id").eq("level_number", r.listing.course.level_number).eq("modality", r.listing.format).maybeSingle();
     if (tier.error || !tier.data) return { error: "This course has no online price yet — send a request instead." };
     return startCheckout({ kind: "course", level: r.listing.course.level_number, modality: r.listing.format, monthlyCents: effectiveMonthlyCents(tier.data, data.environment), stripePriceId: data.environment === "sandbox" ? tier.data.sandbox_stripe_price_id : null, months: tier.data.months, bookingRequestId: data.bookingRequestId, userId: context.userId, email: r.contact_email, returnUrl: data.returnUrl, environment: data.environment });

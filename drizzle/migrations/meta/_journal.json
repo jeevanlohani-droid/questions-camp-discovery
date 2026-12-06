@@ -246,6 +246,13 @@
       "when": 1796577288731,
       "tag": "0034_expandable_authoring_and_agreed_tuition_invoices",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796579083586,
+      "tag": "0035_expandable_course_positions_and_level_color",
+      "breakpoints": true
     }
   ]
 }

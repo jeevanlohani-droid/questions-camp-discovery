@@ -730,37 +730,55 @@ function CourseManagement() {
       {data.courses.map((c) => (
         <article key={c.id} className="rounded-lg border border-border bg-card p-4">
           <form
-            className="flex flex-wrap items-center gap-3"
+            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
             onSubmit={(e) => {
               e.preventDefault();
               const f = new FormData(e.currentTarget);
-              save.mutate(() =>
-                supabase
-                  .from("courses")
-                  .update({ title: String(f.get("title")), summary: String(f.get("summary")) })
-                  .eq("id", c.id),
-              );
+              const values = {
+                title: String(f.get("title")).trim(),
+                summary: String(f.get("summary")).trim(),
+                slug: String(f.get("slug")).trim(),
+                artifact_name: String(f.get("artifact")).trim(),
+                week_count: Number(f.get("weeks")),
+                level_number: Number(f.get("level")),
+                position: Number(f.get("position")),
+              };
+              save.mutate(() => supabase.from("courses").update(values).eq("id", c.id));
             }}
           >
-            <span className="text-sm font-medium">
-              L{c.level_number} · {c.position}
-            </span>
-            <Input
-              aria-label={`Title for ${c.title}`}
-              className="max-w-sm"
-              name="title"
-              required
-              defaultValue={c.title}
-            />
-            <Input
-              aria-label={`Summary for ${c.title}`}
-              className="max-w-sm"
-              name="summary"
-              defaultValue={c.summary}
-            />
-            <Button variant="outline" size="sm" disabled={save.isPending}>
-              Save course
-            </Button>
+            <p className="text-sm font-medium sm:col-span-2 lg:col-span-4">
+              L{c.level_number} · {c.position} · {c.title}
+            </p>
+            <label className="text-sm">Course name
+              <Input aria-label={`Title for ${c.title}`} name="title" required minLength={3} defaultValue={c.title} />
+            </label>
+            <label className="text-sm">Link name
+              <Input aria-label={`Link name for ${c.title}`} name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" defaultValue={c.slug} />
+            </label>
+            <label className="text-sm">Level
+              <select aria-label={`Level for ${c.title}`} name="level" defaultValue={c.level_number} className="h-9 w-full rounded-md border border-input bg-card px-2">
+                {data.levels.map((lv) => (
+                  <option key={lv.number} value={lv.number}>L{lv.number} · {lv.name}</option>
+                ))}
+              </select>
+            </label>
+            <label className="text-sm">Order in level
+              <Input aria-label={`Order for ${c.title}`} name="position" type="number" min={1} required defaultValue={c.position} />
+            </label>
+            <label className="text-sm sm:col-span-2">Summary
+              <Input aria-label={`Summary for ${c.title}`} name="summary" defaultValue={c.summary} />
+            </label>
+            <label className="text-sm">Final project name
+              <Input aria-label={`Final project for ${c.title}`} name="artifact" defaultValue={c.artifact_name} />
+            </label>
+            <label className="text-sm">Weeks
+              <Input aria-label={`Weeks for ${c.title}`} name="weeks" type="number" min={1} max={52} required defaultValue={c.week_count} />
+            </label>
+            <div className="sm:col-span-2 lg:col-span-4">
+              <Button variant="outline" size="sm" disabled={save.isPending}>
+                Save course
+              </Button>
+            </div>
           </form>
           <CoursePriceEditor level={c.level_number} courseName={c.title} />
         </article>

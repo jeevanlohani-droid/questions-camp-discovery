@@ -522,11 +522,8 @@ export function CenterDocuments({
               className="max-w-lg space-y-3"
               onSubmit={(e) => {
                 e.preventDefault();
-                save.mutate(() =>
-                  supabase.rpc("sign_center_agreement", {
-                    _name: String(new FormData(e.currentTarget).get("signature")),
-                  }),
-                );
+                const signature = String(new FormData(e.currentTarget).get("signature") ?? "");
+                save.mutate(() => supabase.rpc("sign_center_agreement", { _name: signature }));
               }}
             >
               <Label htmlFor="center-signature">Your full name</Label>

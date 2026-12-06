@@ -54,3 +54,13 @@ describe("editable catalogue tiers", () => {
     expect(matchesCoursePrice({ active: true, currency: "usd", unit_amount: 8000, recurring: { interval: "month", interval_count: 1 } }, 8000)).toBe(true);
   });
 });
+
+describe("who families pay by card", () => {
+  it("allows card checkout only for QC-direct virtual courses", async () => {
+    const { qcCardCheckoutAllowed } = await import("@/lib/pricing");
+    expect(qcCardCheckoutAllowed("online", false)).toBe(true);
+    expect(qcCardCheckoutAllowed("online", true)).toBe(false);
+    expect(qcCardCheckoutAllowed("in_person", true)).toBe(false);
+    expect(qcCardCheckoutAllowed("in_person", false)).toBe(false);
+  });
+});

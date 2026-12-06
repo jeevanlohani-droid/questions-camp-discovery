@@ -38,6 +38,11 @@ export function courseAvailable(level: number, position: number, modality: strin
 }
 export const COMPASS_PRICE_ID = "curiosity_compass_once";
 
+/** Families pay QC by card only for QC-direct virtual courses (and the Compass); centers bill their own families. */
+export function qcCardCheckoutAllowed(modality: string, providerIsCenter: boolean) {
+  return modality === "online" && !providerIsCenter;
+}
+
 /** Checkout price lookup key for a course tier; null means use the booking-request fallback. */
 export function coursePriceId(level: number, modality: string) {
   if (!courseTier(level, modality)) return null;

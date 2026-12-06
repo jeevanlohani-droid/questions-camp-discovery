@@ -14,7 +14,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { EmbeddedCheckoutPanel } from "@/components/embedded-checkout";
 import { createCourseCheckout } from "@/lib/payments.functions";
-import { coursePriceId, storedCourseTier } from "@/lib/pricing";
+import { coursePriceId, qcCardCheckoutAllowed, storedCourseTier } from "@/lib/pricing";
 import { courseArtwork } from "@/lib/brand";
 import { programPricesQuery } from "@/lib/course-catalogue";
 import { getStripeEnvironment, paymentsConfigured } from "@/lib/stripe";
@@ -106,7 +106,7 @@ function ListingPage() {
             {formatPrice(tier?.monthlyCents ?? l.price_cents, l.price_unit, tier?.months ?? l.billing_months)}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            {l.course && coursePriceId(l.course.level_number, l.format)
+            {!!l.course && !!coursePriceId(l.course.level_number, l.format) && qcCardCheckoutAllowed(l.format, l.provider?.account_type === "center")
               ? "Enrol and pay securely online, or send a request and arrange payment with the provider."
               : "Send a request — the provider confirms and arranges payment with you directly."}
           </p>
@@ -117,7 +117,7 @@ function ListingPage() {
               listingId={l.id}
               providerId={l.provider_id}
               open={l.status === "published"}
-              payable={!!l.course && !!coursePriceId(l.course.level_number, l.format)}
+              payable={!!l.course && !!coursePriceId(l.course.level_number, l.format) && qcCardCheckoutAllowed(l.format, l.provider?.account_type === "center")}
               selectedChildId={child}
             />
           </ClientOnly>

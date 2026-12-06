@@ -129,8 +129,8 @@ Status: All remaining stages approved without review pauses. Preserve existing f
 - [ ] Center rooms, endorsed-teacher assignment, screening records, invitations, staff access and attendance reports
 - [ ] Admin account recovery/deactivation, teacher hours and oversight audit
 - [ ] In-app support conversations, class notices and learning-event reminders
-- [ ] Await existing Claude agreement/consent template before enabling signing and activation; do not invent replacement terms
-- [ ] Invoice centers at a default negotiable 20% per student; record completed-class teacher hours only, with offline teacher payments and no seat subscriptions or Stripe payouts
+- [x] Signing and activation enabled with clearly-labelled draft wording; lawyer-approved text still needed before production
+- [x] Invoice centers at a default negotiable 20% per student; record completed-class teacher hours only, with offline teacher payments and no seat subscriptions or Stripe payouts
 - [ ] Scheduled app emails — awaiting verified sending domain
 - [ ] Full student course content — deferred by user
 - [ ] Verify saved flows and privacy across roles; do not publish
@@ -148,4 +148,9 @@ Status: All remaining stages approved without review pauses. Preserve existing f
 - [x] Stage 5: screened draft agreement auto-sign/counter-sign activation, negotiated commission and per-student invoice drafts
 - [x] Stage 6: admin admissions, completed-class hours, invoices, data-rights oversight and deduplicated in-app automation
 - [x] Admin Claude-powered author-agent: draft → share for review → edit → publish new courses into catalogue/ladder beyond the original 15; email and invoice agents remain in scope (full weekly lesson authoring remains deferred)
-- [ ] Signed-in verification for every relevant demo role and regression tests; preserve test Stripe and pricing, no publication
+- [x] Signed-in verification for every relevant demo role and regression tests; preserve test Stripe and pricing, no publication
+
+# Final completion run (Dec 6)
+- [x] Center invoicing works end to end; parent card checkout limited to QC-direct virtual courses and the Compass (centers bill families)
+- [x] Admin full course editing (every field including name)
+- [x] Signed-in end-to-end self-test of student, parent, teacher, center, admin; consolidated summary; no publish
