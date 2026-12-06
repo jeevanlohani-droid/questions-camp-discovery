@@ -109,6 +109,13 @@
 - [x] Compare all three courses, lesson text, explainers and quizzes against the uploaded e2e reference — no missing modules; existing differences preserve portal terminology, quarterly refreshes and journal privacy
 - [x] Verify all 13 full lessons and 35 quiz questions; expose direct course links on teacher home, expanded lesson notes and refresh-safe course selection
 
+# December 2026 catalogue pricing correction
+- [x] Set Virtual L1 to $80/month for 3 months and In-Person L1 to $120/month for 4 months
+- [x] Set Virtual L2–L5 to $90/month for 3 months and In-Person L2–L5 to $120/month for 3 months
+- [x] Keep Compass at $25 once, standalone retakes at $15, FACT at Contact us, and Compass-included labels unchanged
+- [x] Update displayed catalogue/listing terms only; do not change Stripe price objects or existing enrolment price locks
+- [x] Verify exact saved/displayed prices and durations; broader alignment/agreement work remains paused and unpublished
+
 # Complete e2e experience alignment
 - [x] Match shared chrome and page presentation across public and all five roles
 - [x] Align Center and Admin sections with the e2e reference using existing saved features, without importing course content or inventing records

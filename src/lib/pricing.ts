@@ -23,8 +23,8 @@ export function matchesCoursePrice(price: { active: boolean; currency: string; u
 export function courseTier(level: number, modality: string) {
   if (!Number.isInteger(level) || level < 1 || level > 5 || (modality !== "online" && modality !== "in_person")) return null;
   return {
-    monthlyCents: modality === "in_person" ? 12000 : 8000,
-    months: 3,
+    monthlyCents: modality === "in_person" ? 12000 : level === 1 ? 8000 : 9000,
+    months: level === 1 && modality === "in_person" ? 4 : 3,
   };
 }
 

@@ -303,7 +303,7 @@ function Index() {
                   <p className="mt-3 text-sm text-muted-foreground">
                     Focus, Analyse, Construct, Test — a deeper picture of critical thinking.
                   </p>
-                  <p className="mt-4 font-semibold">Contact us for pricing</p>
+                  <p className="mt-4 font-semibold">Contact us</p>
                   <Button disabled className="mt-3 w-full">
                     Available Soon
                   </Button>

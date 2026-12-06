@@ -2,10 +2,22 @@ import { describe, expect, it } from "vitest";
 import { COMPASS_PRICE_CENTS, courseTier, courseAvailable, coursePriceId, storedCourseTier, monthlyCentsFromInput, matchesCoursePrice } from "@/lib/pricing";
 
 describe("official course pricing", () => {
-  it.each([1, 2, 3, 4, 5])("charges virtual level %i $80 monthly for 3 months", (level) => {
-    expect(courseTier(level, "online")).toEqual({ monthlyCents: 8000, months: 3 });
+  it("charges virtual L1 $80 monthly for 3 months", () => {
+    expect(courseTier(1, "online")).toEqual({ monthlyCents: 8000, months: 3 });
   });
-  it.each([1, 2, 3, 4, 5])("charges in-person level %i $120 monthly for 3 months", (level) => {
+  it("charges in-person L1 $120 monthly for 4 months", () => {
+    expect(courseTier(1, "in_person")).toEqual({ monthlyCents: 12000, months: 4 });
+  });
+  it("charges virtual L2 $90 monthly for 3 months", () => {
+    expect(courseTier(2, "online")).toEqual({ monthlyCents: 9000, months: 3 });
+  });
+  it("charges in-person L2 $120 monthly for 3 months", () => {
+    expect(courseTier(2, "in_person")).toEqual({ monthlyCents: 12000, months: 3 });
+  });
+  it.each([3, 4, 5])("charges virtual L%i $90 monthly for 3 months", (level) => {
+    expect(courseTier(level, "online")).toEqual({ monthlyCents: 9000, months: 3 });
+  });
+  it.each([3, 4, 5])("charges in-person L%i $120 monthly for 3 months", (level) => {
     expect(courseTier(level, "in_person")).toEqual({ monthlyCents: 12000, months: 3 });
   });
   it("charges $25 once for Compass", () => expect(COMPASS_PRICE_CENTS).toBe(2500));
