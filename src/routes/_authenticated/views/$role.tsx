@@ -1,5 +1,4 @@
-import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
-import { RoleDashboard } from "@/components/role-dashboard";
+import { createFileRoute, notFound, redirect, Outlet } from "@tanstack/react-router";
 import { roleDataQuery, type Role } from "@/lib/role-data";
 import { ladderQuery } from "@/lib/program";
 function isRole(s: string): s is Role {
@@ -34,11 +33,5 @@ export const Route = createFileRoute("/_authenticated/views/$role")({
     </p>
   ),
   notFoundComponent: () => <p className="p-10">Unknown view.</p>,
-  component: RoleView,
+  component: Outlet,
 });
-function RoleView() {
-  const { role } = Route.useParams();
-  const { user } = Route.useRouteContext();
-  if (!isRole(role)) return null;
-  return <RoleDashboard userId={user.id} role={role} />;
-}

@@ -45,28 +45,31 @@ export function FamilyPanel({ userId }: { userId: string }) {
     onError: (e: Error) => toast.error(e.message),
   });
   return (
-    <section className="mt-8">
-      <h2 className="text-2xl font-semibold">My children</h2>
-      <form
-        className="my-5 flex flex-wrap items-end gap-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const f = new FormData(e.currentTarget);
-          const age = String(f.get("age") ?? "");
-          add.mutate({ name: String(f.get("name") ?? "").trim(), age: age ? Number(age) : null });
-          e.currentTarget.reset();
-        }}
-      >
-        <div>
-          <Label htmlFor="new-child-name">Child's name</Label>
-          <Input id="new-child-name" name="name" required maxLength={80} />
-        </div>
-        <div className="w-24">
-          <Label htmlFor="new-child-age">Age</Label>
-          <Input id="new-child-age" name="age" type="number" min={0} max={99} />
-        </div>
-        <Button disabled={add.isPending}>Add child</Button>
-      </form>
+    <section className="mt-4">
+      <h2 className="portal-eyebrow mb-3">Your children</h2>
+      <details className="mb-4 border-b border-border pb-3">
+        <summary className="cursor-pointer text-sm font-bold text-primary">Add a child</summary>
+        <form
+          className="my-5 flex flex-wrap items-end gap-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const f = new FormData(e.currentTarget);
+            const age = String(f.get("age") ?? "");
+            add.mutate({ name: String(f.get("name") ?? "").trim(), age: age ? Number(age) : null });
+            e.currentTarget.reset();
+          }}
+        >
+          <div>
+            <Label htmlFor="new-child-name">Child's name</Label>
+            <Input id="new-child-name" name="name" required maxLength={80} />
+          </div>
+          <div className="w-24">
+            <Label htmlFor="new-child-age">Age</Label>
+            <Input id="new-child-age" name="age" type="number" min={0} max={99} />
+          </div>
+          <Button disabled={add.isPending}>Add child</Button>
+        </form>
+      </details>
       {(children.error || details.error) && (
         <p role="alert">Could not load children. Please refresh.</p>
       )}
@@ -86,7 +89,15 @@ export function FamilyPanel({ userId }: { userId: string }) {
           );
           return (
             <article key={s.id} className="rounded-lg border border-border bg-card p-5">
-              <h3 className="text-2xl font-semibold">{s.name}</h3>
+              <div className="flex items-center gap-3">
+                <div className="portal-avatar">{s.name.slice(0, 1)}</div>
+                <div>
+                  <h3 className="text-lg font-bold">{s.name}</h3>
+                  <p className="text-xs text-muted-foreground">
+                    {s.age == null ? "Questions Camp learner" : `Age ${s.age}`}
+                  </p>
+                </div>
+              </div>
               <p className="mt-1 text-primary">
                 {j?.current
                   ? `Level ${j.current.level.number} · ${j.current.level.name}`
@@ -113,10 +124,12 @@ export function FamilyPanel({ userId }: { userId: string }) {
                   </p>
                 ))}
               </div>
-              <div className="mb-3"><CompassSummary studentId={s.id} canTake /></div>
+              <div className="mb-3">
+                <CompassSummary studentId={s.id} canTake />
+              </div>
               <Button variant="outline" asChild>
                 <Link to="/children/$id" params={{ id: s.id }}>
-                  Open journey
+                  View progress
                 </Link>
               </Button>
             </article>

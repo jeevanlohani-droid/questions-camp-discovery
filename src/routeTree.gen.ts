@@ -26,6 +26,7 @@ import { Route as AuthenticatedCompassResultIdRouteImport } from './routes/_auth
 import { Route as AuthenticatedCompassTakeRouteImport } from './routes/_authenticated/compass/take'
 import { Route as AuthenticatedManageIdRouteImport } from './routes/_authenticated/manage/$id'
 import { Route as AuthenticatedManageNewRouteImport } from './routes/_authenticated/manage/new'
+import { Route as AuthenticatedParentSectionRouteImport } from './routes/_authenticated/parent/$section'
 import { Route as AuthenticatedStudentIndexRouteImport } from './routes/_authenticated/student/index'
 import { Route as AuthenticatedStudentCoursesRouteImport } from './routes/_authenticated/student/courses'
 import { Route as AuthenticatedStudentJournalRouteImport } from './routes/_authenticated/student/journal'
@@ -36,6 +37,10 @@ import { Route as AuthenticatedTeacherIndexRouteImport } from './routes/_authent
 import { Route as AuthenticatedTeacherCertificationRouteImport } from './routes/_authenticated/teacher/certification'
 import { Route as AuthenticatedTeacherClassesRouteImport } from './routes/_authenticated/teacher/classes'
 import { Route as AuthenticatedViewsRoleRouteImport } from './routes/_authenticated/views/$role'
+import { Route as AuthenticatedTeacherClassesIndexRouteImport } from './routes/_authenticated/teacher/classes/index'
+import { Route as AuthenticatedTeacherClassesIdRouteImport } from './routes/_authenticated/teacher/classes/$id'
+import { Route as AuthenticatedViewsRoleIndexRouteImport } from './routes/_authenticated/views/$role/index'
+import { Route as AuthenticatedViewsRoleSectionRouteImport } from './routes/_authenticated/views/$role/$section'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -127,6 +132,12 @@ const AuthenticatedManageNewRoute = AuthenticatedManageNewRouteImport.update({
   path: '/manage/new',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedParentSectionRoute =
+  AuthenticatedParentSectionRouteImport.update({
+    id: '/parent/$section',
+    path: '/parent/$section',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedStudentIndexRoute =
   AuthenticatedStudentIndexRouteImport.update({
     id: '/',
@@ -186,6 +197,30 @@ const AuthenticatedViewsRoleRoute = AuthenticatedViewsRoleRouteImport.update({
   path: '/views/$role',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTeacherClassesIndexRoute =
+  AuthenticatedTeacherClassesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedTeacherClassesRoute,
+  } as any)
+const AuthenticatedTeacherClassesIdRoute =
+  AuthenticatedTeacherClassesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTeacherClassesRoute,
+  } as any)
+const AuthenticatedViewsRoleIndexRoute =
+  AuthenticatedViewsRoleIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedViewsRoleRoute,
+  } as any)
+const AuthenticatedViewsRoleSectionRoute =
+  AuthenticatedViewsRoleSectionRouteImport.update({
+    id: '/$section',
+    path: '/$section',
+    getParentRoute: () => AuthenticatedViewsRoleRoute,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -209,18 +244,23 @@ export interface FileRoutesByFullPath {
   '/compass/take': typeof AuthenticatedCompassTakeRoute
   '/manage/$id': typeof AuthenticatedManageIdRoute
   '/manage/new': typeof AuthenticatedManageNewRoute
+  '/parent/$section': typeof AuthenticatedParentSectionRoute
   '/student/courses': typeof AuthenticatedStudentCoursesRoute
   '/student/journal': typeof AuthenticatedStudentJournalRoute
   '/student/profile': typeof AuthenticatedStudentProfileRoute
   '/student/week': typeof AuthenticatedStudentWeekRoute
   '/student/worksheet': typeof AuthenticatedStudentWorksheetRoute
   '/teacher/certification': typeof AuthenticatedTeacherCertificationRoute
-  '/teacher/classes': typeof AuthenticatedTeacherClassesRoute
-  '/views/$role': typeof AuthenticatedViewsRoleRoute
+  '/teacher/classes': typeof AuthenticatedTeacherClassesRouteWithChildren
+  '/views/$role': typeof AuthenticatedViewsRoleRouteWithChildren
   '/compass/': typeof AuthenticatedCompassIndexRoute
   '/student/': typeof AuthenticatedStudentIndexRoute
   '/teacher/': typeof AuthenticatedTeacherIndexRoute
+  '/teacher/classes/$id': typeof AuthenticatedTeacherClassesIdRoute
+  '/views/$role/$section': typeof AuthenticatedViewsRoleSectionRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/teacher/classes/': typeof AuthenticatedTeacherClassesIndexRoute
+  '/views/$role/': typeof AuthenticatedViewsRoleIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -236,18 +276,21 @@ export interface FileRoutesByTo {
   '/compass/take': typeof AuthenticatedCompassTakeRoute
   '/manage/$id': typeof AuthenticatedManageIdRoute
   '/manage/new': typeof AuthenticatedManageNewRoute
+  '/parent/$section': typeof AuthenticatedParentSectionRoute
   '/student/courses': typeof AuthenticatedStudentCoursesRoute
   '/student/journal': typeof AuthenticatedStudentJournalRoute
   '/student/profile': typeof AuthenticatedStudentProfileRoute
   '/student/week': typeof AuthenticatedStudentWeekRoute
   '/student/worksheet': typeof AuthenticatedStudentWorksheetRoute
   '/teacher/certification': typeof AuthenticatedTeacherCertificationRoute
-  '/teacher/classes': typeof AuthenticatedTeacherClassesRoute
-  '/views/$role': typeof AuthenticatedViewsRoleRoute
   '/compass': typeof AuthenticatedCompassIndexRoute
   '/student': typeof AuthenticatedStudentIndexRoute
   '/teacher': typeof AuthenticatedTeacherIndexRoute
+  '/teacher/classes/$id': typeof AuthenticatedTeacherClassesIdRoute
+  '/views/$role/$section': typeof AuthenticatedViewsRoleSectionRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/teacher/classes': typeof AuthenticatedTeacherClassesIndexRoute
+  '/views/$role': typeof AuthenticatedViewsRoleIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -267,18 +310,23 @@ export interface FileRoutesById {
   '/_authenticated/compass/take': typeof AuthenticatedCompassTakeRoute
   '/_authenticated/manage/$id': typeof AuthenticatedManageIdRoute
   '/_authenticated/manage/new': typeof AuthenticatedManageNewRoute
+  '/_authenticated/parent/$section': typeof AuthenticatedParentSectionRoute
   '/_authenticated/student/courses': typeof AuthenticatedStudentCoursesRoute
   '/_authenticated/student/journal': typeof AuthenticatedStudentJournalRoute
   '/_authenticated/student/profile': typeof AuthenticatedStudentProfileRoute
   '/_authenticated/student/week': typeof AuthenticatedStudentWeekRoute
   '/_authenticated/student/worksheet': typeof AuthenticatedStudentWorksheetRoute
   '/_authenticated/teacher/certification': typeof AuthenticatedTeacherCertificationRoute
-  '/_authenticated/teacher/classes': typeof AuthenticatedTeacherClassesRoute
-  '/_authenticated/views/$role': typeof AuthenticatedViewsRoleRoute
+  '/_authenticated/teacher/classes': typeof AuthenticatedTeacherClassesRouteWithChildren
+  '/_authenticated/views/$role': typeof AuthenticatedViewsRoleRouteWithChildren
   '/_authenticated/compass/': typeof AuthenticatedCompassIndexRoute
   '/_authenticated/student/': typeof AuthenticatedStudentIndexRoute
   '/_authenticated/teacher/': typeof AuthenticatedTeacherIndexRoute
+  '/_authenticated/teacher/classes/$id': typeof AuthenticatedTeacherClassesIdRoute
+  '/_authenticated/views/$role/$section': typeof AuthenticatedViewsRoleSectionRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/_authenticated/teacher/classes/': typeof AuthenticatedTeacherClassesIndexRoute
+  '/_authenticated/views/$role/': typeof AuthenticatedViewsRoleIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -298,6 +346,7 @@ export interface FileRouteTypes {
     | '/compass/take'
     | '/manage/$id'
     | '/manage/new'
+    | '/parent/$section'
     | '/student/courses'
     | '/student/journal'
     | '/student/profile'
@@ -309,7 +358,11 @@ export interface FileRouteTypes {
     | '/compass/'
     | '/student/'
     | '/teacher/'
+    | '/teacher/classes/$id'
+    | '/views/$role/$section'
     | '/api/public/payments/webhook'
+    | '/teacher/classes/'
+    | '/views/$role/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -325,18 +378,21 @@ export interface FileRouteTypes {
     | '/compass/take'
     | '/manage/$id'
     | '/manage/new'
+    | '/parent/$section'
     | '/student/courses'
     | '/student/journal'
     | '/student/profile'
     | '/student/week'
     | '/student/worksheet'
     | '/teacher/certification'
-    | '/teacher/classes'
-    | '/views/$role'
     | '/compass'
     | '/student'
     | '/teacher'
+    | '/teacher/classes/$id'
+    | '/views/$role/$section'
     | '/api/public/payments/webhook'
+    | '/teacher/classes'
+    | '/views/$role'
   id:
     | '__root__'
     | '/'
@@ -355,6 +411,7 @@ export interface FileRouteTypes {
     | '/_authenticated/compass/take'
     | '/_authenticated/manage/$id'
     | '/_authenticated/manage/new'
+    | '/_authenticated/parent/$section'
     | '/_authenticated/student/courses'
     | '/_authenticated/student/journal'
     | '/_authenticated/student/profile'
@@ -366,7 +423,11 @@ export interface FileRouteTypes {
     | '/_authenticated/compass/'
     | '/_authenticated/student/'
     | '/_authenticated/teacher/'
+    | '/_authenticated/teacher/classes/$id'
+    | '/_authenticated/views/$role/$section'
     | '/api/public/payments/webhook'
+    | '/_authenticated/teacher/classes/'
+    | '/_authenticated/views/$role/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -501,6 +562,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedManageNewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/parent/$section': {
+      id: '/_authenticated/parent/$section'
+      path: '/parent/$section'
+      fullPath: '/parent/$section'
+      preLoaderRoute: typeof AuthenticatedParentSectionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/student/': {
       id: '/_authenticated/student/'
       path: '/'
@@ -571,6 +639,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedViewsRoleRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/teacher/classes/': {
+      id: '/_authenticated/teacher/classes/'
+      path: '/'
+      fullPath: '/teacher/classes/'
+      preLoaderRoute: typeof AuthenticatedTeacherClassesIndexRouteImport
+      parentRoute: typeof AuthenticatedTeacherClassesRoute
+    }
+    '/_authenticated/teacher/classes/$id': {
+      id: '/_authenticated/teacher/classes/$id'
+      path: '/$id'
+      fullPath: '/teacher/classes/$id'
+      preLoaderRoute: typeof AuthenticatedTeacherClassesIdRouteImport
+      parentRoute: typeof AuthenticatedTeacherClassesRoute
+    }
+    '/_authenticated/views/$role/': {
+      id: '/_authenticated/views/$role/'
+      path: '/'
+      fullPath: '/views/$role/'
+      preLoaderRoute: typeof AuthenticatedViewsRoleIndexRouteImport
+      parentRoute: typeof AuthenticatedViewsRoleRoute
+    }
+    '/_authenticated/views/$role/$section': {
+      id: '/_authenticated/views/$role/$section'
+      path: '/$section'
+      fullPath: '/views/$role/$section'
+      preLoaderRoute: typeof AuthenticatedViewsRoleSectionRouteImport
+      parentRoute: typeof AuthenticatedViewsRoleRoute
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -605,9 +701,26 @@ const AuthenticatedStudentRouteRouteWithChildren =
     AuthenticatedStudentRouteRouteChildren,
   )
 
+interface AuthenticatedTeacherClassesRouteChildren {
+  AuthenticatedTeacherClassesIdRoute: typeof AuthenticatedTeacherClassesIdRoute
+  AuthenticatedTeacherClassesIndexRoute: typeof AuthenticatedTeacherClassesIndexRoute
+}
+
+const AuthenticatedTeacherClassesRouteChildren: AuthenticatedTeacherClassesRouteChildren =
+  {
+    AuthenticatedTeacherClassesIdRoute: AuthenticatedTeacherClassesIdRoute,
+    AuthenticatedTeacherClassesIndexRoute:
+      AuthenticatedTeacherClassesIndexRoute,
+  }
+
+const AuthenticatedTeacherClassesRouteWithChildren =
+  AuthenticatedTeacherClassesRoute._addFileChildren(
+    AuthenticatedTeacherClassesRouteChildren,
+  )
+
 interface AuthenticatedTeacherRouteRouteChildren {
   AuthenticatedTeacherCertificationRoute: typeof AuthenticatedTeacherCertificationRoute
-  AuthenticatedTeacherClassesRoute: typeof AuthenticatedTeacherClassesRoute
+  AuthenticatedTeacherClassesRoute: typeof AuthenticatedTeacherClassesRouteWithChildren
   AuthenticatedTeacherIndexRoute: typeof AuthenticatedTeacherIndexRoute
 }
 
@@ -615,13 +728,30 @@ const AuthenticatedTeacherRouteRouteChildren: AuthenticatedTeacherRouteRouteChil
   {
     AuthenticatedTeacherCertificationRoute:
       AuthenticatedTeacherCertificationRoute,
-    AuthenticatedTeacherClassesRoute: AuthenticatedTeacherClassesRoute,
+    AuthenticatedTeacherClassesRoute:
+      AuthenticatedTeacherClassesRouteWithChildren,
     AuthenticatedTeacherIndexRoute: AuthenticatedTeacherIndexRoute,
   }
 
 const AuthenticatedTeacherRouteRouteWithChildren =
   AuthenticatedTeacherRouteRoute._addFileChildren(
     AuthenticatedTeacherRouteRouteChildren,
+  )
+
+interface AuthenticatedViewsRoleRouteChildren {
+  AuthenticatedViewsRoleSectionRoute: typeof AuthenticatedViewsRoleSectionRoute
+  AuthenticatedViewsRoleIndexRoute: typeof AuthenticatedViewsRoleIndexRoute
+}
+
+const AuthenticatedViewsRoleRouteChildren: AuthenticatedViewsRoleRouteChildren =
+  {
+    AuthenticatedViewsRoleSectionRoute: AuthenticatedViewsRoleSectionRoute,
+    AuthenticatedViewsRoleIndexRoute: AuthenticatedViewsRoleIndexRoute,
+  }
+
+const AuthenticatedViewsRoleRouteWithChildren =
+  AuthenticatedViewsRoleRoute._addFileChildren(
+    AuthenticatedViewsRoleRouteChildren,
   )
 
 interface AuthenticatedRouteRouteChildren {
@@ -634,7 +764,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCompassTakeRoute: typeof AuthenticatedCompassTakeRoute
   AuthenticatedManageIdRoute: typeof AuthenticatedManageIdRoute
   AuthenticatedManageNewRoute: typeof AuthenticatedManageNewRoute
-  AuthenticatedViewsRoleRoute: typeof AuthenticatedViewsRoleRoute
+  AuthenticatedParentSectionRoute: typeof AuthenticatedParentSectionRoute
+  AuthenticatedViewsRoleRoute: typeof AuthenticatedViewsRoleRouteWithChildren
   AuthenticatedCompassIndexRoute: typeof AuthenticatedCompassIndexRoute
 }
 
@@ -648,7 +779,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCompassTakeRoute: AuthenticatedCompassTakeRoute,
   AuthenticatedManageIdRoute: AuthenticatedManageIdRoute,
   AuthenticatedManageNewRoute: AuthenticatedManageNewRoute,
-  AuthenticatedViewsRoleRoute: AuthenticatedViewsRoleRoute,
+  AuthenticatedParentSectionRoute: AuthenticatedParentSectionRoute,
+  AuthenticatedViewsRoleRoute: AuthenticatedViewsRoleRouteWithChildren,
   AuthenticatedCompassIndexRoute: AuthenticatedCompassIndexRoute,
 }
 

@@ -302,3 +302,31 @@ body { font-family: var(--font-sans); letter-spacing: 0; }
 .training-notes .lkv .r { display:grid; grid-template-columns:110px minmax(0,1fr); border-bottom:1px solid var(--border); padding:8px 0; gap:12px; }
 .training-notes .lkv .a { font-weight:700; }
 @media(max-width:560px) { .training-notes .lkv .r { grid-template-columns:80px minmax(0,1fr); } }
+
+/* Teacher e2e workspace uses the same rail and compact page rhythm as the student portal. */
+.teacher-shell .portal-page { margin:0; width:100%; }
+.teacher-class-tabs [role="tab"] { border:1px solid var(--border); border-radius:8px; padding:8px 13px; color:var(--muted-foreground); background:var(--card); font-weight:700; gap:7px; }
+.teacher-class-tabs [role="tab"][data-state="active"] { background:var(--primary); color:var(--primary-foreground); border-color:var(--primary); }
+.teacher-class-page [role="tabpanel"] article h2 { font-size:18px; }
+.teacher-shell .portal-list-row b { overflow-wrap:anywhere; }
+@media(max-width:560px) { .teacher-class-tabs [role="tab"] { padding:7px 10px; font-size:12px; } }
+
+/* E2e chrome is shared by every signed-in role, including its detail pages. */
+.portal-shell .portal-page { margin:0; width:100%; }
+.student-content { max-width:none; }
+.student-content > div:not(.compass-report-page):not(.portal-page), .student-content > section { max-width:980px; }
+.student-content > div:not(.compass-report-page):not(.portal-page) { margin-left:0; margin-right:0; }
+.student-content h1,.student-content h2,.student-content h3 { font-family:"Trebuchet MS",-apple-system,Arial,sans-serif; }
+.role-workspace h2 { font-size:16px; }
+.role-workspace article { padding:16px 18px; }
+.role-workspace article h2 { font-size:16px; }
+.family-workspace > section { margin-top:0; }
+.student-content > .compass-report-page { max-width:none; }
+.student-content .compass-report-page h1,.student-content .compass-report-page h2,.student-content .compass-report-page h3 { font-family:-apple-system,BlinkMacSystemFont,sans-serif; }
+.student-content > div > h1.text-4xl,.student-content > div > div > h1.text-4xl { font-size:21px; }
+@media(max-width:820px) { .student-rail nav { scrollbar-width:thin; } .student-content { width:100%; } }
+@media(max-width:560px) { .portal-student-identity > .flex-1 { min-width:180px; } .portal-student-identity > a,.portal-student-identity > button { margin-left:68px; } }
+.portal-page progress { appearance:none; height:8px; border:none; border-radius:5px; overflow:hidden; background:var(--secondary); }
+.portal-page progress::-webkit-progress-bar { background:var(--secondary); }
+.portal-page progress::-webkit-progress-value { background:var(--primary); }
+.portal-page progress::-moz-progress-bar { background:var(--primary); }

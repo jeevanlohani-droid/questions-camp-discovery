@@ -56,3 +56,4 @@ use the editor.
 - Standalone recommendations reuse shared course cards/catalogue queries and computeJourney for prerequisite checks; enrollment links carry a child ID resolved against the parent's own records. Why: real course options must not bypass the ladder or enroll the wrong child.
 - Student learning pages share studentLearningQuery under /student; worksheet writes require owned active course enrollment and journals are student-private. Why: prototype screens must persist real work without granting progress or role privileges.
 - Teacher training uses fixed prototype content, database-graded sequential courses, private onboarding storage and admin-reviewed endorsement without changing roles. Why: training completion must not grant privileges.
+- All role pages share PortalShell; sections use child routes. Why: consistent e2e navigation.

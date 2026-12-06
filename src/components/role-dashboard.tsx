@@ -6,13 +6,13 @@ import { CheckCircle2, GraduationCap, MapPin, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { roleDataQuery, type Role } from "@/lib/role-data";
 import { computeJourney, ladderQuery } from "@/lib/program";
 import { CoursePriceEditor } from "@/components/course-price-editor";
 import { TeacherCertificationReview } from "@/components/teacher-certification-review";
+import { sectionLabels, type WorkspaceSection } from "@/lib/portal-navigation";
 
 type Data = {
   listings: Tables<"listings">[];
@@ -40,12 +40,20 @@ function useSave() {
   });
 }
 const selectClass = "h-9 max-w-full rounded-md border border-input bg-card px-3 text-sm";
-export function RoleDashboard({ userId, role }: { userId: string; role: Role }) {
+export function RoleDashboard({
+  userId,
+  role,
+  section = "home",
+}: {
+  userId: string;
+  role: Role;
+  section?: WorkspaceSection;
+}) {
   const { data } = useSuspenseQuery(roleDataQuery(userId, role));
   if (!data)
     return (
-      <div className="mx-auto max-w-5xl px-4 py-10">
-        <h1 className="text-3xl font-semibold">
+      <div className="portal-page">
+        <h1 className="text-xl font-semibold">
           {role[0]?.toUpperCase()}
           {role.slice(1)} dashboard
         </h1>
@@ -58,97 +66,195 @@ export function RoleDashboard({ userId, role }: { userId: string; role: Role }) 
       </div>
     );
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-sm text-muted-foreground">QuestionsCamp Marketplace</p>
-          <h1 className="mt-1 text-4xl font-semibold">
-            {role === "teacher" ? "Teacher" : role === "center" ? "Center" : "Admin"} dashboard
-          </h1>
-        </div>
-        {role !== "admin" && (
-          <Button asChild>
-            <Link to="/manage/new">New listing</Link>
-          </Button>
-        )}
+    <div className="portal-page role-workspace">
+      <div className="portal-heading">
+        <h1>
+          {section === "home"
+            ? role === "admin"
+              ? "Action center"
+              : data.profiles.find((p) => p.id === userId)?.display_name || "Learning Center"
+            : sectionLabels[section]}
+        </h1>
+        <p>
+          {section === "home"
+            ? role === "admin"
+              ? "What needs you today."
+              : "Your teachers, classes and students."
+            : role === "admin"
+              ? "Questions Camp · Program-wide"
+              : "Your learning center"}
+        </p>
       </div>
-      <div className="my-8 grid grid-cols-2 gap-5 border-y border-border py-5 md:grid-cols-4">
-        {[
-          { icon: GraduationCap, label: "Classes", n: data.listings.length },
-          {
-            icon: Users,
-            label: role === "admin" ? "Users" : "Students",
-            n: role === "admin" ? data.profiles.length : data.students.length,
-          },
-          {
-            icon: CheckCircle2,
-            label: "Pending requests",
-            n: data.requests.filter((r) => r.status === "pending").length,
-          },
-          {
-            icon: MapPin,
-            label: role === "center" ? "Branches" : "Completions",
-            n: role === "center" ? data.branches.length : data.completions.length,
-          },
-        ].map((x) => (
-          <div key={x.label}>
-            <x.icon className="size-5 text-primary" />
-            <p className="mt-2 text-3xl font-semibold">{x.n}</p>
-            <p className="text-sm text-muted-foreground">{x.label}</p>
+      {section === "home" && (
+        <>
+          <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {[
+              { icon: GraduationCap, label: "Classes", n: data.listings.length },
+              {
+                icon: Users,
+                label: role === "admin" ? "Users" : "Students",
+                n: role === "admin" ? data.profiles.length : data.students.length,
+              },
+              {
+                icon: CheckCircle2,
+                label: "Pending requests",
+                n: data.requests.filter((r) => r.status === "pending").length,
+              },
+              {
+                icon: MapPin,
+                label: role === "center" ? "Branches" : "Completions",
+                n: role === "center" ? data.branches.length : data.completions.length,
+              },
+            ].map((x) => (
+              <div
+                className="rounded-lg border border-border bg-card p-4 text-center"
+                key={x.label}
+              >
+                <x.icon className="mx-auto size-4 text-primary" />
+                <p className="mt-2 text-2xl font-bold">{x.n}</p>
+                <p className="text-xs text-muted-foreground">{x.label}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <Tabs
-        key={role}
-        defaultValue={role === "center" ? "teachers" : role === "admin" ? "users" : "requests"}
-      >
-        <TabsList className="mb-5 flex h-auto flex-wrap justify-start">
-          {role === "admin" && <TabsTrigger value="users">Users</TabsTrigger>}
-          {role === "center" && <TabsTrigger value="teachers">Teachers</TabsTrigger>}
-          {role === "center" && <TabsTrigger value="branches">Branches</TabsTrigger>}
-          <TabsTrigger value="listings">Listings</TabsTrigger>
-          <TabsTrigger value="requests">Requests</TabsTrigger>
-          {role !== "center" && <TabsTrigger value="students">Students & progress</TabsTrigger>}
-          {role === "admin" && <TabsTrigger value="courses">Courses</TabsTrigger>}
-          {role === "admin" && <TabsTrigger value="certifications">Teacher certifications</TabsTrigger>}
-        </TabsList>
-        <TabsContent value="listings">
+          <section className="mb-5">
+            <h2 className="portal-eyebrow mb-3">Needs attention</h2>
+            <div className="portal-list bg-card">
+              <div className="portal-list-row">
+                <CheckCircle2 className="size-5 text-primary" />
+                <div className="flex-1">
+                  <b>
+                    {data.requests.filter((r) => r.status === "pending").length} pending booking
+                    requests
+                  </b>
+                  <p className="text-xs text-muted-foreground">
+                    Review new course enrolment requests
+                  </p>
+                </div>
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/views/$role/$section" params={{ role, section: "requests" }}>
+                    Review
+                  </Link>
+                </Button>
+              </div>
+              {role === "admin" && (
+                <div className="portal-list-row">
+                  <GraduationCap className="size-5 text-primary" />
+                  <div className="flex-1">
+                    <b>Teacher certification reviews</b>
+                    <p className="text-xs text-muted-foreground">
+                      Onboarding documents and facilitator endorsements
+                    </p>
+                  </div>
+                  <Button asChild variant="outline" size="sm">
+                    <Link to="/views/$role/$section" params={{ role, section: "certifications" }}>
+                      Review
+                    </Link>
+                  </Button>
+                </div>
+              )}
+            </div>
+          </section>
+          <section>
+            <h2 className="portal-eyebrow mb-3">Quick actions</h2>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild size="sm">
+                <Link
+                  to="/views/$role/$section"
+                  params={{ role, section: role === "admin" ? "users" : "teachers" }}
+                >
+                  {role === "admin" ? "Manage accounts" : "Manage teachers"}
+                </Link>
+              </Button>
+              {role !== "admin" && (
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/manage/new">New class</Link>
+                </Button>
+              )}
+              <Button asChild variant="outline" size="sm">
+                <Link
+                  to="/views/$role/$section"
+                  params={{ role, section: role === "admin" ? "courses" : "listings" }}
+                >
+                  {role === "admin" ? "Manage courses" : "View classes"}
+                </Link>
+              </Button>
+            </div>
+          </section>
+        </>
+      )}
+      {section === "listings" && (
+        <>
+          <Button asChild size="sm" className="mb-4">
+            <Link to="/manage/new">New class</Link>
+          </Button>
           <Listings data={data} role={role} />
-        </TabsContent>
-        <TabsContent value="requests">
-          <Requests data={data} admin={role === "admin"} />
-        </TabsContent>
-        <TabsContent value="students">
+        </>
+      )}
+      {section === "requests" && <Requests data={data} admin={role === "admin"} />}
+      {section === "students" &&
+        (role === "center" ? (
+          <div className="portal-list bg-card">
+            {data.students.map((s) => (
+              <div className="portal-list-row" key={s.id}>
+                <Users className="size-4" />
+                <div className="flex-1">
+                  <b>{s.name}</b>
+                  <p className="text-xs text-muted-foreground">
+                    {
+                      data.enrollments.filter(
+                        (e) =>
+                          e.student_record_id === s.id &&
+                          data.listings.some((l) => l.id === e.listing_id),
+                      ).length
+                    }{" "}
+                    enrolled classes
+                  </p>
+                </div>
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/children/$id" params={{ id: s.id }}>
+                    View progress
+                  </Link>
+                </Button>
+              </div>
+            ))}
+            {!data.students.length && (
+              <p className="p-4 text-muted-foreground">No enrolled students yet.</p>
+            )}
+          </div>
+        ) : (
           <Roster data={data} admin={role === "admin"} />
-        </TabsContent>
-        {role === "center" && (
-          <>
-            <TabsContent value="teachers">
-              <Teachers data={data} />
-            </TabsContent>
-            <TabsContent value="branches">
-              <Branches data={data} userId={userId} />
-            </TabsContent>
-          </>
-        )}
-        {role === "admin" && (
-          <>
-            <TabsContent value="users">
-              <UserManagement data={data} />
-            </TabsContent>
-            <TabsContent value="courses">
-              <CourseManagement />
-            </TabsContent>
-            <TabsContent value="certifications">
-              <TeacherCertificationReview />
-            </TabsContent>
-          </>
-        )}
-      </Tabs>
+        ))}
+      {section === "teachers" &&
+        (role === "center" ? (
+          <Teachers data={data} />
+        ) : (
+          <UserManagement
+            data={{
+              ...data,
+              profiles: data.profiles.filter((p) =>
+                data.roles.some((r) => r.user_id === p.id && r.role === "teacher"),
+              ),
+            }}
+          />
+        ))}
+      {section === "branches" && <Branches data={data} userId={userId} />}
+      {section === "users" && <UserManagement data={data} />}
+      {section === "centers" && (
+        <UserManagement
+          data={{
+            ...data,
+            profiles: data.profiles.filter((p) =>
+              data.roles.some((r) => r.user_id === p.id && r.role === "center"),
+            ),
+          }}
+        />
+      )}
+      {section === "courses" && <CourseManagement />}
+      {section === "certifications" && <TeacherCertificationReview />}
     </div>
   );
 }
-function Requests({ data, admin }: { data: Data; admin: boolean }) {
+export function Requests({ data, admin }: { data: Data; admin: boolean }) {
   const save = useSave();
   return (
     <div className="space-y-3">
@@ -173,10 +279,7 @@ function Requests({ data, admin }: { data: Data; admin: boolean }) {
                 onChange={(e) => {
                   const status = e.target.value;
                   save.mutate(() =>
-                    supabase
-                      .from("booking_requests")
-                      .update({ status })
-                      .eq("id", r.id),
+                    supabase.from("booking_requests").update({ status }).eq("id", r.id),
                   );
                 }}
               >
@@ -295,9 +398,7 @@ function Listings({ data, role }: { data: Data; role: Role }) {
                 value={l.status}
                 onChange={(e) => {
                   const status = e.target.value;
-                  save.mutate(() =>
-                    supabase.from("listings").update({ status }).eq("id", l.id),
-                  );
+                  save.mutate(() => supabase.from("listings").update({ status }).eq("id", l.id));
                 }}
               >
                 {["published", "draft", "archived"].map((v) => (
@@ -311,7 +412,7 @@ function Listings({ data, role }: { data: Data; role: Role }) {
     </div>
   );
 }
-function Roster({ data, admin }: { data: Data; admin: boolean }) {
+export function Roster({ data, admin }: { data: Data; admin: boolean }) {
   const { data: ladder } = useSuspenseQuery(ladderQuery);
   const save = useSave();
   return (
@@ -353,7 +454,9 @@ function Roster({ data, admin }: { data: Data; admin: boolean }) {
                   </p>
                 ))}
             </div>
-            <div className="mb-3"><CompassSummary studentId={s.id} enrolledOnly /></div>
+            <div className="mb-3">
+              <CompassSummary studentId={s.id} enrolledOnly />
+            </div>
             <Button size="sm" variant="outline" asChild>
               <Link to="/children/$id" params={{ id: s.id }}>
                 View journey
@@ -455,13 +558,11 @@ function Branches({ data, userId }: { data: Data; userId: string }) {
           e.preventDefault();
           const f = new FormData(e.currentTarget);
           save.mutate(() =>
-            supabase
-              .from("center_branches")
-              .insert({
-                center_id: userId,
-                name: String(f.get("name")),
-                address: String(f.get("address")),
-              }),
+            supabase.from("center_branches").insert({
+              center_id: userId,
+              name: String(f.get("name")),
+              address: String(f.get("address")),
+            }),
           );
           e.currentTarget.reset();
         }}
@@ -591,43 +692,47 @@ function CourseManagement() {
   const save = useSave();
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">Test monthly prices are shared by level and modality. New course enrolments pay the current price; existing course prices stay locked for their whole run. Live prices and subscriptions are unchanged.</p>
+      <p className="text-sm text-muted-foreground">
+        Test monthly prices are shared by level and modality. New course enrolments pay the current
+        price; existing course prices stay locked for their whole run. Live prices and subscriptions
+        are unchanged.
+      </p>
       {data.courses.map((c) => (
         <article key={c.id} className="rounded-lg border border-border bg-card p-4">
-        <form
-          className="flex flex-wrap items-center gap-3"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const f = new FormData(e.currentTarget);
-            save.mutate(() =>
-              supabase
-                .from("courses")
-                .update({ title: String(f.get("title")), summary: String(f.get("summary")) })
-                .eq("id", c.id),
-            );
-          }}
-        >
-          <span className="text-sm font-medium">
-            L{c.level_number} · {c.position}
-          </span>
-          <Input
-            aria-label={`Title for ${c.title}`}
-            className="max-w-sm"
-            name="title"
-            required
-            defaultValue={c.title}
-          />
-          <Input
-            aria-label={`Summary for ${c.title}`}
-            className="max-w-sm"
-            name="summary"
-            defaultValue={c.summary}
-          />
-          <Button variant="outline" size="sm" disabled={save.isPending}>
-            Save course
-          </Button>
-        </form>
-        <CoursePriceEditor level={c.level_number} courseName={c.title} />
+          <form
+            className="flex flex-wrap items-center gap-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              save.mutate(() =>
+                supabase
+                  .from("courses")
+                  .update({ title: String(f.get("title")), summary: String(f.get("summary")) })
+                  .eq("id", c.id),
+              );
+            }}
+          >
+            <span className="text-sm font-medium">
+              L{c.level_number} · {c.position}
+            </span>
+            <Input
+              aria-label={`Title for ${c.title}`}
+              className="max-w-sm"
+              name="title"
+              required
+              defaultValue={c.title}
+            />
+            <Input
+              aria-label={`Summary for ${c.title}`}
+              className="max-w-sm"
+              name="summary"
+              defaultValue={c.summary}
+            />
+            <Button variant="outline" size="sm" disabled={save.isPending}>
+              Save course
+            </Button>
+          </form>
+          <CoursePriceEditor level={c.level_number} courseName={c.title} />
         </article>
       ))}
     </div>

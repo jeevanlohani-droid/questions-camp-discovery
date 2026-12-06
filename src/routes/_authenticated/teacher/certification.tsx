@@ -1,6 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { TeacherCertification } from "@/components/teacher-onboarding";
+import { trainingStages } from "@/lib/teacher-training";
 export const Route = createFileRoute("/_authenticated/teacher/certification")({
+  validateSearch: (search: Record<string, unknown>): { course?: string } =>
+    typeof search["course"] === "string" &&
+    trainingStages.some((stage) => stage.id === search["course"])
+      ? { course: search["course"] }
+      : {},
   head: () => ({
     meta: [
       { title: "Facilitator certification — Questions Camp" },
@@ -21,5 +27,6 @@ export const Route = createFileRoute("/_authenticated/teacher/certification")({
 });
 function Page() {
   const { user } = Route.useRouteContext();
-  return <TeacherCertification userId={user.id} />;
+  const { course } = Route.useSearch();
+  return <TeacherCertification userId={user.id} {...(course ? { courseId: course } : {})} />;
 }

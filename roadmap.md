@@ -94,3 +94,17 @@
 - [x] Import the prototype's three training courses and 13 modules, graded quizzes, saved progress, course certificates, and admin-reviewed endorsement
 - [x] Verify saved teacher flow, all modules and certificates, private data, database guardrails, admin review, and desktop/mobile; do not publish
 - [ ] Remaining Parent, teacher classroom, Center, Admin prototype flows — held for staged review
+
+# Teacher dashboard clarity — e2e alignment
+- [x] Replace the generic dashboard with the prototype teacher navigation and My Classes list
+- [x] Open each real class into its own schedule, roster, guide and booking tools; retain certification
+- [x] Verify signed-in class navigation, existing teacher controls and mobile layout; do not publish
+
+# All profiles and pages — e2e dashboard alignment
+- [x] Extend the prototype shell and clear section navigation to Parent, Student, Teacher, Center and Admin, including their existing detail pages
+- [x] Align dashboard headings, sections and page rhythm without replacing working data, checkout, Compass or access controls
+- [x] Verify each signed-in role and desktop/mobile navigation; do not publish
+
+# Full certification course content
+- [x] Compare all three courses, lesson text, explainers and quizzes against the uploaded e2e reference — no missing modules; existing differences preserve portal terminology, quarterly refreshes and journal privacy
+- [x] Verify all 13 full lessons and 35 quiz questions; expose direct course links on teacher home, expanded lesson notes and refresh-safe course selection

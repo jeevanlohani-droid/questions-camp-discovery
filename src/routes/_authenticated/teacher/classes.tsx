@@ -1,6 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { RoleDashboard } from "@/components/role-dashboard";
-import { TeacherNavigation } from "@/components/teacher-onboarding";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { ladderQuery } from "@/lib/program";
 export const Route = createFileRoute("/_authenticated/teacher/classes")({
   loader: async ({ context }) => {
@@ -22,16 +20,5 @@ export const Route = createFileRoute("/_authenticated/teacher/classes")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: Page,
+  component: Outlet,
 });
-function Page() {
-  const { user } = Route.useRouteContext();
-  return (
-    <>
-      <div className="portal-page mx-auto pb-0">
-        <TeacherNavigation />
-      </div>
-      <RoleDashboard userId={user.id} role="teacher" />
-    </>
-  );
-}

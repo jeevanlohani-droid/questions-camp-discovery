@@ -23,7 +23,13 @@ const entries = [
   { to: "/student/profile", label: "Curiosity Profile", icon: Compass },
 ] as const;
 
-export function StudentShell({ children }: { children: ReactNode }) {
+export function StudentShell({
+  children,
+  force = false,
+}: {
+  children: ReactNode;
+  force?: boolean;
+}) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const { data: user } = useQuery(authUserQuery);
   const { data: profile } = useQuery(myProfileQuery(user?.id));
@@ -31,7 +37,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
     path.startsWith("/student") ||
     path === "/journey" ||
     (profile?.preview_role === "student" && path.startsWith("/compass"));
-  if (!active || !user) return <>{children}</>;
+  if ((!active && !force) || !user) return <>{children}</>;
   return (
     <div className="student-shell">
       <aside className="student-rail" aria-label="Student navigation">

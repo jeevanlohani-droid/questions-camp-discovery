@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteHeader } from "@/components/site-header";
 import { PageBack } from "@/components/page-back";
-import { StudentShell } from "@/components/student-shell";
+import { PortalShell } from "@/components/portal-shell";
 import { PaymentTestModeBanner } from "@/components/payment-test-banner";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -145,11 +145,11 @@ function RootComponent() {
         <PaymentTestModeBanner />
         <SiteHeader />
         <main className="flex-1">
-          <StudentShell>
+          <PortalShell>
           <PageBack />
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
-          </StudentShell>
+          </PortalShell>
         </main>
         <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
           Questions Camp · Where curiosity comes alive.

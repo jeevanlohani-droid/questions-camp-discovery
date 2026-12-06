@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   BookOpen,
   GraduationCap,
-  Home,
   Upload,
   FileCheck,
   Download,
@@ -32,30 +31,6 @@ import {
   type TrainingModule,
 } from "@/lib/teacher-training";
 
-export function TeacherNavigation() {
-  return (
-    <nav className="mb-5 flex flex-wrap gap-2" aria-label="Teacher navigation">
-      <Button asChild variant="outline" size="sm">
-        <Link to="/teacher">
-          <Home />
-          My teacher page
-        </Link>
-      </Button>
-      <Button asChild variant="outline" size="sm">
-        <Link to="/teacher/classes">
-          <BookOpen />
-          My classes
-        </Link>
-      </Button>
-      <Button asChild variant="outline" size="sm">
-        <Link to="/teacher/certification">
-          <GraduationCap />
-          Certification
-        </Link>
-      </Button>
-    </nav>
-  );
-}
 export function TeacherHome({ userId }: { userId: string }) {
   const { data } = useSuspenseQuery(teacherTrainingQuery(userId));
   const [editing, setEditing] = useState(false);
@@ -64,7 +39,6 @@ export function TeacherHome({ userId }: { userId: string }) {
   const passed = data.progress.filter((p) => p.passed_at).length;
   return (
     <div className="portal-page mx-auto">
-      <TeacherNavigation />
       {(!data.onboarding?.submitted_at || editing) && (
         <OnboardingForm userId={userId} saved={data.onboarding} onSaved={() => setEditing(false)} />
       )}
@@ -95,10 +69,38 @@ export function TeacherHome({ userId }: { userId: string }) {
       )}
       <div className="portal-columns">
         <section className="portal-panel">
-          <h2 className="font-bold">Ongoing learning</h2>
-          <p className="my-3">QC Virtual Facilitator Certification Pathway</p>
-          <progress className="w-full accent-primary" value={passed} max={13} />
-          <p className="my-3">{passed} of 13 modules complete</p>
+          <h2 className="portal-eyebrow">Ongoing learning</h2>
+          {trainingStages.map((stage, index) => (
+            <div className="my-3" key={stage.id}>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <p className="text-xs">{plainText(stage.title)}</p>
+                {data.onboarding?.submitted_at &&
+                stageAvailable(
+                  index,
+                  data.progress.filter((p) => p.passed_at).map((p) => p.module_id),
+                ) ? (
+                  <Button asChild variant="link" size="sm" className="h-7 px-0">
+                    <Link to="/teacher/certification" search={{ course: stage.id }}>
+                      Open course <ArrowRight className="size-3" />
+                    </Link>
+                  </Button>
+                ) : (
+                  <span className="portal-pill">Locked</span>
+                )}
+              </div>
+              <progress
+                className="w-full accent-primary"
+                aria-label={plainText(stage.title)}
+                value={
+                  stage.modules.filter((m) =>
+                    data.progress.some((p) => p.module_id === m.id && p.passed_at),
+                  ).length
+                }
+                max={stage.modules.length}
+              />
+            </div>
+          ))}
+          <p className="my-3 text-xs text-muted-foreground">{passed} of 13 modules complete</p>
           <Button asChild size="sm">
             <Link to="/teacher/certification">
               Open certification <ArrowRight />
@@ -106,15 +108,22 @@ export function TeacherHome({ userId }: { userId: string }) {
           </Button>
         </section>
         <section className="portal-panel">
-          <h2 className="font-bold">My schedule</h2>
+          <h2 className="portal-eyebrow">My schedule</h2>
           {data.role.listings.length ? (
             data.role.listings.map((l) => (
-              <div key={l.id} className="border-b border-border py-3">
-                <b>{l.title}</b>
-                <p>{l.schedule}</p>
-                <small>
-                  {l.format} · {l.location}
-                </small>
+              <div key={l.id} className="flex items-center gap-3 border-b border-border py-3">
+                <div className="min-w-0 flex-1">
+                  <b>{l.schedule || "Schedule to be confirmed"}</b>
+                  <p>{l.title}</p>
+                  <small className="text-muted-foreground">
+                    {l.format} · {l.location}
+                  </small>
+                </div>
+                <Button asChild size="sm" variant="outline">
+                  <Link to="/teacher/classes/$id" params={{ id: l.id }}>
+                    Open
+                  </Link>
+                </Button>
               </div>
             ))
           ) : (
@@ -123,7 +132,7 @@ export function TeacherHome({ userId }: { userId: string }) {
         </section>
       </div>
       <section>
-        <h2 className="mb-3 font-bold">Classes I'm running</h2>
+        <h2 className="portal-eyebrow mb-3">Classes I'm running</h2>
         <div className="portal-list bg-card">
           {data.role.listings.map((l) => (
             <div className="portal-list-row" key={l.id}>
@@ -135,7 +144,9 @@ export function TeacherHome({ userId }: { userId: string }) {
                 </p>
               </div>
               <Button asChild size="sm">
-                <Link to="/teacher/classes">Open class</Link>
+                <Link to="/teacher/classes/$id" params={{ id: l.id }}>
+                  Open class
+                </Link>
               </Button>
             </div>
           ))}
@@ -143,6 +154,11 @@ export function TeacherHome({ userId }: { userId: string }) {
             <p className="p-4 text-muted-foreground">No assigned classes yet.</p>
           )}
         </div>
+        <Button asChild variant="link" size="sm" className="mt-2 px-0">
+          <Link to="/teacher/classes">
+            All classes <ArrowRight />
+          </Link>
+        </Button>
       </section>
     </div>
   );
@@ -194,22 +210,20 @@ function OnboardingForm({
       if (!eligibleQualification(qualification))
         throw new Error("A Bachelor's degree is the minimum requirement.");
       const text = (n: string) => String(form.get(n) ?? "").trim();
-      const { error } = await supabase
-        .from("teacher_onboarding")
-        .upsert({
-          user_id: userId,
-          phone: text("phone"),
-          date_of_birth: text("date_of_birth") || null,
-          qualification,
-          experience: text("experience"),
-          availability: text("availability"),
-          languages: text("languages"),
-          emergency_contact: text("emergency_contact"),
-          payment_details: text("payment_details"),
-          id_document: docs.id,
-          qualification_document: docs.qualification,
-          submitted_at: new Date().toISOString(),
-        });
+      const { error } = await supabase.from("teacher_onboarding").upsert({
+        user_id: userId,
+        phone: text("phone"),
+        date_of_birth: text("date_of_birth") || null,
+        qualification,
+        experience: text("experience"),
+        availability: text("availability"),
+        languages: text("languages"),
+        emergency_contact: text("emergency_contact"),
+        payment_details: text("payment_details"),
+        id_document: docs.id,
+        qualification_document: docs.qualification,
+        submitted_at: new Date().toISOString(),
+      });
       if (error) throw error;
     },
     onSuccess: async () => {
@@ -344,10 +358,12 @@ function Field({
     </div>
   );
 }
-export function TeacherCertification({ userId }: { userId: string }) {
+export function TeacherCertification({ userId, courseId }: { userId: string; courseId?: string }) {
   const { data } = useSuspenseQuery(teacherTrainingQuery(userId));
   const qc = useQueryClient();
-  const [open, setOpen] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const openCourse = (course?: string) =>
+    navigate({ to: "/teacher/certification", search: course ? { course } : {} });
   const request = useMutation({
     mutationFn: async () => {
       const { error } = await supabase.rpc("request_teacher_certification");
@@ -361,15 +377,21 @@ export function TeacherCertification({ userId }: { userId: string }) {
   });
   if (!data) return <TeacherDenied />;
   const passed = data.progress.filter((p) => p.passed_at).map((p) => p.module_id);
-  const stage = trainingStages.find((s) => s.id === open);
+  const requestedIndex = trainingStages.findIndex((s) => s.id === courseId);
+  const stage =
+    requestedIndex >= 0 && stageAvailable(requestedIndex, passed)
+      ? trainingStages[requestedIndex]
+      : undefined;
   const name = data.role.profiles.find((p) => p.id === userId)?.display_name ?? "Teacher";
   const assigned = data.role.listings.find((l) => l.course_id)?.title;
   return (
     <div className="portal-page mx-auto">
-      <TeacherNavigation />
       <div className="portal-heading">
-        <h1>QC Virtual Facilitator Certification Pathway</h1>
-        <p>Three courses · knowledge checks · certificates</p>
+        <h1>Teacher Certification Pathway</h1>
+        <p>
+          Three self-paced courses — Facilitator Onboarding Parts I & II, then the Virtual Teacher
+          Training.
+        </p>
       </div>
       {!data.onboarding?.submitted_at ? (
         <div className="portal-nudge">
@@ -403,7 +425,7 @@ export function TeacherCertification({ userId }: { userId: string }) {
           </section>
           {stage ? (
             <>
-              <Button variant="ghost" className="mb-3" onClick={() => setOpen(null)}>
+              <Button variant="ghost" className="mb-3" onClick={() => void openCourse()}>
                 <ArrowLeft />
                 Back to courses
               </Button>
@@ -414,6 +436,22 @@ export function TeacherCertification({ userId }: { userId: string }) {
                 <h1>{stage.title}</h1>
                 <p>{stage.intro}</p>
               </div>
+              <section className="mb-5">
+                <h2 className="portal-eyebrow mb-2">Course contents</h2>
+                <ol className="space-y-2">
+                  {stage.modules.map((m) => (
+                    <li key={m.id}>
+                      <a
+                        href={`#training-${m.id}`}
+                        className="text-primary underline underline-offset-4"
+                      >
+                        {plainText(m.title)}
+                      </a>
+                      <span className="ml-2 text-xs text-muted-foreground">~{m.mins} min</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
               {stage.modules.map((m, i) => (
                 <TrainingModuleView
                   key={m.id}
@@ -473,7 +511,7 @@ export function TeacherCertification({ userId }: { userId: string }) {
                     <Button
                       className="w-full"
                       disabled={!stageAvailable(i, passed)}
-                      onClick={() => setOpen(s.id)}
+                      onClick={() => void openCourse(s.id)}
                     >
                       {stageAvailable(i, passed) ? <BookOpen /> : <LockKeyhole />}
                       {stageAvailable(i, passed) ? "Open course" : "Locked"}
@@ -494,9 +532,11 @@ export function TeacherCertification({ userId }: { userId: string }) {
                 disabled={request.isPending || Boolean(data.onboarding?.certification_requested_at)}
                 onClick={() => request.mutate()}
               >
-                {data.onboarding?.certification_requested_at
-                  ? "Certification review pending"
-                  : "Submit for certification"}
+                {data.onboarding?.review_status === "approved"
+                  ? "Certification approved"
+                  : data.onboarding?.certification_requested_at
+                    ? "Certification review pending"
+                    : "Submit for certification"}
               </Button>
               {data.onboarding?.review_status === "approved" && (
                 <p className="mt-3 font-bold">QC Virtual Facilitator — endorsed</p>
@@ -555,7 +595,11 @@ function TrainingModuleView({
     onError: (e: Error) => toast.error(e.message),
   });
   return (
-    <details className="mb-3 rounded-lg border border-border bg-card">
+    <details
+      id={`training-${module.id}`}
+      className="mb-3 scroll-mt-28 rounded-lg border border-border bg-card"
+      open
+    >
       <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 p-4 font-bold">
         <span>{plainText(module.title)}</span>
         <span className="portal-pill">
