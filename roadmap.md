@@ -158,3 +158,8 @@ Status: All remaining stages approved without review pauses. Preserve existing f
 - [x] Resend sending for approved email drafts (key via secure connection)
 - [x] Parental Agreement + T&C with per-purpose consents at the start of enrolment (draft wording)
 - [x] Stripe stays TEST only; live keys not connected until explicit go-live
+
+# Uploaded full course content
+- [ ] Load the supplied Curiosity Launch, Evidence Expedition and Reasoning Rally JSON by slug; preserve saved lesson IDs and all existing business rules
+- [ ] Show all twelve weeks and complete activities/materials in Student weekly and Teacher guide views
+- [ ] Verify exact source fidelity, L1/L2/L3 ladder placement and signed-in views; do not publish

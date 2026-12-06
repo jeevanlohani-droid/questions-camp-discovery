@@ -1,0 +1,2404 @@
+{
+ "slug": "curiosity-launch",
+ "title": "Curiosity Launch",
+ "level_band": "L1→L2",
+ "lead_competencies": [
+  "C1",
+  "C7"
+ ],
+ "artifact_name": "Curiosity Case",
+ "artifact_summary": "A personal Curiosity Case built from the learner's own question.",
+ "week_count": 12,
+ "weeks": [
+  {
+   "week_no": 1,
+   "title": "Welcome & What Thinking Do I Already Have?",
+   "type": "Learn",
+   "lead_competency": "C7 Metacognition · C1 Inquiry",
+   "level_band": "L1",
+   "driving_question": "How can I use the thinking I already have to solve problems?",
+   "about": "Starting from strengths and a real, no-Googling challenge builds buy-in and shows that good thinking — not answers — is the point.",
+   "seeds": "The Journal, the curiosity list, the Compass baseline (re-taken Week 12), and the Ask→Act→Reflect cycle.",
+   "build_bit": null,
+   "artifact": "Journal started; 3 curiosities; Compass baseline",
+   "outcomes": [
+    "Knowledge: name Ask→Act→Reflect; describe curiosity.",
+    "Skill (C1): ask a relevant question about a real problem.",
+    "Integration (C7): notice your thinking strengths and name curiosities."
+   ],
+   "setup": [
+    "Open Curiosity Compass, Journal template and Buzz in Moodle; load survival docs into breakouts.",
+    "Enable DaVinci (child-safety + coach; Hints) — students’ first meeting with it.",
+    "Place Worksheets 1A and 1B as Moodle copies.",
+    "Set pre-work: a 2-min ‘I notice / I wonder’ warm-up."
+   ],
+   "prework": [
+    "‘I notice / I wonder’ warm-up",
+    "/mod/notice-wonder"
+   ],
+   "materials": [
+    {
+     "name": "Curiosity Compass",
+     "desc": "/mod/curiosity-compass"
+    },
+    {
+     "name": "Journal template",
+     "desc": "/mod/journal-template"
+    },
+    {
+     "name": "Buzz tutorial",
+     "desc": "/mod/buzz"
+    },
+    {
+     "name": "Survival Challenge docs",
+     "desc": "/mod/survival-challenge"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "/mod/davinci"
+    },
+    {
+     "name": "Worksheet 1.1A — My Thinking Today",
+     "desc": "/mod/ws-1a"
+    },
+    {
+     "name": "Worksheet 1.1B — Meet DaVinci",
+     "desc": "/mod/ws-1b"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:07",
+     "title": "Welcome & how this works",
+     "mode": "Group",
+     "note": "Orientation · AI-disclosure · Core"
+    },
+    {
+     "time": "0:07–0:20",
+     "title": "What is curiosity? Ask→Act→Reflect + meet DaVinci (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:20–0:33",
+     "title": "Curiosity Compass — baseline",
+     "mode": "Individual",
+     "note": "Not a test · Worksheet 1.1A · Core (async-capable)"
+    },
+    {
+     "time": "0:33–0:40",
+     "title": "Journal + Buzz",
+     "mode": "Group",
+     "note": "ToC; warm-up · Flex"
+    },
+    {
+     "time": "0:40–1:05",
+     "title": "Survival Challenge",
+     "mode": "Breakouts",
+     "note": "Questions only · Worksheet 1.1A · ~5 min discuss · Core"
+    },
+    {
+     "time": "1:05–1:17",
+     "title": "Meet DaVinci — try it",
+     "mode": "Group",
+     "note": "First prompt · Worksheet 1.1B · ~4 min discuss · Core"
+    },
+    {
+     "time": "1:17–1:25",
+     "title": "Curiosity list + Ask→Act→Reflect",
+     "mode": "Individual",
+     "note": "Three curiosities · Worksheet 1.1A · Core"
+    },
+    {
+     "time": "1:25–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Journal",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Move to pre-work: Compass, Buzz, and the ‘I notice/I wonder’ warm-up. Trim the Flex Journal setup. Keep Core; recap in, reflection out.",
+   "activities": [
+    {
+     "title": "1 · Welcome & how this works (0:00–0:07) · Core",
+     "purpose": "orient learners to the course and set the culture — this is Week 1, so there's nothing to recap yet.",
+     "teach": [
+      "This is the very first lesson, so there's no prior week to reconnect to — instead, this opening does the job a Recap does in later weeks: it tells learners where they are and how the course works, so they arrive ready. Keep it to energy and framing, not detail.",
+      "What learners need to leave this moment knowing: (1) over 12 weeks they'll each pick something they're genuinely curious about and turn it into a ‘Curiosity Case' — a small project they build and then show the group; (2) this isn't a class where answers are handed out — it's where they get better at finding them; (3) they'll have an AI thinking partner called DaVinci inside Moodle that can help and can be wrong, and their job all term is to stay the thinker.",
+      "Most learners arrive unsure whether they're ‘good at' this. Name that out loud and lower the stakes — nobody has to be good at anything yet. The culture you set in these seven minutes carries the whole term."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Listen to how the course works and what a Curiosity Case is.",
+      "Note the one rule that matters most: you stay the thinker, even with DaVinci."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who are already comfortable and eager don't need the full framing — give them a head start by asking them to jot a first curiosity or two while you finish the orientation, so they're not waiting.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · What is curiosity? Ask→Act→Reflect + meet DaVinci (mini-lesson) (0:07–0:20) · Core",
+     "purpose": "teach the core idea of the course before any activity — what curiosity is, the Ask→Act→Reflect cycle, and what DaVinci is.",
+     "teach": [
+      "What curiosity is: curiosity is simply the pull you feel to close a gap between what you know and what you want to know. It's not about being clever — it's the itch to find out. Make it concrete: ‘Why does ice float?', ‘How do they make the colours in fireworks?' Everyone has it; this course just gives it somewhere to go.",
+      "The cycle — Ask → Act → Reflect: this is the engine learners use every single week, so teach it once, clearly. ASK: turn a curiosity into a question. ACT: do something about it — investigate, try, build. REFLECT: look back at what you found and what you'd do next. Walk one quick worked example end to end, e.g. curiosity ‘Why do teams argue?' → ASK ‘What makes a team decide well?' → ACT ‘try a group challenge' → REFLECT ‘we decided better when one person asked questions'.",
+      "Why it matters: naming the cycle gives learners a reusable tool. When they feel stuck later, ‘which part am I in — Ask, Act, or Reflect?' is often enough to get unstuck. It's the backbone of all 12 weeks.",
+      "What DaVinci is: DaVinci is an AI thinking partner inside Moodle — a helper, not an answer machine. It can be wrong, so learners judge what it says. Today they only meet it; the two-question AI gut-check comes in Week 6. The one frame to set now: DaVinci helps you think; it never does your thinking for you.",
+      "Common mix-up: learners hear ‘curiosity' and think it means already knowing lots of facts. Correct it gently — curiosity is about the questions you ask, not the answers you have. That reframe is the heart of the whole course."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Watch one worked example of Ask→Act→Reflect from start to finish.",
+      "Say, in your own words, what curiosity means to you.",
+      "Notice that DaVinci can be wrong — you stay the thinker."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who already get the cycle can go deeper: ask them to map a curiosity of their own all the way through Ask→Act→Reflect before the group does, or to name which part of the cycle they personally find hardest and why.",
+     "pitfall": "rushing past the cycle to get to the fun challenge — if learners can't name Ask→Act→Reflect now, they'll drift later. Teach it with one concrete example first.",
+     "links": [
+      [
+       "Reference: ",
+       "DaVinci (in Moodle)",
+       "/mod/davinci",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Curiosity Compass — baseline (0:20–0:33) · Core",
+     "purpose": "map how each learner thinks now; baseline for Week 12.",
+     "teach": [
+      "The Compass is a 15-item self-reflection, NOT a quiz — there are no right answers and nothing is graded. Its only job is to give each learner an honest snapshot of how they think today, which they'll compare to an identical Compass in Week 12 to see their growth.",
+      "The thing that trips this up is learners treating it as a test and answering how they think they ‘should'. That quietly ruins the Week-12 comparison. Say plainly: honest answers now are the gift to your future self. Reassure, don't rush — a stalled learner usually just needs a quiet private nudge."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Students complete the Compass honestly — reassure it's not a test.",
+      "Note top two strengths on Worksheet 1.1A."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Invite a few learners to name one strength they noticed (chat is fine). You're not assessing — you're normalising that everyone already has thinking strengths, which sets up the challenge that follows.",
+     "stretch": "Learners who finish quickly and confidently can add a short note on which strength they'd most like to grow this term, or help reassure a peer who's treating it as a test.",
+     "pitfall": "students gaming it as a test — stress honest answers make Week-12 growth visible.",
+     "links": [
+      [
+       "Open: ",
+       "Curiosity Compass",
+       "/mod/curiosity-compass",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Journal + Buzz (0:33–0:40) · Flex",
+     "purpose": "set up the workspace; build focus.",
+     "teach": [
+      "The Journal is the learner's running home for the whole course — every week ends with an entry here, so it's worth setting up cleanly once. A simple Table of Contents and a dated ‘Week 1' heading is all that's needed today.",
+      "Buzz is a 2-minute attention-focusing game — a quick reset before the harder, more fun Survival Challenge. This whole activity is Flex: if time is tight, set the Journal up as pre-work and keep only Buzz, or drop Buzz. Don't let setup eat the challenge time."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Set up the Journal Table of Contents and a Week-1 heading.",
+      "Watch Buzz and play one round."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who set up fast can personalise their Journal (a title, sections they want) or start jotting curiosities early so they're ready for the list later.",
+     "pitfall": "",
+     "links": [
+      [
+       "Open: ",
+       "Journal template",
+       "/mod/journal-template",
+       " · "
+      ],
+      [
+       "",
+       "Buzz",
+       "/mod/buzz",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Survival Challenge (0:40–1:05) · Core",
+     "purpose": "use questions and reasoning to solve a real problem — no Googling.",
+     "teach": [
+      "This is the heart of Week 1: a stranded-team scenario with a resource list and role cards, and deliberately no answer key. The point is NOT to get the ‘right' survival plan — it's to show learners they can make progress on a real problem using only questions and reasoning, with nothing to look up.",
+      "The predictable failure mode is teams racing to answers (‘grab the water!') instead of asking what they need to know first. Coach it with one repeated question: ‘What single question would tell you the most right now?' That reframes the task from guessing to thinking.",
+      "Roles (Facilitator, Scribe, Timekeeper, Skeptic) keep the team moving — especially the Scribe, who logs every question in Section 2 of Worksheet 1.1A. Call out strong questions you overhear so the whole room hears the standard you're after."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "In breakouts, open the survival docs and rank priorities using questions + reasoning.",
+      "Log your team's best questions on Worksheet 1.1A."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Bring teams back and collect two or three of the best QUESTIONS (not answers) across teams. Point out what made them strong — they open up what you need to know. This is where learners see that good questions, not quick answers, drove their progress.",
+     "stretch": "Teams that rank quickly can defend their top priority to a challenger, or re-rank after you add one twist to the scenario (‘now it's going to rain') to show how a new fact changes the questions.",
+     "pitfall": "teams jumping to answers — redirect with ‘what do we need to know first?'",
+     "links": [
+      [
+       "Open: ",
+       "Survival Challenge docs",
+       "/mod/survival-challenge",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "6 · Meet DaVinci — try it (1:05–1:17) · Core",
+     "purpose": "introduce DaVinci as a thinking partner by trying it once.",
+     "teach": [
+      "This is learners' first hands-on contact with DaVinci. The concept intro already said what it is; here they actually use it — once, for one friendly job: turning a curiosity into a question. Keep it light but set the frame now, because how they meet DaVinci shapes how they use it all term.",
+      "The risk is learners treating DaVinci like a search engine or letting it do the thinking. Head it off: it is NOT allowed on the survival challenge, and the only task today is one starter prompt. After it replies, the real learning is the judgement step — is this a good question? what would I change? — written on Worksheet 1.1B. Staying the thinker starts here."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Tour the ‘Think with DaVinci' surface.",
+      "Try the starter: turn one curiosity into a question (Worksheet 1.1B).",
+      "Notice: DaVinci helps you think and can be wrong."
+     ],
+     "lookfors": "",
+     "debrief": "≈3 min. Ask one or two learners to share DaVinci's suggestion AND their own judgement of it. Highlight a case where a learner improved on DaVinci's question — that's the ‘you stay the thinker' message made real.",
+     "stretch": "Learners comfortable with the starter can ask DaVinci a follow-up to push their question further, then say exactly what they kept and what they changed — naming their own judgement, not DaVinci's.",
+     "pitfall": "",
+     "links": [
+      [
+       "Students use: ",
+       "DaVinci (in Moodle)",
+       "/mod/davinci",
+       " · "
+      ],
+      [
+       "",
+       "Worksheet 1.1B",
+       "/mod/ws-1b",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "7 · Curiosity list + Ask→Act→Reflect + close (1:17–1:30) · Core",
+     "purpose": "surface curiosities, name the cycle in action, and reflect.",
+     "teach": [
+      "This closes the loop: learners name three genuine curiosities and star one — that starred curiosity is the seed of next week's driving question, so make sure every learner leaves with one. Then they map today onto Ask→Act→Reflect so the cycle from the mini-lesson lands as something they just lived.",
+      "Watch for ‘impressive-sounding' curiosities chosen to look clever. Nudge toward what they actually want to figure out — genuine interest is what sustains a 12-week project. The journal entry is the first of a weekly habit; keep it short and real."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "List three genuine curiosities and star one (Worksheet 1.1A).",
+      "Map today onto Ask→Act→Reflect; co-build class expectations.",
+      "Journal: ‘What did you figure out today using only questions?'"
+     ],
+     "lookfors": "",
+     "debrief": "≈3 min. A quick round where a few learners share their starred curiosity. This both celebrates and lets you check everyone has a real seed to carry into Week 2 — flag anyone still stuck so you can follow up.",
+     "stretch": "Learners with an easy starred curiosity can draft a first question about it (a running start on Week 2), or rank their three curiosities and say why the starred one wins.",
+     "pitfall": "",
+     "links": []
+    }
+   ]
+  },
+  {
+   "week_no": 2,
+   "title": "Asking Better Questions",
+   "type": "Learn",
+   "lead_competency": "C1 Inquiry & Questioning",
+   "level_band": "L1→L2",
+   "driving_question": "How does reflecting on curiosity help me ask more useful questions?",
+   "about": "The driving question is the engine of each learner's project, so it earns a full lesson. The team brainstorms together, but each person leaves with their own question.",
+   "seeds": "Each learner's own driving question, carried into their evidence, claim and prototype.",
+   "build_bit": null,
+   "artifact": "Each learner's own driving question",
+   "outcomes": [
+    "Knowledge: explain why some questions open up more than others.",
+    "Skill (C1): generate many questions and narrow to a driving question.",
+    "Integration: connect the question to a personal curiosity."
+   ],
+   "setup": [
+    "Attach the Types of Questions reference and Team Roles guide in Moodle.",
+    "Decide the DaVinci path (Think) or the crowdsource protocol.",
+    "Place Worksheet 1.2 as a Moodle copy."
+   ],
+   "prework": [
+    "Re-read your Week-1 curiosity list",
+    "/mod/journal"
+   ],
+   "materials": [
+    {
+     "name": "Types of Questions: Quick Reference",
+     "desc": "/mod/types-of-questions"
+    },
+    {
+     "name": "Team Roles for Collaborative Inquiry",
+     "desc": "/mod/team-roles"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "/mod/davinci"
+    },
+    {
+     "name": "Worksheet 1.2 — Our Driving Question",
+     "desc": "/mod/ws-2"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:05",
+     "title": "Retrieval: the cycle",
+     "mode": "Moodle",
+     "note": "Drag-and-drop · Async-capable"
+    },
+    {
+     "time": "0:05–0:13",
+     "title": "Recap — where we've been",
+     "mode": "Group",
+     "note": "Week 1 curiosity list · Core"
+    },
+    {
+     "time": "0:13–0:29",
+     "title": "What is a driving question? Thin vs thick (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:29–0:39",
+     "title": "Which curiosity grabs you?",
+     "mode": "Journal+chat",
+     "note": "· Core"
+    },
+    {
+     "time": "0:39–1:04",
+     "title": "Question Burst → driving question",
+     "mode": "Breakouts",
+     "note": "Worksheet 1.2 · ~5 min discuss · Core"
+    },
+    {
+     "time": "1:04–1:22",
+     "title": "Explore with DaVinci",
+     "mode": "Pairs",
+     "note": "Evaluate output · Worksheet 1.2 · ~5 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Move retrieval to pre-work; shorten the Types-of-questions mini-lesson. Keep the Question Burst, driving question, and DaVinci explore as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — where we've been (0:05–0:13) · Core",
+     "purpose": "reconnect to Week 1, so learners arrive with a curiosity ready to work on.",
+     "teach": [
+      "Last week was Week 1: learners took the Curiosity Compass, cracked the Survival Challenge with questions alone, met DaVinci, and — most important for today — ended by listing three genuine curiosities and starring one. That starred curiosity is exactly what this week turns into a driving question, so the main job of the recap is to get it back in front of them.",
+      "They also met the Ask→Act→Reflect cycle. Today lives mostly in ASK: turning a curiosity into the one question that will power their whole project. If a learner never settled on a starred curiosity, or can't find their Week-1 list, sort that first — point them to their Worksheet 1.1A — because everything today builds on having one."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Re-open your Week-1 curiosity list and find your starred curiosity.",
+      "In one line, say the curiosity you're bringing into today."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who clearly remember their curiosity don't need the full recap — let them use the time to start jotting questions about it, or to help a peer re-find their starred curiosity.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · What is a driving question? Thin vs thick (mini-lesson) (0:13–0:29) · Core",
+     "purpose": "teach the concept before the worksheet — what a driving question is, and how thin questions differ from thick ones.",
+     "teach": [
+      "What a driving question is: it's the one open question that powers a whole project — the thing a learner genuinely wants to figure out. It isn't answered in a sentence; it's big enough to explore for weeks but focused enough to actually tackle. Example: not ‘Do dogs dream?' (one answer) but ‘How can I tell what my dog is feeling?' (opens up).",
+      "Thin vs thick — the key distinction, kept simple: a THIN question has one quick, closed answer (‘What year was the game released?'). A THICK question is open and opens up more to explore (‘What makes a game fun to replay?'). Driving questions are thick. Show two or three examples and sort them together.",
+      "Why it matters: the driving question is the engine of the entire project — evidence, claim, and prototype all serve it. A thin question stalls after one fact; a thick one gives weeks of room. Time spent getting it right now pays off every later week.",
+      "A simple test learners can use: ‘Could I answer this in one sentence by looking it up?' If yes, it's thin — stretch it. ‘Why', ‘how', and ‘what makes' are good thickeners. You can take a thin question and fatten it: ‘When was recycling invented?' → ‘Why do some things get recycled and others don't?'",
+      "Keep the language light — no need for ‘cognitive level' jargon with learners. ‘Thin = one quick answer, thick = opens up more' is all they need to hold onto."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Watch two or three questions sorted thin vs thick, and say what makes the difference.",
+      "As a group, turn one thin question into a thick one."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who sort thin vs thick easily can write their own definition of a ‘thick' question and test a tricky borderline case against it, or take a classmate's thin question and thicken it in two different directions.",
+     "pitfall": "jumping to the Question Burst before learners can tell thin from thick — they'll fill the board with thin questions. Teach the distinction with examples first.",
+     "links": [
+      [
+       "Reference: ",
+       "Types of Questions reference",
+       "/mod/types-of-questions",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Which curiosity grabs you? (0:29–0:39) · Core",
+     "purpose": "choose a problem that is genuinely yours.",
+     "teach": [
+      "This is a short but important commitment step: each learner picks the ONE curiosity they'll build a driving question from. The quality of the whole project rests on picking something they actually care about — motivation carries them through the hard build weeks.",
+      "The classic trap is choosing what sounds impressive rather than what genuinely pulls at them. Coach toward honesty: ‘pick what you actually want to figure out, not what sounds clever.' A smaller, real curiosity beats a grand, fake one every time."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Revisit your Week-1 curiosity list; pick the one that still pulls at you.",
+      "Share it in chat — genuine, not ‘impressive'."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners sure of their pick can start listing what they'd need to find out about it, or jot two or three angles on it to feed the upcoming burst.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "4 · Question Burst → driving question (0:39–1:04) · Core",
+     "purpose": "generate widely, then narrow to one driving question.",
+     "teach": [
+      "This activity has two distinct phases and learners often collapse them. Phase 1 is divergent — burst out as MANY questions as possible as a team, with a hard rule: don't answer any of them yet. Phase 2 is convergent — each learner then picks their OWN driving question from the shared burst. The burst is shared; the question is individual.",
+      "The most common problem is narrowing too soon — a team writes three questions and picks one. Push them back to generate: quantity first, judgement later. A big messy burst gives each learner real choice. Team Roles help here, especially the Scribe capturing everything on the whiteboard.",
+      "Remind learners to apply the thin/thick test from the mini-lesson when they narrow — the driving question they choose should be thick. ‘Good enough and thick' is the bar; they'll sharpen it again in Week 8."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "In breakouts (use Team Roles), brainstorm as many questions as possible together — don't answer them.",
+      "Then each person narrows to their OWN driving question from the shared burst (Worksheet 1.2)."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Invite 2–3 learners to read their chosen driving question aloud. Run the thin/thick test with the group on each: could you answer it in one sentence by looking it up? Celebrate one thin→thick fix out loud so the standard is concrete for everyone before the DaVinci step.",
+     "stretch": "Learners who land a thick driving question fast can state WHY it matters to them in one line, or help their team thicken the thinnest question still on the board.",
+     "pitfall": "narrowing too soon — keep the burst generative before choosing.",
+     "links": [
+      [
+       "Open: ",
+       "Team Roles guide",
+       "/mod/team-roles",
+       " · "
+      ],
+      [
+       "",
+       "Worksheet 1.2",
+       "/mod/ws-2",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Explore with DaVinci (1:04–1:22) · Core",
+     "purpose": "use DaVinci to sharpen the question, then judge the result.",
+     "teach": [
+      "Here learners use DaVinci for the first time this week as a sharpening partner — it can suggest a reworded or thicker question, but the learner owns the final wording. The learning is in the judgement: is DaVinci's suggestion actually thicker, or just longer?",
+      "Watch for learners pasting DaVinci's version without checking it against the thin/thick test. Coach the two-step move: ask DaVinci to help, THEN decide whether its suggestion really opens up more — and if not, improve it themselves. DaVinci can be wrong; the thinker is still the learner."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Prompt DaVinci to help improve the driving question.",
+      "Decide: is its suggestion actually a thick question? Improve it yourselves."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few pairs share their before-and-after question and say what DaVinci changed and whether they kept it. Point out one case where a learner rejected or improved DaVinci's wording — that's ‘you stay the thinker' in action, and it sets up Week 6's AI work.",
+     "stretch": "Experts can ask DaVinci for two different rewordings and judge which is thicker and why, or deliberately spot a suggestion that's longer but not actually thicker and explain the difference.",
+     "pitfall": "",
+     "links": [
+      [
+       "Students use: ",
+       "DaVinci",
+       "/mod/davinci",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 3,
+   "title": "Fact or Opinion?",
+   "type": "Learn",
+   "lead_competency": "C3 Evidence & Analysis",
+   "level_band": "L1",
+   "driving_question": "What's the difference between a fact and an opinion — and why does it matter?",
+   "about": "Telling a checkable fact from a personal opinion is the foundation of clear thinking — and far more age-right for the first course than formal source-evaluation (which moves to a later deep-focus quarter).",
+   "seeds": "The fact/opinion distinction feeds the reasons & examples learners use from Week 5 on.",
+   "build_bit": null,
+   "artifact": "Sorted facts vs opinions + one fact & one opinion about my topic",
+   "outcomes": [
+    "Knowledge: say what makes something a fact (checkable) vs an opinion (a view).",
+    "Skill (C3): sort statements into fact and opinion.",
+    "Integration: state one fact and one opinion about your own topic."
+   ],
+   "setup": [
+    "Place Worksheet 1.3 (Fact or Opinion?) as a Moodle copy.",
+    "Prepare the Fact-or-Opinion statement cards on a shared Zoom whiteboard.",
+    "Enable DaVinci (helps classify fact vs opinion; never gives verdicts)."
+   ],
+   "prework": [
+    "‘Spot the fact’ warm-up",
+    "/mod/spot-the-fact"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 1.3 — Fact or Opinion?",
+     "desc": "/mod/ws-3"
+    },
+    {
+     "name": "Fact vs Opinion — Quick Reference",
+     "desc": "/mod/fact-opinion"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "/mod/davinci"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:08",
+     "title": "Recap + warm-up: spot the fact",
+     "mode": "Chat",
+     "note": "Week 2 driving question · Warm-up"
+    },
+    {
+     "time": "0:08–0:22",
+     "title": "What is a fact? What is an opinion? (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:22–0:42",
+     "title": "Fact-or-Opinion sort",
+     "mode": "Breakouts",
+     "note": "Zoom whiteboard · Worksheet 1.3 · ~5 min discuss · Core"
+    },
+    {
+     "time": "0:42–1:05",
+     "title": "Prove it / the fact behind an opinion",
+     "mode": "Group+Pairs",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:05–1:22",
+     "title": "Fact & opinion about MY topic",
+     "mode": "Individual",
+     "note": "Worksheet 1.3 · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Move the warm-up to pre-work; keep the sort, the prove-it step and the my-topic step as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — where we've been (0:00–0:08) · Core",
+     "purpose": "reconnect to Weeks 1–2 and warm up thinking before the concept.",
+     "teach": [
+      "By Week 3 each learner has a starred curiosity (Week 1) and a driving question built from it (Week 2). Today gives them a thinking tool they'll use on that question from here on: telling a fact from an opinion. The recap's job is to get the driving question back in view so fact/opinion feels useful, not abstract — they'll apply it to their own topic at the end.",
+      "Use a quick ‘spot the fact' warm-up to prime the idea playfully before the real teaching: read out a couple of statements and have learners call ‘fact' or ‘opinion' in chat. Don't correct yet — the mini-lesson does that. If a learner has drifted from their driving question, nudge them back to their Worksheet 1.2."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Re-open your Week-2 driving question and your topic.",
+      "Join the ‘spot the fact' warm-up — call fact or opinion in the chat."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who are quick can suggest their own tricky statement for the warm-up — ideally one that's hard to call — or state one fact and one opinion about their own topic before the lesson even starts.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · What is a fact? What is an opinion? (mini-lesson) (0:08–0:22) · Core",
+     "purpose": "teach the concept before the worksheet — what each is, why it matters, and how to tell them apart with worked examples.",
+     "teach": [
+      "What a fact is: a fact is a statement you can CHECK. Crucially — and this surprises learners — a fact can be true OR false. ‘The Earth has two moons' is still a fact-type statement: it's checkable (and it happens to be false). The test is not ‘is it true?' or ‘do I agree?' — it's ‘can you check it?'",
+      "What an opinion is: an opinion is what someone thinks or feels — a view. ‘Summer is the best season' is an opinion; different people will honestly disagree and neither is ‘wrong'. Opinions aren't bad — they're just a different kind of statement, and good thinking keeps them clearly separate from facts.",
+      "Why it matters: mixing the two is where sloppy thinking starts. If you treat an opinion as a fact, you stop checking it; if you treat a fact as ‘just an opinion', you ignore what you could verify. Later in the course, the strongest reasons for a claim rest on facts you can check — so learning to spot a fact now pays off every later week.",
+      "Worked examples — show two or three and sort them aloud: ‘Water boils at 100°C at sea level' (fact — checkable), ‘This song is amazing' (opinion — a view), ‘My school has 400 students' (fact — checkable, could be true or false). Then the sneaky one: opinions dressed as facts, like ‘This is the best game ever' — sounds factual, but ‘best' is a view; the fact hiding under it might be ‘it sold the most copies'.",
+      "The one rule to leave learners with: the test is ‘can you check it?', NOT ‘is it true?' and NOT ‘do I agree?'. Say it, write it on the board, and come back to it every time a sort gets stuck."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Watch two or three statements sorted fact vs opinion, and say what makes the difference.",
+      "As a group, find the fact hiding under one opinion dressed as a fact."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who grasp it fast can write a statement that's genuinely hard to classify and explain why, or take an ‘opinion dressed as a fact' and rewrite it as a clean, checkable fact.",
+     "pitfall": "letting ‘can you check it?' slide into ‘is it true?' — a false but checkable statement is still a fact. Hold the line on the real test.",
+     "links": [
+      [
+       "Reference: ",
+       "Fact vs Opinion — Quick Reference",
+       "/mod/fact-opinion",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Fact-or-Opinion sort (0:22–0:42) · Core",
+     "purpose": "tell facts from opinions.",
+     "teach": [
+      "This is the core practice: learners sort real statements into Fact (checkable) or Opinion (a view) on the shared whiteboard. Expect disagreement — that's good; the arguing is where the learning happens. Your job is to keep steering them back to the one test: ‘can you check it?'",
+      "The predictable error is using ‘I agree' or ‘that's true' as the test. ‘I agree so it's a fact' is the misconception to catch every time — redirect to ‘can you check it?', not whether it's nice or true. Remind them a fact can turn out false and still be a fact."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "On the shared whiteboard, sort statements into Fact (checkable) or Opinion (a view).",
+      "Remember: a fact can be true OR false — the point is you can check it."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Take the two or three statements teams disagreed on most and settle them together using only the ‘can you check it?' test. Surfacing the hard cases — especially opinions dressed as facts — teaches more than the easy ones.",
+     "stretch": "Learners who sort confidently can take the trickiest card and explain their reasoning to the group, or hunt the set for an ‘opinion dressed as a fact' and name the fact hiding underneath.",
+     "pitfall": "treating ‘I agree' as the test — the test is ‘can you check it?', not whether it's nice or true.",
+     "links": [
+      [
+       "Open: ",
+       "Worksheet 1.3",
+       "/mod/ws-3",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Prove it, and the fact behind an opinion (0:42–1:05) · Core",
+     "purpose": "check a fact, and find the fact hiding under an opinion.",
+     "teach": [
+      "Two moves here, both deepening the sort. First, ‘prove it': take a fact and say HOW you'd actually check it (who would know, where you'd look, what you'd measure). This makes ‘checkable' real rather than a label. Second, find the fact under an opinion: most opinions rest on something checkable — ‘best game' often rests on ‘sold the most copies'.",
+      "The point is not to make opinions ‘wrong' but to show they often have a checkable fact underneath — which is exactly what makes a reason strong later in the course. If learners struggle, model one aloud: take ‘this is the healthiest snack' and ask ‘what fact could that rest on?' (e.g. ‘has the least sugar')."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Pick a statement: if it's a fact, say how you'd check it; if it's an opinion, say who might think differently.",
+      "Find the fact an opinion rests on (‘best game' → ‘sold the most copies')."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Share two or three ‘fact behind the opinion' pairs. Highlight how the hidden fact is checkable even when the opinion isn't — this is the bridge to building strong, backable reasons in Week 5.",
+     "stretch": "Experts can take an opinion and name two different facts it might rest on, then say which would be the strongest to check — an early taste of weighing reasons.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "5 · Fact & opinion about my topic (1:05–1:22) · Core",
+     "purpose": "apply it to your own curiosity.",
+     "teach": [
+      "This is the transfer step: each learner writes one fact and one opinion about their OWN topic (their Week-2 driving question area). It's harder than sorting given statements, because they have to generate both — and telling their own fact from their own opinion is the real skill.",
+      "Watch for two slips: an ‘opinion dressed as a fact' (‘my topic is the most important') and a vague fact they can't actually check. Coach with ‘how would you check that?' If unsure which is which, they can ask DaVinci to help classify — but DaVinci classifies, the learner decides. Keep DaVinci off the final call."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Write one fact and one opinion about your topic (Worksheet 1.3).",
+      "If you're unsure which is which, check with DaVinci — then you decide."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. A few learners read their fact and opinion about their topic. Check as a group that the ‘fact' is really checkable and the ‘opinion' is really a view — then hand straight into the journal prompt on why the difference matters.",
+     "stretch": "Learners who nail one of each can write a fact that could turn out FALSE (still checkable), or spot and rewrite one of their own statements that was an opinion dressed as a fact.",
+     "pitfall": "",
+     "links": [
+      [
+       "On ",
+       "Worksheet 1.3",
+       "/mod/ws-3",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 4,
+   "title": "Meet the DaVinci Studio — Start My Curiosity Case",
+   "type": "Build",
+   "lead_competency": "C6 Investigation & Problem Solving",
+   "level_band": "L1→L2",
+   "driving_question": "How can I turn my question into something I build?",
+   "about": "A quick first build turns the question into something tangible and motivating.",
+   "seeds": "Prototype v0 — the first piece of My Curiosity Case.",
+   "build_bit": "Build Bit 1 — show the driving question on click (prototype v0).",
+   "artifact": "Prototype v0 in the Studio",
+   "outcomes": [
+    "Knowledge: name the Studio and a ‘block/event’.",
+    "Coding (C6): make a click show the driving question.",
+    "Integration (C7): evaluate an AI code suggestion."
+   ],
+   "setup": [
+    "Load the Studio ‘curiosity-case’ starter project.",
+    "Enable DaVinci on Build (Hints default; Reveal gated).",
+    "Place Worksheet 1.4 as a Moodle copy."
+   ],
+   "prework": [
+    "2-min Studio tour video",
+    "/mod/studio-tour"
+   ],
+   "materials": [
+    {
+     "name": "DaVinci Studio — curiosity-case starter",
+     "desc": "/mod/studio-curiosity-case"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "/mod/davinci"
+    },
+    {
+     "name": "Worksheet 1.4 — Build Bit 1 Plan",
+     "desc": "/mod/ws-4"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:08",
+     "title": "Recap — where we've been",
+     "mode": "Group",
+     "note": "Weeks 2–3 question + fact/opinion · Core"
+    },
+    {
+     "time": "0:08–0:18",
+     "title": "Meet the Studio + today's build goal (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · AI-disclosure · Core (tour async-capable)"
+    },
+    {
+     "time": "0:18–0:50",
+     "title": "BUILD BIT 1",
+     "mode": "Sandbox",
+     "note": "Show the question on click · ~4 min discuss · Core"
+    },
+    {
+     "time": "0:50–1:05",
+     "title": "Share & check",
+     "mode": "Pairs",
+     "note": "· Flex"
+    },
+    {
+     "time": "1:05–1:20",
+     "title": "Evaluate the AI help",
+     "mode": "Individual",
+     "note": "Does it work? understood? · ~4 min discuss · Core"
+    },
+    {
+     "time": "1:20–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as a quick pre-work re-open and move the Studio tour to pre-work; trim ‘Share & check’. Keep the mini-lesson's build goal, the Build Bit, and the evaluate step as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — where we've been (0:00–0:08) · Core",
+     "purpose": "reconnect this lesson to the work so far, so learners arrive ready to build.",
+     "teach": [
+      "By Week 4 each learner already has two things today's build rests on — surface them rather than re-teaching. Week 2: each learner chose their OWN driving question — the open ‘thick' question that powers their project. Week 3: they learned to tell a FACT (something you can check) from an OPINION (a personal view).",
+      "Today is the course's first BUILD week: learners open the DaVinci Studio and turn that driving question into something that runs — a tiny prototype (v0) that shows the question on a click. The recap's one job is to get the driving question back in front of every learner, because it's literally the text they'll make their build display. If a learner has lost their driving question, point them to their Week-2 Worksheet 1.2 before anything else — they can't build today without it."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Re-open your Week-2 driving question — this is what you'll make your build show.",
+      "In one line, say your driving question aloud or in chat."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who clearly remember their driving question don't need the full recap — let them use the two minutes to sketch what they want their first build to look like, or to help a peer re-find their driving question. Don't hold them at the recap.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Meet the Studio + today's build goal (mini-lesson) (0:08–0:18) · Core",
+     "purpose": "orient learners to the Studio and today's one small build goal before they build — including how to judge AI-suggested code.",
+     "teach": [
+      "What the Studio is: the DaVinci Studio is a coding space inside Moodle where learners build their Curiosity Case. It opens on a ready-made ‘curiosity-case' starter project so nobody faces a blank screen. For ages 9–11 it's block-based (drag-and-snap blocks, like Scratch); for 12+ it's beginner text code. Same goal either way — you don't need to code yourself to teach this; you're coaching the thinking.",
+      "Today's one build goal, kept deliberately tiny: make a click show your driving question. That's it. An ‘event' is just something that happens — here, a click — and the build makes the question appear in response. Naming the goal this small is the whole point: a first build that RUNS beats an ambitious one that breaks, and the ‘it worked!' moment is what keeps learners coming back to the harder build weeks.",
+      "Why it matters: this is where the driving question stops being words on a worksheet and becomes something real that learners made. That shift — from thinking about a question to building something that shows it — is the heart of the back half of the course.",
+      "How to judge AI-suggested code (the AI-help check): DaVinci can suggest a block or line, but a suggestion is not an answer — learners judge it. Teach the simple three-part check they'll use today and reuse all term: does it WORK when you run it? do you UNDERSTAND what it does? is there a SIMPLER way? If a learner can't explain a block DaVinci gave them, that's the signal to slow down, not to paste it in. (The fuller two-question AI-check comes in Week 6; today's version is just ‘works? understood? simpler?')",
+      "Common mix-up: learners think ‘build' means something big and polished. Reset that gently — today a single working click is a complete, celebrated build. Scope is the enemy; small and working is the standard."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Tour ‘Build with DaVinci' in Moodle and read the AI-disclosure line.",
+      "Hear today's one goal: a click that shows your driving question.",
+      "Note the AI-help check for any code DaVinci suggests: works? understood? simpler?"
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners already comfortable in the Studio (or who've coded before) don't need the full tour — ask them to plan a second tiny step beyond today's goal (a title, a button), or to be a ‘Studio buddy' who helps a neighbour find the starter and run their first block.",
+     "pitfall": "rushing past the build goal into free-building — if learners don't hear ‘one small click first', they'll over-scope and end the lesson with nothing that runs. Name the tiny goal clearly first.",
+     "links": [
+      [
+       "Open: ",
+       "DaVinci Studio starter",
+       "/mod/studio-curiosity-case",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Build Bit 1 (0:18–0:50) · Core",
+     "purpose": "make a first thing happen in code — a click that shows the driving question.",
+     "teach": [
+      "This is the heart of the lesson: learners actually build. The task is one event → one response: click → show the driving question. In block mode (9–11) that's snapping a ‘when clicked' block to a ‘show text' block; in text mode (12+) it's a few beginner lines. Keep every learner on the SAME small goal — differences come in the stretch, not the core task.",
+      "The predictable failure mode is scope creep: a learner wants animations, sounds, three screens, and ends up with nothing that runs. Hold the line with one phrase — ‘one small working thing beats a big broken one' — and celebrate the first ‘it ran!' out loud so the room hears that a working click is the win.",
+      "When learners get stuck, the move is NOT to hand them code. Coach them to ask DaVinci for one small next step, then require them to explain any block it suggests before keeping it. That habit — build, then judge — is exactly what the AI-help check (next activity) formalises."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Build a click that shows the driving question (blocks for 9–11; beginner text for 12+).",
+      "Run it; keep it tiny and celebratory."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Invite 2–3 learners to screen-share their running click — just the ‘it works!' moment. Point out how small each build is, so strugglers see the bar is a single working thing, and ask one builder what their next tiny step would be. This celebrates progress and resets scope before the AI-help check.",
+     "stretch": "Learners who finish the click fast can add ONE more tiny step — a title screen, a button, or their team name alongside the question — but only after the first click runs. Depth over sprawl: one more working thing, not ten broken ones.",
+     "pitfall": "scope creep — one small working thing beats a big broken one.",
+     "links": []
+    },
+    {
+     "title": "4 · Evaluate the AI help (1:05–1:20) · Core",
+     "purpose": "judge any AI-suggested block with the AI-help check.",
+     "teach": [
+      "This is where today's build turns into thinking about AI. Learners take any block DaVinci suggested and run the three-part AI-help check from the mini-lesson: does it work? do I understand it? is there a simpler way? The point isn't to catch DaVinci being wrong — it's to make ‘I can explain my own build' the standard.",
+      "The slip to watch for is a learner who kept a block that works but can't say what it does. That's the exact moment to coach: a working block you can't explain is borrowed, not understood. Have them either get DaVinci to explain it in plain words or swap it for something they do understand, then note it on Worksheet 1.4.",
+      "Keep it light and honest — this is a first taste of judging AI, not a formal framework. The fuller two-question AI-check arrives in Week 6; today learners just practise ‘works? understood? simpler?' on real code they built with."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "For any block DaVinci gave: does it work? do I understand it? simpler way?",
+      "Fix or simplify one thing."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. A few learners share one block they judged and the one thing they fixed or simplified. Highlight a case where someone swapped a block they couldn't explain for one they could — that's ‘you stay the thinker' made real, and it sets up Week 6's AI work.",
+     "stretch": "Learners confident with the check can take a block that already works and make it simpler or clearer, then say exactly why their version is easier to understand — judging quality, not just whether it runs.",
+     "pitfall": "",
+     "links": [
+      [
+       "On ",
+       "Worksheet 1.4",
+       "/mod/ws-4",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 5,
+   "title": "Make Your Case",
+   "type": "Learn",
+   "lead_competency": "C4 Reasoning",
+   "level_band": "L2",
+   "driving_question": "Can I say what I think and give good reasons?",
+   "about": "Making a claim and backing it with reasons is the heart of reasoning — kept simple here, with just one fair ‘other view’ instead of a formal counter-argument and rebuttal (which move to a later Reasoning quarter).",
+   "seeds": "The claim + reasons flow into the coded Curiosity Case in Week 7.",
+   "build_bit": null,
+   "artifact": "A claim with two reasons + one fair other point of view",
+   "outcomes": [
+    "Knowledge: what a claim and a reason are.",
+    "Skill (C4): make a clear claim and give two reasons/examples.",
+    "Skill (C5-lite): name one fair way someone might disagree, and answer it kindly."
+   ],
+   "setup": [
+    "Place Worksheet 1.5 (Make Your Case) as a Moodle copy.",
+    "Enable DaVinci (offers one fair other-view; never writes the learner's response)."
+   ],
+   "prework": [
+    "Re-read your driving question",
+    "/mod/journal"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 1.5 — Make Your Case",
+     "desc": "/mod/ws-5"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "/mod/davinci"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — where we've been",
+     "mode": "Group",
+     "note": "Weeks 2–4 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "What is a claim? (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "My claim + two reasons (write + share)",
+     "mode": "Individual → Group",
+     "note": "Worksheet 1.5 · ~6 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:04",
+     "title": "Another point of view (pairs + share)",
+     "mode": "Pairs → Group",
+     "note": "One fair other view · ~6 min discuss · Core"
+    },
+    {
+     "time": "1:04–1:22",
+     "title": "So I'd say back… (write + share)",
+     "mode": "Individual → Group",
+     "note": "~6 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as a quick pre-work re-read, trim the mini-lesson to one worked example, and shorten each share to 2–3 min. Keep the claim+reasons, the other-view, and the response as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — where we've been (0:00–0:10) · Core",
+     "purpose": "reconnect this lesson to the work so far, so learners arrive ready.",
+     "teach": [
+      "By Week 5 each learner already has three things from earlier lessons, and today builds directly on them — surface them rather than re-teaching.",
+      "Week 2: each learner chose their OWN driving question — the open ‘thick’ question that powers their project. Week 3: they learned to tell a FACT (something you can check) from an OPINION (a personal view). Week 4: they opened the DaVinci Studio and made a first click-to-show-the-question prototype (v0).",
+      "Today they turn their thinking about that question into a claim and reasons, so all three threads come together. If a learner has lost their driving question, point them to their Week-2 Worksheet 1.2 before moving on."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Re-open your driving question and your Week-3 fact/opinion notes.",
+      "In one line, say your topic and one fact you already know about it."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who clearly remember the prior weeks don't need the full recap — let them use the two minutes to draft a first claim sentence, or to help a peer re-find their driving question. Don't hold them at the recap.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · What is a claim? (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach the concept before the worksheet — what a claim is, why it matters, and what makes one strong.",
+     "teach": [
+      "What a claim is: a claim is simply what you think, stated in one clear sentence that someone could agree or disagree with. It is not a question, not a topic, and not a fact on its own — it's your position. Example: “Our school day should start an hour later.”",
+      "Why it matters: a claim gives a project a point. Without one, a prototype only describes a topic; with one, it argues something and the reasons have a job to do. The whole back half of the course (building and testing the Curiosity Case) rests on each learner having a clear claim.",
+      "What makes a claim strong — keep it to TWO checks, which is all learners need now: (1) it's SPECIFIC — focused and clear, not vague; (2) you can BACK IT UP — you can give reasons or examples you can actually check. Vague: “Phones are bad.” Specific + backable: “Using a phone in the hour before bed makes it harder to fall asleep.”",
+      "Reason vs. repeat: a reason says WHY the claim is true; it doesn't just restate the claim. “Because it's better” is a repeat; “because students who sleep more score higher on tests” is a reason — and it's stronger because it rests on a fact (tie back to Week 3), not just an opinion.",
+      "Keep the language light: learners don't need the words ‘thesis’ or ‘argument’. “A claim is what you think, in one clear sentence you can back up” is enough."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Watch two worked examples — a weak claim and a strong one — and say what makes the difference.",
+      "As a group, turn one vague claim into a specific, backed-up one."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who already understand claims shouldn't sit through all the modelling. Give them a harder job: write a claim that passes both checks AND name the single strongest reason someone could use against it — or spot why a ‘sounds-strong’ example is actually unbackable. Invite them to be the ‘challenger’ in the group rewrite.",
+     "pitfall": "skipping straight to the worksheet — learners can't write a strong claim they've never seen modelled. Teach the two checks with examples first.",
+     "links": [
+      [
+       "Reference: ",
+       "Fact vs Opinion — Quick Reference",
+       "/mod/fact-opinion",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · My claim + two reasons (0:26–0:46) · Core",
+     "purpose": "say what you think and back it up.",
+     "teach": [
+      "This is where learners first commit a position to paper — the hardest step. Expect two common problems and coach each with one question: (1) Topic, not claim — a learner writes ‘School start times’; ask “but what do you THINK about it?” to turn a topic into a position. (2) Reason = repeat — ‘Because it's better’ just restates the claim; ask “but WHY is it better? What could you check?” to push toward a reason that rests on a fact.",
+      "You're not after perfect claims, just specific ones with two checkable reasons. They sharpen the claim again in Week 8, so ‘good enough and specific’ is the bar today."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Write a clear claim about your topic — one sentence.",
+      "Give two reasons or examples (things you know or can check)."
+     ],
+     "lookfors": "",
+     "debrief": "≈6 min. Invite 2–3 learners to read their claim + one reason aloud (or drop it in chat). Run the two checks with the group: is it specific? can it be backed up? Celebrate one vague→specific fix out loud — it makes the checks concrete with real class examples and gives strugglers a model before the next step.",
+     "stretch": "If a learner nails a specific, backable claim fast, push depth not volume: ask for a reason AND a separate example (not two of the same kind), and have them mark which reason rests on a checkable fact versus an opinion. Avoid just ‘write more reasons’.",
+     "pitfall": "a reason that just repeats the claim — ask ‘but WHY?’",
+     "links": [
+      [
+       "On ",
+       "Worksheet 1.5",
+       "/mod/ws-5",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Another point of view (0:46–1:04) · Core",
+     "purpose": "consider one fair other view.",
+     "teach": [
+      "Considering a fair opposing view is a perspective-taking skill (C5) that's new for many 9–13s — they tend to build a ‘strawman’, a silly version that's easy to knock down. The test for a fair other view: would a real person who holds it say “yes, that's me”? Model one aloud first.",
+      "This is not about changing their claim; it's about showing they've genuinely considered how someone else sees it — which makes the final case both stronger and kinder. DaVinci can offer a candidate other-view, but the learner must judge whether it's fair and write the response themselves."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "With a partner, name one fair way someone might disagree — in their words.",
+      "If you're stuck, ask DaVinci for one fair other view — but you decide if it's fair."
+     ],
+     "lookfors": "",
+     "debrief": "≈6 min. A few pairs share the fair other view they named. Ask the group: would someone who actually holds that view agree it's fair? Surface one strawman and one genuinely fair view side by side so the contrast is visible to everyone.",
+     "stretch": "Experts can go past one fair other view to the STRONGEST one — the version a thoughtful opponent would really use — and say why it's the hardest to answer. Keep it to naming it; the full steelman-and-rebuttal is a later-quarter skill, so don't let it balloon.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "5 · So I'd say back… (1:04–1:22) · Core",
+     "purpose": "respond kindly and clearly.",
+     "teach": [
+      "The move here is ‘grant, then hold’ — acknowledge what's fair in the other view before explaining why the claim still stands. It's the opposite of dismissing or ‘winning’.",
+      "Weaker responses skip straight to defence (‘but I'm right because…’); stronger ones start ‘That's a fair point, and…’ then add a reason. This models respectful disagreement, a disposition the whole program builds. Keep it short — one or two sentences is plenty at this level."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Start with ‘That's a fair point, and…’.",
+      "Say why your claim still makes sense."
+     ],
+     "lookfors": "",
+     "debrief": "≈6 min. Have 2–3 learners read their ‘That's a fair point, and…’ response. Point out where a response granted something before holding the claim. Close by asking: did thinking about the other view change anyone's claim? — then hand straight into the journal prompt.",
+     "stretch": "Stretch: respond to the strongest other view by conceding a real limit of their own claim (‘That's fair, and it means my claim only holds when…’) instead of a blanket defence. That genuine qualification is an early step toward L3 reasoning.",
+     "pitfall": "dismissing the other view — grant what's fair first.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 1.5",
+       "/mod/ws-5",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 6,
+   "title": "Using AI Well",
+   "type": "Learn/Evaluate",
+   "lead_competency": "C7 Metacognition",
+   "level_band": "L2",
+   "driving_question": "How do I use AI to help my thinking, not do it for me?",
+   "about": "Before the build weeks, learners decide when AI helps vs when it would do their thinking — kept to a two-question gut check (a fuller AI-use framework moves to a later quarter).",
+   "seeds": "Each learner's AI rule guides their DaVinci use in Weeks 7–10.",
+   "build_bit": null,
+   "artifact": "A simple AI-use rule",
+   "outcomes": [
+    "Knowledge: name one thing AI does well and one only a person can do.",
+    "Skill (C7): decide when to use AI vs think yourself.",
+    "Disposition: stay the thinker — use AI as a helper."
+   ],
+   "setup": [
+    "Place Worksheet 1.6 (Using AI Well) as a Moodle copy.",
+    "Open the AI Scenario Cards and ‘Is this a good job for an LLM?’ on a shared Zoom whiteboard."
+   ],
+   "prework": [
+    "Warm-up: one thing AI helped me with",
+    "/mod/curiosity-model"
+   ],
+   "materials": [
+    {
+     "name": "AI Scenario Cards",
+     "desc": "/mod/ai-scenario-cards"
+    },
+    {
+     "name": "Is this a good job for an LLM?",
+     "desc": "/mod/llm-job"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "/mod/davinci"
+    },
+    {
+     "name": "Worksheet 1.6 — Using AI Well",
+     "desc": "/mod/ws-6"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:08",
+     "title": "Recap — where we've been",
+     "mode": "Group",
+     "note": "Weeks 4–5 DaVinci use · Core"
+    },
+    {
+     "time": "0:08–0:22",
+     "title": "Using AI well: the AI-check + helper-vs-doer (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:22–0:40",
+     "title": "Human vs AI",
+     "mode": "Breakouts",
+     "note": "Scenario cards · ~4 min discuss · Core"
+    },
+    {
+     "time": "0:40–1:02",
+     "title": "Backpack / Cable car / Guide",
+     "mode": "Breakouts",
+     "note": "Zoom whiteboard · ~5 min discuss · Core"
+    },
+    {
+     "time": "1:02–1:22",
+     "title": "My AI-check + rule",
+     "mode": "Individual",
+     "note": "Worksheet 1.6 · ~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as a quick pre-work re-read and trim the mini-lesson to the two AI-check questions. Keep the Human-vs-AI and Backpack/Cable-car/Guide sorts and the AI-check + rule as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — where we've been (0:00–0:08) · Core",
+     "purpose": "reconnect to the DaVinci use so far, so today's AI-check lands on real experience.",
+     "teach": [
+      "By Week 6 learners have already USED DaVinci in two different ways, and today pulls those experiences together into a rule. Week 4: they built their first prototype (v0) in the Studio and met the quick AI-help check (does it work? do I understand it? simpler way?). Week 5: they made a claim with reasons and could ask DaVinci for one fair other view — but had to decide for themselves whether it was fair.",
+      "The recap's job is to surface a real moment: ask each learner to recall one time DaVinci genuinely helped and one time they had to overrule it or do the thinking themselves. Those memories are the raw material for today's two-question AI-check and personal AI rule — the lesson is far more concrete when it's built on what they've actually lived, not on hypotheticals."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Recall one time DaVinci helped you (Week 4 or 5) and one time you had to think for yourself.",
+      "Share one of the two in chat, in a line."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who quickly recall clear examples can start sorting them — was that a good use of AI or a risky one? — a running start on today's sort. Or let them help a peer remember a DaVinci moment.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Using AI well: the AI-check + helper-vs-doer (mini-lesson) (0:08–0:22) · Core",
+     "purpose": "teach the week's core idea before any sort — the two-question AI-check and the helper-vs-doer / backpack-cable-car-guide way of seeing AI use.",
+     "teach": [
+      "This is the week the AI-check is introduced — the single most important idea in the whole course for how learners use AI, so teach it clearly and name it. The AI-check is TWO questions, asked BEFORE using AI: (1) Why am I using AI here? and (2) Am I still the thinker? If a learner can answer both honestly and still feels good about it, the use is fine. These two questions are reused on every build week from here on, so they're worth over-teaching today.",
+      "Helper vs doer — the frame underneath the check: AI is great as a HELPER (it carries your ideas, suggests, explains) and a problem as a DOER (it does the thinking that was supposed to be yours). The whole point of the course is that YOU stay the thinker; AI helps you think, it doesn't think for you.",
+      "Three pictures make this concrete — backpack, cable car, guide. A BACKPACK carries your stuff while YOU walk and choose the path (good — AI holds your ideas). A CABLE CAR carries YOU — you just sit there and it does everything (risky — AI did your thinking). A GUIDE walks beside you, points things out, but you still make the decisions and do the climbing (good — AI alongside your thinking). Show all three; learners sort real uses against them next.",
+      "Why it matters: without a rule, learners drift toward the cable car — it's easy and it feels productive. Naming the check and the three pictures gives them a quick gut-test they can actually use mid-task, especially in the build weeks ahead where DaVinci can write code.",
+      "Common mix-up: learners hear this as ‘AI is bad, don't use it.' That's the wrong lesson. Be explicit — backpack and guide uses are GOOD and encouraged; only the cable car (letting it do your thinking) is the problem. The skill is telling them apart, not avoiding AI."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Learn the two-question AI-check: Why am I using AI here? Am I still the thinker?",
+      "See the three pictures — backpack (good), cable car (risky), guide (good).",
+      "Say in your own words the difference between AI helping you think and AI doing your thinking."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who grasp the check fast can write their own one-line test for ‘am I still the thinker?', or find a borderline use that's hard to call backpack-or-cable-car and explain why it's tricky.",
+     "pitfall": "teaching this as ‘AI is bad' — the goal is judgement, not avoidance. Make sure learners leave knowing backpack and guide uses are encouraged.",
+     "links": [
+      [
+       "Reference: ",
+       "Is this a good job for an LLM?",
+       "/mod/llm-job",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Human vs AI (0:22–0:40) · Core",
+     "purpose": "compare what AI and people are good at.",
+     "teach": [
+      "This sort makes the helper-vs-doer idea concrete. Using the Scenario Cards, learners decide what AI genuinely does well (summarising, drafting, suggesting options) and what only a person can do (decide what matters, judge what's fair, own a choice). The aim is a realistic picture of AI — neither ‘it can do anything' nor ‘it's useless'.",
+      "The predictable error is going to one extreme. Some learners will say AI can do everything; others, nothing. Coach both toward the middle with examples: ‘it can draft a poem, but it can't decide which poem matters to YOU.' Each learner should leave with at least one real AI strength and one real human-only strength written down."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Use the Scenario Cards: what does AI do well, and what can only a person do?",
+      "Write one of each."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Collect two or three ‘only a person can do this' answers across teams. Highlight the ones about judgement, fairness, and deciding what matters — those are exactly where ‘you stay the thinker' lives, and they set up the Backpack/Cable-car/Guide sort.",
+     "stretch": "Learners who sort easily can find a tricky case that's BOTH — something AI helps with but a person must finish — and explain where the hand-off should happen.",
+     "pitfall": "",
+     "links": [
+      [
+       "Open: ",
+       "AI Scenario Cards",
+       "/mod/ai-scenario-cards",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Backpack / Cable car / Guide (0:40–1:02) · Core",
+     "purpose": "sort good vs risky AI use.",
+     "teach": [
+      "Now learners apply the three pictures to real uses on the shared whiteboard: Backpack (carries your ideas ✓), Cable car (does it all ✗), Guide (walks alongside ✓). The important move is that they then name one ‘cable car' risk in their OWN project — making it personal, not abstract.",
+      "The classic trap is labelling all AI use as ‘cable car' / bad. Keep pulling them back to the good uses too: asking DaVinci to explain a block you then understand is a guide; having it hold a list of your own ideas is a backpack. If a team calls everything risky, ask them for one genuinely GOOD use to balance it."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "On the whiteboard, sort uses: Backpack (carries your ideas ✓), Cable car (does it all ✗), Guide (walks alongside ✓).",
+      "Name one ‘cable car’ risk in your own project."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Share one clear example of each picture, and one real ‘cable car risk' a learner spotted in their own project. Naming a personal risk out loud is what makes the AI rule (next) genuine rather than generic.",
+     "stretch": "Experts can take one ‘cable car' use and redesign it into a ‘guide' use — same tool, but reworked so the learner stays the thinker. That redesign is the real skill.",
+     "pitfall": "calling all AI use bad — point out the good ‘guide’ uses too.",
+     "links": [
+      [
+       "Open: ",
+       "Is this a good job for an LLM?",
+       "/mod/llm-job",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · My AI-check + rule (1:02–1:22) · Core",
+     "purpose": "make a simple personal rule from the AI-check.",
+     "teach": [
+      "This is where the lesson becomes a tool learners carry forward. They run the two-question AI-check on a real task, then write ONE simple AI rule for their own project — the rule that will govern their DaVinci use in the build weeks (7–10). The best rules are specific and personal: ‘I'll ask DaVinci to explain code, but I'll type my own reasons myself.'",
+      "Watch for rules that are too vague to use (‘use AI well') or that just ban AI. Coach toward a rule they could actually check themselves against mid-build — one that names when AI helps AND where they stay the thinker. Keep DaVinci's own role here light: it can reflect on where it's a good helper, but the rule is the learner's."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Before using AI, ask: ‘Why am I using AI here?’ and ‘Am I still the thinker?’",
+      "Write one simple AI rule on Worksheet 1.6."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. A few learners read their one AI rule aloud. Pick two that are specific and checkable and say why they'll work in the build weeks — then hand into the journal. These rules come back into play in Week 7, so flag any that are too vague to use.",
+     "stretch": "Learners with a solid rule can write a second rule for a different situation (e.g. one for writing, one for coding), or test their rule against a tricky case and refine the wording.",
+     "pitfall": "",
+     "links": [
+      [
+       "On ",
+       "Worksheet 1.6",
+       "/mod/ws-6",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 7,
+   "title": "Build the Case — Reasons into the Prototype",
+   "type": "Build",
+   "lead_competency": "C6 Investigation · C3 Evidence",
+   "level_band": "L2→L3",
+   "driving_question": "How do I make my reasoning visible in what I build?",
+   "about": "Making reasoning visible in a build deepens understanding of the argument.",
+   "seeds": "Prototype v1 — the case is now in the tool.",
+   "build_bit": "Build Bit 2 — present claim + reasons (v1).",
+   "artifact": "Prototype v1 (claim + reasons)",
+   "outcomes": [
+    "Coding (C6): add steps that reveal your reasons and examples.",
+    "Skill (C3): show your reasons honestly in the tool.",
+    "Integration (C7): check any AI-generated code."
+   ],
+   "setup": [
+    "Open each team’s Studio v0; enable build-with-AI with an AI-check note.",
+    "Place Worksheet 1.7 as a Moodle copy."
+   ],
+   "prework": [
+    "Re-open your prototype v0 and your claim + reasons",
+    "/mod/studio-curiosity-case"
+   ],
+   "materials": [
+    {
+     "name": "DaVinci Studio project (v0)",
+     "desc": "/mod/studio-curiosity-case"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "/mod/davinci"
+    },
+    {
+     "name": "My AI rule (Week 6)",
+     "desc": "/mod/ws-6"
+    },
+    {
+     "name": "Worksheet 1.7 — Build Bit 2 Plan",
+     "desc": "/mod/ws-7"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:08",
+     "title": "Recap — where we've been",
+     "mode": "Group",
+     "note": "Weeks 4–6 prototype + claim + reasons + AI rule · Core"
+    },
+    {
+     "time": "0:08–0:16",
+     "title": "Mission: show your reasons one at a time (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · AI-disclosure · Core"
+    },
+    {
+     "time": "0:16–0:50",
+     "title": "BUILD BIT 2",
+     "mode": "Sandbox",
+     "note": "Claim + reasons · ~4 min discuss · Core"
+    },
+    {
+     "time": "0:50–1:05",
+     "title": "Self-directed build",
+     "mode": "Individual",
+     "note": "· Flex"
+    },
+    {
+     "time": "1:05–1:20",
+     "title": "AI-check + fix one thing",
+     "mode": "Individual",
+     "note": "Worksheet 1.7 · ~4 min discuss · Core"
+    },
+    {
+     "time": "1:20–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as a quick pre-work re-open and trim the self-directed build. Keep the mini-lesson's reason-reveal plan, the Build Bit, and the AI-check fix as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — where we've been (0:00–0:08) · Core",
+     "purpose": "reconnect this build to the thinking and the rule it rests on, so learners arrive ready.",
+     "teach": [
+      "By Week 7 each learner has three things today's build pulls together — surface them, don't re-teach. Week 4: they built prototype v0 in the Studio (a click that shows their driving question). Week 5: they made a claim with two reasons they can check (and considered one fair other view). Week 6: they wrote their own AI rule from the two-question AI-check.",
+      "Today is a BUILD week: learners extend v0 into v1 by putting their claim and reasons INTO the prototype. The recap's job is to get both their claim + reasons (Week 5) AND their AI rule (Week 6) back in front of them, because today uses both — the reasons are what they'll build, and the AI rule governs any code they get from DaVinci. If a learner can't find their claim and reasons, send them to Worksheet 1.5 before they build."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Re-open your prototype v0, your claim + reasons (Week 5), and your AI rule (Week 6).",
+      "In one line, say your claim and one reason you'll show today."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who clearly remember their claim and reasons can sketch the order they want to reveal them in, or help a peer re-find their claim and reasons from Week 5. Don't hold them at the recap.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Mission: show your reasons one at a time (mini-lesson) (0:08–0:16) · Core",
+     "purpose": "orient learners to today's build goal before they build — how to reveal reasons one at a time, and the AI-check note for any AI code.",
+     "teach": [
+      "Today's build goal, named small and clearly: make your prototype show your reasons ONE AT A TIME, then show how they back your claim. ‘One at a time' is the key idea — a viewer who sees all the reasons at once can't follow the thinking; revealing them step by step (a click, a tap, a next button) makes the reasoning easy to follow. This is what turns a prototype that describes a topic into one that makes a case.",
+      "How to do it simply: each reason is one step the viewer moves through, then the claim comes at the end (or is shown throughout, with reasons stacking up under it). In block mode that's a few ‘show' blocks triggered in order; in text mode, a few beginner lines. Keep it to the two reasons they already have from Week 5 — this is about SHOWING their thinking, not inventing new content.",
+      "Why ‘one at a time' matters: it mirrors how a good argument works — you don't dump everything at once, you build it. Learners who get this produce prototypes a stranger can actually follow, which is exactly what the later weeks test.",
+      "The AI-check note for any AI code: build-with-AI is allowed today — DaVinci can suggest how to reveal things in order — but every AI-suggested block needs a quick AI-check note using the rule from Week 6: why am I using AI here, and am I still the thinker? If a learner can't explain a block, they don't keep it. This is the first build week where they apply the AI-check they wrote last week, so point back to it explicitly.",
+      "Common mix-up: learners think they need NEW reasons or more content. Reset that — they already have their reasons from Week 5; today's job is making those reasons visible in the build, one step at a time. Keep reasons honest: show what they actually think, not a dressed-up version."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Hear today's goal: show your reasons one at a time, then how they back your claim.",
+      "Plan the order you'll reveal your reasons in.",
+      "Remember the AI-check note (why AI? still the thinker?) for any code DaVinci suggests."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who already see how to reveal reasons in order can plan a version where the viewer TAPS each reason to see why it backs the claim, or where the claim appears last after the reasons stack up — richer reveals, same honest reasons.",
+     "pitfall": "treating this as ‘add more content' — the reasons already exist from Week 5; today is about showing them one at a time. Name the small goal before learners open the Studio.",
+     "links": [
+      [
+       "Students use: ",
+       "DaVinci",
+       "/mod/davinci",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Build Bit 2 (0:16–0:50) · Core",
+     "purpose": "show your claim and reasons in the prototype, one reason at a time.",
+     "teach": [
+      "This is the heart of the lesson: learners build their reasons into v1. The task is concrete — add each reason as its own step the viewer moves through, then show how the reasons back the claim. Keep them on their TWO reasons from Week 5; the skill is revealing them clearly, not adding more.",
+      "The predictable problems are two. First, dumping everything on one screen — push them back to ‘one at a time', because a viewer can't follow a wall of text. Second, copying AI code they can't explain — this is a build-with-AI week, so DaVinci can help, but every AI block needs the AI-check note (why AI? still the thinker?) from their Week-6 rule. If they can't explain a block, they rework it or drop it.",
+      "Keep reasons honest. The temptation in a build is to make a reason sound stronger than it is; coach ‘show what you actually think and can check', tying back to the Week-3 fact/opinion work — a reason that rests on a checkable fact is the strong kind."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Add your reasons and examples one at a time, then show why they back your claim.",
+      "Keep your reasons honest and checkable."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Invite 2–3 learners to screen-share their reveal — watch one reason appear, then the next. Point out how ‘one at a time' makes the reasoning easy to follow, and ask one builder to explain an AI block they kept. This models both the build goal and the AI-check before the honest self-check next.",
+     "stretch": "Learners who finish the basic reveal can let the viewer TAP each reason to see why it backs the claim, or add the fair other view from Week 5 as an extra step — depth in how the case is shown, not more reasons.",
+     "pitfall": "copying AI code without understanding — require the AI-check note.",
+     "links": [
+      [
+       "Students use: ",
+       "DaVinci",
+       "/mod/davinci",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · AI-check + fix one thing (1:05–1:20) · Core",
+     "purpose": "evaluate the build honestly with the AI-check.",
+     "teach": [
+      "This closes the build with judgement. Learners run two checks on what they made: does the tool show my reasons HONESTLY (not dressed up)? and the AI-check on any code — why did I use AI here, and am I still the thinker? Then they fix ONE thing. The point is honest self-review, not polishing.",
+      "Watch for two slips. First, a learner whose build quietly overstates a reason — coach back to ‘show what you actually think and can check.' Second, a kept AI block they can't explain — have them get DaVinci to explain it plainly or swap it for something they understand, then note it on Worksheet 1.7. Keep it light and real; this is the Week-6 AI rule in action, not a formal audit."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Check: does the tool show your reasons honestly? understood? simpler?",
+      "Improve one thing."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. A few learners share the one thing they fixed and why. Highlight a case where someone made a reason MORE honest, or swapped an AI block they couldn't explain for one they could — that's honest reasoning and ‘you stay the thinker' together, and it carries straight into the journal.",
+     "stretch": "Learners confident with the checks can make one reason clearer or simpler for a viewer who knows nothing about their topic, then say exactly what they changed and why it's easier to follow.",
+     "pitfall": "",
+     "links": [
+      [
+       "On ",
+       "Worksheet 1.7",
+       "/mod/ws-7",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 8,
+   "title": "Building a Strong Claim",
+   "type": "Learn",
+   "lead_competency": "C3 Evidence · C4 Reasoning",
+   "level_band": "L2→L3",
+   "driving_question": "How does a strong claim turn curiosity into something I can build from?",
+   "about": "A clear, doable claim makes the back-half build focused and achievable — kept to two simple checks (specific? can you back it up?) rather than a four-quality rubric.",
+   "seeds": "The final claim + reasons plan drive Build Weeks 9–10.",
+   "build_bit": null,
+   "artifact": "Final claim + reasons plan",
+   "outcomes": [
+    "Knowledge: a strong claim is specific and you can back it up.",
+    "Skill (C3/C4): check and sharpen a claim against the two checks.",
+    "Integration: plan the reasons &amp; examples the claim needs."
+   ],
+   "setup": [
+    "Open the Prototype Pathways overview and a student exemplar in Moodle.",
+    "Place Worksheet 1.8 as a Moodle copy."
+   ],
+   "prework": [
+    "Warm-up: spot the vague claim",
+    "/mod/claim-warmup"
+   ],
+   "materials": [
+    {
+     "name": "Prototype Pathways overview",
+     "desc": "/mod/prototype-pathways"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "/mod/davinci"
+    },
+    {
+     "name": "Worksheet 1.8 — My Strong Claim",
+     "desc": "/mod/ws-8"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — where we've been",
+     "mode": "Group",
+     "note": "Weeks 3–7 claim + reasons · Core"
+    },
+    {
+     "time": "0:10–0:24",
+     "title": "The two checks for a strong claim (mini-lesson)",
+     "mode": "Group",
+     "note": "Specific? Back it up? · Concept intro · Core"
+    },
+    {
+     "time": "0:24–0:54",
+     "title": "Check & sharpen my claim (write + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 1.8 · ~6 min discuss · Core"
+    },
+    {
+     "time": "0:54–1:22",
+     "title": "Lock pathway + plan (write + share)",
+     "mode": "Individual → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as a quick pre-work re-read and trim the two-checks mini-lesson to one worked example. Keep check-&-sharpen and the pathway lock as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — where we've been (0:00–0:10) · Core",
+     "purpose": "reconnect this lesson to the claim and reasons built so far, so learners arrive ready.",
+     "teach": [
+      "By Week 8 each learner already has a working claim and reasons from earlier lessons — today sharpens them into a final, strong claim, so surface the prior work rather than re-teaching it.",
+      "Week 3: they learned to tell a FACT (something you can check) from an OPINION. Week 5: they made a claim with two reasons and considered one fair other view. Week 7: they built those reasons INTO their prototype (v1), showing them one at a time. So each learner arrives with a claim that already exists and reasons they've already shown — today is about making that claim as strong as it can be before the two build weeks.",
+      "The recap's job is to get the learner's Week-5 claim + reasons back in front of them, because that's exactly what they'll run through the two checks next. If a learner has lost their claim, point them to their Week-5 Worksheet 1.5 before moving on."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Re-open your claim + two reasons (Week 5) and your prototype v1 (Week 7).",
+      "In one line, say your claim and whether you already think it's specific."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who clearly remember their claim and reasons don't need the full recap — let them start running their claim through the two checks early, or help a peer re-find their claim from Week 5. Don't hold them at the recap.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · The two checks for a strong claim (mini-lesson) (0:10–0:24) · Core",
+     "purpose": "teach the concept before the worksheet — the two checks that make a claim strong.",
+     "teach": [
+      "This is a sharpening lesson, not a new-content lesson. Learners already have a claim; today you teach them the TWO checks that tell a strong claim from a weak one — and that's all they need. Resist turning this into a four-quality rubric; two checks is the cornerstone ceiling here.",
+      "Check 1 — is it SPECIFIC? A strong claim is focused and clear, not vague. ‘Phones are bad' is vague; ‘using a phone in the hour before bed makes it harder to fall asleep' is specific. The quickest test: could two people argue about exactly this, or is it so broad it means nothing?",
+      "Check 2 — can you BACK IT UP? A strong claim is one you can support with reasons or examples you can actually find or check (tie back to Week 3 — the best reasons rest on a fact, not just an opinion). If a learner can't name a single reason or example, the claim is too big or too fuzzy to build from.",
+      "Why it matters: the next two weeks are build weeks. A specific, backable claim gives the build a clear job; a vague one leaves the learner building a prototype about a topic with nothing to show. Sharpening now saves a wobbly build later.",
+      "What trips learners up: they confuse ‘more words' with ‘more specific', and they confuse a reason with a repeat (‘it's bad because it's bad'). Coach ‘narrow it down' for the first, and ‘but what could you actually check?' for the second. Keep the language light — ‘specific' and ‘back it up', not ‘thesis' or ‘evidence base'."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Watch an exemplar claim run through both checks — is it specific? can it be backed up?",
+      "As a group, turn one vague claim into a specific, backable one."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who already see what makes a claim strong can take a claim that passes both checks and make it sharper still — narrowing it so the reasons get even easier to find — or spot why a ‘sounds-strong' claim is actually unbackable. Invite them to be the challenger in the group rewrite.",
+     "pitfall": "turning this into a long rubric — keep it to the two checks (specific? can you back it up?) and teach them with examples before the worksheet.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 1.8",
+       "/mod/ws-8",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Check & sharpen my claim (0:24–0:54) · Core",
+     "purpose": "improve your own claim against the two checks.",
+     "teach": [
+      "This is where learners apply the two checks to their OWN claim — the heart of the lesson. Expect two problems and coach each with one question: (1) a vague claim — ask ‘can you narrow it to one specific thing someone could argue with?'; (2) a claim they can't support — ask ‘what's one reason or example you could actually find?' If they can't answer, the claim is still too big.",
+      "You're not after a perfect claim, just a specific one with two reasons or examples the learner can realistically find in the weeks left. ‘Sharper and backable' is the bar. Many learners will only need to tweak the Week-5 claim, not rewrite it — reassure them that's success, not laziness."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Run your claim through both checks; rewrite it to be sharper if needed.",
+      "List two reasons or examples you can actually find."
+     ],
+     "lookfors": "",
+     "debrief": "≈6 min. Invite 2–3 learners to read their before-and-after claim aloud (or drop it in chat). Run the two checks with the group on one of them — is it specific now? can it be backed up? Celebrate one vague→specific fix out loud; a real class example makes the checks concrete for strugglers before the pathway lock.",
+     "stretch": "If a learner nails a specific, backable claim fast, push depth not length: ask for a reason AND a separate example (two different kinds), and have them mark which one rests on a checkable fact. Avoid just ‘write more reasons'.",
+     "pitfall": "a vague claim you can't back up — push ‘be specific’ and ‘can you find a reason?’",
+     "links": [
+      [
+       "On ",
+       "Worksheet 1.8",
+       "/mod/ws-8",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Lock pathway + plan (0:54–1:22) · Core",
+     "purpose": "commit to a finishable format and plan the reasons you still need.",
+     "teach": [
+      "Now the sharpened claim turns into a plan for the build weeks. Learners pick a prototype pathway (from the Pathways overview) and write which reasons or examples they still need to gather or show. The key coaching move is realism: a clear small build beats an ambitious broken one, and there are only two build weeks left.",
+      "Watch for two slips: over-scoping (a learner picks a huge format they can't finish — steer to something simpler and done), and a plan with no reasons named (ask ‘what will you actually show to back your claim?'). DaVinci can stress-test the claim against the two checks, but the sharpening stays the learner's — don't let them paste its rewrite."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Choose a prototype pathway; write what reasons/examples you still need.",
+      "Check it's realistic for the remaining weeks."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few learners name their chosen pathway and one reason they still need to find. Flag any plan that looks over-scoped for two weeks and help trim it on the spot — then hand straight into the journal. Naming the gap out loud is what makes next week's build start fast.",
+     "stretch": "Experts can plan an extra ‘another point of view' screen or a short ‘what would change my mind' note for their build — richer, without widening scope. Have them say why it still finishes in two weeks.",
+     "pitfall": "over-scoping — a clear small build beats an ambitious broken one.",
+     "links": [
+      [
+       "Open: ",
+       "Prototype Pathways overview",
+       "/mod/prototype-pathways",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 9,
+   "title": "Build Week 1 — Build Out the Curiosity Case",
+   "type": "Build",
+   "lead_competency": "C6 Investigation & Problem Solving",
+   "level_band": "L2→L3",
+   "driving_question": "How can I transform my learning into a prototype that communicates an idea?",
+   "about": "A clear flow is what turns a build into communication.",
+   "seeds": "Prototype v2 — ready to refine next week.",
+   "build_bit": "Build Bit 3 — build out the coded Curiosity Case (v2).",
+   "artifact": "Prototype v2",
+   "outcomes": [
+    "Coding (C6): build a clear question → reasons → claim flow.",
+    "Integration: use your claim + reasons as the blueprint."
+   ],
+   "setup": [
+    "Open the Prototype Pathways Menu and each team’s Studio v1.",
+    "Place Worksheet 1.9 as a Moodle copy."
+   ],
+   "prework": [
+    "Browse the Prototype gallery",
+    "/mod/prototype-menu"
+   ],
+   "materials": [
+    {
+     "name": "Prototype Pathways Menu + sample cards",
+     "desc": "/mod/prototype-menu"
+    },
+    {
+     "name": "DaVinci Studio project (v1)",
+     "desc": "/mod/studio-curiosity-case"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "/mod/davinci"
+    },
+    {
+     "name": "Worksheet 1.9 — My Prototype Flow",
+     "desc": "/mod/ws-9"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — where we've been",
+     "mode": "Group",
+     "note": "Weeks 7–8 prototype + final claim · Core"
+    },
+    {
+     "time": "0:10–0:24",
+     "title": "Plan a clear flow + pick a finishable format (mini-lesson)",
+     "mode": "Group",
+     "note": "Question → reasons → claim · Concept intro · Core"
+    },
+    {
+     "time": "0:24–0:40",
+     "title": "Confirm format & scope (sketch + share)",
+     "mode": "Individual → Group",
+     "note": "Worksheet 1.9 · ~4 min discuss · Core"
+    },
+    {
+     "time": "0:40–1:22",
+     "title": "BUILD BIT 3 — build out v2",
+     "mode": "Sandbox",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as a quick pre-work re-open and move the gallery browse to pre-work. Keep the flow mini-lesson, the scope check, and the Build Bit as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — where we've been (0:00–0:10) · Core",
+     "purpose": "reconnect this build to the prototype and the final claim it rests on, so learners arrive ready.",
+     "teach": [
+      "By Week 9 each learner has two things today's build pulls together — surface them, don't re-teach. Week 7: they built prototype v1, putting their reasons into the tool one at a time. Week 8: they sharpened their claim with the two checks (specific? can you back it up?) and locked a prototype pathway.",
+      "Today is the first of two build weeks: learners build out v1 into v2 so the whole case — question, reasons, claim — comes across clearly to a viewer. The recap's job is to get both their final claim (Week 8) AND their chosen pathway back in front of them, because today's flow is built from exactly those. If a learner can't find their claim or pathway, send them to their Week-8 Worksheet 1.8 before they build."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Re-open your prototype v1 (Week 7), your final claim (Week 8), and the pathway you locked.",
+      "In one line, say your claim and the format you're building in."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who clearly remember their claim and pathway can sketch the order of their screens early, or help a peer re-find their locked pathway. Don't hold them at the recap.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Plan a clear flow + pick a finishable format (mini-lesson) (0:10–0:24) · Core",
+     "purpose": "orient learners before they build — what a clear flow is, and how to pick a format they can finish.",
+     "teach": [
+      "Today's build is about COMMUNICATION, so teach the idea before anyone opens the Studio. A ‘flow' is simply the order a viewer moves through your project. A clear flow for a Curiosity Case is: question → reasons → claim. The viewer meets the question first, then the reasons one at a time (the Week-7 move), then lands on the claim. That order is what turns a pile of screens into a case a stranger can follow.",
+      "How to plan it simply: sketch the screens in order on paper or Worksheet 1.9 BEFORE building — one screen per step. Planning the flow first is what keeps the build from wandering. A good test for any flow: would a stranger who knows nothing about your topic follow it from start to finish?",
+      "Picking a finishable format is the other half. There are only two build weeks, so the format has to be something the learner can actually finish — a clear small build beats an ambitious broken one. The Pathways Menu shows options; coach learners to pick for ‘can I finish this?', not ‘what looks most impressive?'",
+      "What trips learners up: starting to build before they've planned the order (they end up with screens in no sensible sequence), and over-scoping (picking a format so big it never gets done). Head both off here — plan the flow, pick small, then build."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Learn the flow a viewer should move through: question → reasons → claim.",
+      "See how to pick a format you can actually finish in two weeks.",
+      "Hear the test for any flow: would a stranger follow it start to finish?"
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who already see the flow can plan where an extra ‘another point of view' screen or a ‘what would change my mind' note would fit — without breaking the question → reasons → claim spine or widening scope.",
+     "pitfall": "building before planning — sketch the flow and pick a finishable format first, or the build wanders.",
+     "links": [
+      [
+       "Open: ",
+       "Prototype Pathways Menu",
+       "/mod/prototype-menu",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Confirm format & scope (0:24–0:40) · Core",
+     "purpose": "pick a finishable format and sketch your own flow.",
+     "teach": [
+      "Here learners commit to their own format and sketch their own flow before building. The task is concrete: choose a format from the Pathways Menu they can finish, then sketch the screens in order — question → reasons → claim. This is the blueprint they'll build from next.",
+      "The predictable problem is over-scoping — a learner picks something far too big for two weeks. Coach to the smallest version that still communicates the whole case. The second slip is a sketch that's just a topic, not a flow; push ‘what does the viewer see first, next, last?' Every learner should leave this activity with an ordered screen sketch on Worksheet 1.9."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Choose a format you can finish in two weeks.",
+      "Sketch the screens: question → reasons → claim."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. A few learners show their screen sketch — question, then reasons, then claim. Ask the group of one sketch: would a stranger follow this? Flag any format that looks over-scoped for two weeks and help trim it before the build starts.",
+     "stretch": "Learners confident with the basic flow can add an ‘another point of view' screen and a ‘what would change my mind' note to their sketch — depth in how the case is shown, without widening scope.",
+     "pitfall": "over-scoping — a clear small build beats an ambitious broken one.",
+     "links": [
+      [
+       "Open: ",
+       "Prototype Pathways Menu",
+       "/mod/prototype-menu",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Build Bit 3 (0:40–1:22) · Core",
+     "purpose": "build out the question → reasons → claim flow.",
+     "teach": [
+      "This is the heart of the week: learners build their sketched flow into v2. The task is to make the viewer move through question → reasons → claim, using their claim + reasons as the blueprint. Keep them building from the plan they just made, not inventing new content.",
+      "The predictable problems are two. First, drifting from the planned order — keep pulling them back to ‘question, then reasons one at a time, then claim'. Second, copying AI code they can't explain — build-with-AI is allowed, so DaVinci can suggest a simple flow, but coach the flow, not the code, and keep the learner building. Ask often: would a stranger follow this flow? A working end-to-end v2 is the goal, even if rough."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Build the question → reasons → claim flow.",
+      "Use your claim + reasons as the blueprint."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Invite 2–3 learners to screen-share their v2 flow end to end — question, reasons, claim. Point out one build where a stranger really could follow it, and ask the group what made it clear. This sets the bar for next week's refine-and-self-assess before the journal.",
+     "stretch": "Learners who finish a working flow can add their extra ‘another point of view' screen, or make one transition clearer so the viewer never gets lost — depth in communication, not more content.",
+     "pitfall": "building past what you can finish — a clear, complete v2 beats a half-built bigger one.",
+     "links": [
+      [
+       "Students use: ",
+       "DaVinci",
+       "/mod/davinci",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 10,
+   "title": "Build Week — Refine & Self-Assess",
+   "type": "Build/Evaluate",
+   "lead_competency": "C6 Investigation · C7 Metacognition",
+   "level_band": "L3",
+   "driving_question": "How do I refine and communicate my idea clearly?",
+   "about": "Self-assessment against a rubric is where quality jumps.",
+   "seeds": "Near-final prototype + the reflection card for Week 12.",
+   "build_bit": "Build Bit 4 — refine to near-final (v3) + reflection card.",
+   "artifact": "Near-final prototype + reflection card",
+   "outcomes": [
+    "Skill (C6): refine the build against a rubric.",
+    "Integration (C7): judge the tool’s output and improve it.",
+    "Prepare a reflection card for the showcase."
+   ],
+   "setup": [
+    "Open the Prototype Presentation Rubric and the Reflection Card template.",
+    "Place Worksheet 1.10 as a Moodle copy."
+   ],
+   "prework": [
+    "Self-rate your prototype on the rubric",
+    "/mod/prototype-rubric"
+   ],
+   "materials": [
+    {
+     "name": "Prototype Presentation Rubric",
+     "desc": "/mod/prototype-rubric"
+    },
+    {
+     "name": "Reflection Card template",
+     "desc": "/mod/reflection-card"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "/mod/davinci"
+    },
+    {
+     "name": "Worksheet 1.10 — Refine & Reflect",
+     "desc": "/mod/ws-10"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — where we've been",
+     "mode": "Group",
+     "note": "Week 9 prototype v2 · Core"
+    },
+    {
+     "time": "0:10–0:24",
+     "title": "Use the rubric: self-rate + fix the weakest first (mini-lesson)",
+     "mode": "Group",
+     "note": "Reflection card prep · Concept intro · Core"
+    },
+    {
+     "time": "0:24–1:04",
+     "title": "BUILD BIT 4 — build & refine",
+     "mode": "Sandbox+breakouts",
+     "note": "Live feedback · ~4 min discuss · Core"
+    },
+    {
+     "time": "1:04–1:22",
+     "title": "AI-check + reflection card",
+     "mode": "Individual",
+     "note": "Worksheet 1.10 · ~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap and the rubric self-rate as pre-work. Keep the rubric mini-lesson short; keep the refine Build Bit, the AI-check, and the reflection card as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — where we've been (0:00–0:10) · Core",
+     "purpose": "reconnect this refine week to the prototype it builds on, so learners arrive ready.",
+     "teach": [
+      "By Week 10 each learner has a working prototype v2 from last week — a full question → reasons → claim flow — plus the AI rule they wrote in Week 6. Today is the second build week: they refine v2 toward a near-final version and start the reflection card for the Week-12 showcase. Surface the v2, don't re-teach it.",
+      "The recap's job is to get each learner's v2 open and running again, and to remind them of their AI rule (Week 6), because today they'll run both the rubric and the AI-check on what they built. If a learner's v2 is broken or missing, help them re-open the last working version before they start refining."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Re-open your prototype v2 (Week 9) and run it once, end to end.",
+      "In one line, say the one part you already suspect is weakest."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners whose v2 is solid and who already know their weak spot can start self-rating on the rubric early, or help a peer re-open a working version. Don't hold them at the recap.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Use the rubric: self-rate + fix the weakest first (mini-lesson) (0:10–0:24) · Core",
+     "purpose": "teach the concept before refining — how to self-rate on the rubric, fix the weakest area first, and prep the reflection card.",
+     "teach": [
+      "Today's quality jump comes from judging your own work honestly, so teach the move before anyone refines. A rubric is just the quality guide the prototype is measured against — clarity, reasoning, communication. Self-rating means reading each row and honestly marking where your build sits right now.",
+      "The key coaching idea is: fix the WEAKEST area first. Learners' instinct is to polish what's already good (it feels nice), but the biggest improvement always comes from lifting the lowest-scoring part. Name this out loud — ‘find your lowest row, and that's where you work today.'",
+      "Prepping the reflection card: the card is a small set of talking points for the Week-12 showcase — a one-sentence claim and the strongest part of their Case. Starting it now, while the build is fresh, makes the showcase far easier. It's not a script to read; it's a few notes to speak from.",
+      "What trips learners up: rating themselves too high to avoid looking weak (reassure them a low row is a to-do, not a failure), and polishing the strong parts. Keep the language light — ‘self-rate', ‘weakest area', ‘talking points', not ‘assessment criteria'."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Learn to self-rate your prototype on the rubric, row by row.",
+      "Hear the rule: fix the WEAKEST area first, not the parts already strong.",
+      "See what a reflection card is — a few talking points for the showcase."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who self-rate quickly can justify each rating in a word (why Developing, not Met?) and predict which fix would move the most rows — sharper metacognition, not more fixing.",
+     "pitfall": "rating everything ‘Met' to feel safe — a low row is just a to-do, and honesty is what makes the refine work.",
+     "links": [
+      [
+       "Open: ",
+       "Prototype Presentation Rubric",
+       "/mod/prototype-rubric",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Build Bit 4 — build & refine (0:24–1:04) · Core",
+     "purpose": "improve the weakest part against the rubric.",
+     "teach": [
+      "This is the heart of the week: learners refine v2 by lifting their lowest rubric area. The task is concrete — pick the weakest row, improve that one thing, and get live peer feedback via screen-share as they go. Keep them on the weakest area, not a general tidy-up.",
+      "The predictable problems are two. First, polishing what's already strong — redirect to the lowest row every time. Second, copying AI code they can't explain — DaVinci can help find an unclear spot, but it's Hints only and every AI block needs a quick AI-check note (why AI? still the thinker?) from their Week-6 rule. Ask often: would a stranger get your claim? That's the real test of a refine."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Pick the lowest rubric area and improve it.",
+      "Get live peer feedback via screen-share."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Invite 2–3 learners to share the weakest area they picked and the one change they made. Highlight a case where a learner lifted a genuinely weak part rather than polishing a strong one — that's the whole skill. Point out one place a peer's feedback made the fix sharper before the AI-check.",
+     "stretch": "Learners confident with the fix can redesign the weakest screen entirely rather than patch it, then say exactly why the new version reads clearer to a stranger.",
+     "pitfall": "polishing what’s already strong — fix the weakest area first.",
+     "links": [
+      [
+       "Students use: ",
+       "DaVinci",
+       "/mod/davinci",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · AI-check + reflection card (1:04–1:30) · Core",
+     "purpose": "judge the tool honestly and prepare to present.",
+     "teach": [
+      "This closes the build with judgement and sets up the showcase. Learners run the AI-check on their build — where could the tool mislead or confuse a viewer? — fix one such spot, then write their reflection-card talking points (one-sentence claim + strongest part).",
+      "Watch for two slips. First, a learner who trusts the output and finds nothing to fix — prompt ‘where might a stranger be misled?' to surface a real spot. Second, a reflection card written as a full script — coach a few talking points they can speak from, not a paragraph to read aloud. Keep it light and real; this is the Week-6 AI rule in action plus a gentle on-ramp to Week 12."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Where does the tool mislead or confuse? Fix it.",
+      "Write talking points on the reflection card."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. A few learners read their one-sentence claim from the reflection card and name one spot they fixed where the tool could mislead. Point out a card that's talking points, not a script — that's what makes a confident showcase — then hand into the journal.",
+     "stretch": "Learners with a solid card can add one honest ‘what would change my mind' line to their talking points, or rehearse the claim in under 20 seconds so it's showcase-ready.",
+     "pitfall": "",
+     "links": [
+      [
+       "Open: ",
+       "Reflection Card",
+       "/mod/reflection-card",
+       " · "
+      ],
+      [
+       "",
+       "Worksheet 1.10",
+       "/mod/ws-10",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 11,
+   "title": "Test & Fix",
+   "type": "Evaluate",
+   "lead_competency": "C3 Evidence · C5 Perspective · C7",
+   "level_band": "L2→L3",
+   "driving_question": "Does my case hold up when I test it?",
+   "about": "Testing your case and fixing one weak spot is the difference between a claim and a checked claim — kept light here (re-check one fact, one honest confidence word) rather than weighting evidence or calibrating.",
+   "seeds": "A tested, honest final case for the showcase.",
+   "build_bit": null,
+   "artifact": "Final prototype + one re-checked fact + honest confidence",
+   "outcomes": [
+    "Skill (C3): re-check one key fact behind your claim.",
+    "Skill (C5-lite): name one fair way someone might disagree.",
+    "Integration (C7): say how sure you are, honestly."
+   ],
+   "setup": [
+    "Resurface the Week-3 Fact vs Opinion idea (check one fact behind your claim).",
+    "Place Worksheet 1.11 as a Moodle copy."
+   ],
+   "prework": [
+    "Re-open your prototype and claim",
+    "/mod/studio-curiosity-case"
+   ],
+   "materials": [
+    {
+     "name": "Fact vs Opinion — Quick Reference",
+     "desc": "/mod/fact-opinion"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "/mod/davinci"
+    },
+    {
+     "name": "Worksheet 1.11 — Test & Fix",
+     "desc": "/mod/ws-11"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:08",
+     "title": "Recap — where we've been",
+     "mode": "Group",
+     "note": "Weeks 8–10 · Core"
+    },
+    {
+     "time": "0:08–0:20",
+     "title": "What does ‘test your case’ mean? (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:20–0:42",
+     "title": "Run & test (partners + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "0:42–1:05",
+     "title": "Re-check one fact + another view",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:05–1:22",
+     "title": "Fix + how sure am I? (write + share)",
+     "mode": "Individual → Group",
+     "note": "Worksheet 1.11 · ~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as a quick pre-work re-open and trim the mini-lesson to the three test moves. Keep run-&-test, the fact re-check and the fix as Core; shorten each share to 2 min.",
+   "activities": [
+    {
+     "title": "1 · Recap — where we've been (0:00–0:08) · Core",
+     "purpose": "reconnect the test week to the case learners have built, so they arrive ready.",
+     "teach": [
+      "By Week 11 each learner has a nearly finished prototype (v3) that makes a claim backed by reasons. Today is about pressure-testing it before the showcase — not adding more.",
+      "Surface what they bring: Week 8 they sharpened a strong claim (specific + backable); Weeks 9–10 they built it into a prototype and refined the weakest part. Today they check whether it holds up for a real viewer."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Re-open your prototype and your claim.",
+      "In one line, say your claim and the part you're least sure about."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners confident their case is solid can pair up as ‘tough testers’ for others — their job is to find the one weak spot a real viewer would notice.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · What does ‘test your case’ mean? (mini-lesson) (0:08–0:20) · Core",
+     "purpose": "teach the testing mindset and the three light moves before learners test.",
+     "teach": [
+      "Testing means trying your case out like a real viewer and hunting for weak spots on purpose. Set the mindset first: finding a weak spot is a WIN, not a failure — it's how the case gets stronger. Head off the instinct to defend.",
+      "Three LIGHT moves today (this is not formal fact-checking): (1) a partner runs your case and notes where it's unclear; (2) you re-check ONE key fact behind your claim — is it really a fact you can check, or just an opinion? (tie back to Week 3); (3) you say how sure you are — low, medium, or high — honestly.",
+      "‘Honest confidence’ is the goal, not certainty. A learner who says ‘medium, because I only found one example’ is thinking well — don't push everyone to ‘high’."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Learn the three test moves: run it, re-check one fact, say how sure you are.",
+      "Set the norm together: we hunt weak spots, we don't defend."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Experts can predict, before testing, the two spots they think a viewer will trip on — then check whether they were right.",
+     "pitfall": "letting ‘test’ become ‘defend’ — set the hunt-for-weak-spots norm before pairs begin.",
+     "links": [
+      [
+       "Reference: ",
+       "Fact vs Opinion — Quick Reference",
+       "/mod/fact-opinion",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Run & test (0:20–0:42) · Core",
+     "purpose": "find where the case feels weak.",
+     "teach": [
+      "Pairs run each other's prototypes as real viewers. The tester's job is to notice where they get confused or unconvinced — and say it kindly. Model one ‘I got lost here because…’ aloud first.",
+      "Watch for pairs that only compliment; a useful test names at least one weak or unclear spot."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "In pairs, run each other’s prototypes like a real viewer.",
+      "Note where the case is weak or unclear."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few testers share one weak spot they found (kindly). Praise the pairs that found real issues — it models that a found weakness is a win, not an insult.",
+     "stretch": "Strong testers give the WHY behind the confusion (‘the claim came before the reasons, so I didn't believe it yet’), not just the where.",
+     "pitfall": "defending instead of testing — finding a weak spot is a win.",
+     "links": []
+    },
+    {
+     "title": "4 · Re-check one fact + another view (0:42–1:05) · Core",
+     "purpose": "check a fact and consider a fair other view.",
+     "teach": [
+      "Re-checking means not trusting your earlier self: pick one key fact behind your claim and actually check it's still solid — not just an opinion you've grown fond of. Then consider one fair other view (a real person's, not a strawman).",
+      "DaVinci can suggest a fact to double-check or a fair other view, but the learner decides — keep DaVinci off the final call."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Pick one key FACT behind your claim and re-check it (is it still solid?).",
+      "Name one fair way someone might disagree."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Ask 2–3 learners: did your fact survive the re-check, or did you have to soften the claim? Normalise softening a claim — that's honest thinking, not failure.",
+     "stretch": "Experts re-check the fact their WHOLE claim leans on most (the load-bearing one) and say what their claim would become if that fact turned out wrong.",
+     "pitfall": "",
+     "links": [
+      [
+       "Students use: ",
+       "DaVinci",
+       "/mod/davinci",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Fix + how sure am I? (1:05–1:22) · Core",
+     "purpose": "finish honestly.",
+     "teach": [
+      "Finish honestly: fix the one weakest spot, then mark confidence (low/med/high) and what would change their mind. The confidence word should match the evidence they actually have.",
+      "A short, honest case beats an over-claimed one. Resist learners inflating confidence to ‘high’ just to look finished."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Fix the one weakest spot you found.",
+      "Circle how sure you are (low / medium / high) and write what would change your mind (Worksheet 1.11)."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. A couple of learners share their confidence level and WHY. Celebrate honest ‘mediums’ as strongly as ‘highs’ — then send everyone into the journal.",
+     "stretch": "Experts write one line of ‘calibration in plain words’: what they'd need to see to move from medium to high confidence.",
+     "pitfall": "inflating confidence to look finished — an honest ‘medium’ is a strong answer.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 1.11",
+       "/mod/ws-11",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 12,
+   "title": "Curiosity Showcase",
+   "type": "Share",
+   "lead_competency": "C7 Metacognition & Learning Agency",
+   "level_band": "L3",
+   "driving_question": "How has my thinking about curiosity, evidence and communication changed?",
+   "about": "Sharing and comparing the Compass makes growth visible and motivating.",
+   "seeds": "The finished cornerstone artifact + a growth record into the next quarter.",
+   "build_bit": null,
+   "artifact": "Artifact showcased · Compass growth",
+   "outcomes": [
+    "Skill: present question → claim → reasons clearly.",
+    "Disposition (C7): give and use specific feedback.",
+    "Integration: reflect on growth across the term."
+   ],
+   "setup": [
+    "Open the Curiosity Compass (second time) and the reflection form.",
+    "Have reflection cards from Week 10 ready."
+   ],
+   "prework": [
+    "Rehearse your 2-minute presentation",
+    "/mod/reflection-card"
+   ],
+   "materials": [
+    {
+     "name": "Curiosity Compass (second time)",
+     "desc": "/mod/curiosity-compass"
+    },
+    {
+     "name": "Reflection form",
+     "desc": "/mod/reflection-form"
+    },
+    {
+     "name": "Reflection cards (Week 10)",
+     "desc": "/mod/reflection-card"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "/mod/davinci"
+    },
+    {
+     "name": "Worksheet 1.12 — Showcase & Reflection",
+     "desc": "/mod/ws-12"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:08",
+     "title": "Recap — the whole journey",
+     "mode": "Group",
+     "note": "Weeks 1–11 · Core"
+    },
+    {
+     "time": "0:08–0:18",
+     "title": "What makes a good showcase? (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:18–1:00",
+     "title": "Presentations",
+     "mode": "Group",
+     "note": "Glow/grow · Core"
+    },
+    {
+     "time": "1:00–1:18",
+     "title": "Final Curiosity Compass",
+     "mode": "Individual",
+     "note": "Compare to Week 1 · Core"
+    },
+    {
+     "time": "1:18–1:30",
+     "title": "Reflect &amp; celebrate",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Move the rehearsal to pre-work and trim the recap. Keep the showcase mini-lesson, presentations, the final Compass and reflection as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — the whole journey (0:00–0:08) · Core",
+     "purpose": "celebrate the arc from a first curiosity to a finished, tested Case.",
+     "teach": [
+      "This is the final session — the Recap is a celebration of the whole arc, not new content. Walk the journey quickly: a curiosity (Wk 1) → a driving question (Wk 2) → fact vs opinion (Wk 3) → first build (Wk 4) → claim + reasons (Wk 5) → using AI well (Wk 6) → building the case (Wk 7–10) → testing it (Wk 11) → showing it today.",
+      "Keep the tone warm and proud. The point is for each learner to see how far their one curiosity has travelled."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "See the whole journey from a curiosity to a finished Curiosity Case.",
+      "In one line: what are you proudest of building?"
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Learners who are ready can help set up the showcase space, or volunteer to present first to model it for nervous peers.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · What makes a good showcase? (mini-lesson) (0:08–0:18) · Core",
+     "purpose": "teach how to present and how to give feedback before presentations begin.",
+     "teach": [
+      "A good showcase is short and clear: question → claim → reasons, in 2–3 minutes, using the reflection card as a GUIDE (not a script to read).",
+      "Set the audience's job too: everyone gives each presenter one GLOW (a specific strength) and one GROW (a specific, kind suggestion) in the chat. ‘I liked it’ is not a glow; ‘your claim was really specific’ is.",
+      "Model a 30-second mini-presentation yourself so learners hear the question → claim → reasons shape before they go."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Learn the 2–3 minute shape: question → claim → reasons.",
+      "Learn the audience job: one glow + one grow, specific and kind."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Confident presenters can aim to present WITHOUT the card and take two audience questions at the end.",
+     "pitfall": "reading the card word-for-word — it's a guide, not a script; model the difference first.",
+     "links": []
+    },
+    {
+     "title": "3 · Present (0:18–1:00) · Core",
+     "purpose": "share the case clearly.",
+     "teach": [
+      "Presentations are the heart of today. Keep each to 2–3 minutes and hold the audience to specific glow/grow. Protect nervous presenters — let volunteers go first.",
+      "Discourage script-reading; if a learner stalls, prompt gently with ‘just tell us your claim in one sentence’."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Each learner presents (2–3 min): question → claim → reasons.",
+      "Audience gives one glow + one grow in chat."
+     ],
+     "lookfors": "",
+     "debrief": "Built in: after each presenter, two or three audience members post a specific glow + grow in the chat. That kind, specific feedback IS the discussion — keep it moving so everyone is seen.",
+     "stretch": "Experts present without the card and field two audience questions; invite them to notice what the audience found most convincing.",
+     "pitfall": "reading a script — use the reflection card as a guide, not a script.",
+     "links": []
+    },
+    {
+     "title": "4 · Final Compass + reflect (1:00–1:30) · Core",
+     "purpose": "make growth visible.",
+     "teach": [
+      "Re-taking the identical Week-1 Compass is what makes growth visible — have each learner's Week-1 result on hand to compare. The comparison, not the raw score, is the point.",
+      "Close warmly: name the whole group's growth and that their curiosity is now something they built, tested, and showed."
+     ],
+     "launch": "",
+     "say": [],
+     "steps": [
+      "Re-take the Curiosity Compass; compare to Week 1.",
+      "Complete the reflection form; celebrate."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Experts name the single thinking area they grew in most and set one goal for the next quarter.",
+     "pitfall": "",
+     "links": [
+      [
+       "Open: ",
+       "Curiosity Compass",
+       "/mod/curiosity-compass",
+       " · "
+      ],
+      [
+       "",
+       "Reflection form",
+       "/mod/reflection-form",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

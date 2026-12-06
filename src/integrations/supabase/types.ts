@@ -1057,6 +1057,39 @@ export type Database = {
           },
         ]
       }
+      course_content_imports: {
+        Row: {
+          imported_at: string | null
+          request_id: number | null
+          slug: string
+          source_sha256: string
+          source_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          imported_at?: string | null
+          request_id?: number | null
+          slug: string
+          source_sha256: string
+          source_url: string
+        }
+        Update: {
+          imported_at?: string | null
+          request_id?: number | null
+          slug?: string
+          source_sha256?: string
+          source_url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_content_imports_slug_fkey"
+            columns: ["slug"]
+            isOneToOne: true
+            referencedRelation: "courses"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
       course_price_changes: {
         Row: {
           created_at: string
@@ -1102,7 +1135,10 @@ export type Database = {
       courses: {
         Row: {
           artifact_name: string
+          artifact_summary: string
           id: string
+          lead_competencies: string[]
+          level_band: string | null
           level_color: string
           level_number: number
           position: number
@@ -1114,7 +1150,10 @@ export type Database = {
         ComputedFields: never
         Insert: {
           artifact_name?: string
+          artifact_summary?: string
           id?: string
+          lead_competencies?: string[]
+          level_band?: string | null
           level_color: string
           level_number: number
           position: number
@@ -1125,7 +1164,10 @@ export type Database = {
         }
         Update: {
           artifact_name?: string
+          artifact_summary?: string
           id?: string
+          lead_competencies?: string[]
+          level_band?: string | null
           level_color?: string
           level_number?: number
           position?: number
@@ -1187,6 +1229,7 @@ export type Database = {
           build_bit: string
           concept: string
           course_id: string
+          full_content: Json | null
           id: string
           lesson_type: string
           material_version: number
@@ -1204,6 +1247,7 @@ export type Database = {
           build_bit?: string
           concept: string
           course_id: string
+          full_content?: Json | null
           id?: string
           lesson_type?: string
           material_version?: number
@@ -1220,6 +1264,7 @@ export type Database = {
           build_bit?: string
           concept?: string
           course_id?: string
+          full_content?: Json | null
           id?: string
           lesson_type?: string
           material_version?: number

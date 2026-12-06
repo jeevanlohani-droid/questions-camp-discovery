@@ -8,6 +8,7 @@ import { roleDataQuery } from "@/lib/role-data";
 import { supabase } from "@/integrations/supabase/client";
 import { ClassroomWorkflows, MeetingLink } from "@/components/classroom-workflows";
 import { ClassNoticeComposer } from "@/components/support-conversations";
+import { CourseWeekContent } from "@/components/course-week-content";
 
 export const teacherClassLessonsQuery = (userId: string, id: string) =>
   queryOptions({
@@ -154,10 +155,14 @@ export function TeacherClassPage({ userId, id }: { userId: string; id: string })
               <div className="portal-question">
                 <b>Big question:</b> {lesson.big_question}
               </div>
-              <div className="portal-mini-lesson">
-                <h4 className="mb-2 font-bold">The concept, explained</h4>
-                <p className="whitespace-pre-line">{lesson.concept}</p>
-              </div>
+              {lesson.full_content ? (
+                <CourseWeekContent content={lesson.full_content} teacher />
+              ) : (
+                <div className="portal-mini-lesson">
+                  <h4 className="mb-2 font-bold">The concept, explained</h4>
+                  <p className="whitespace-pre-line">{lesson.concept}</p>
+                </div>
+              )}
               <p className="mt-3 text-sm">
                 <b>Worksheet:</b> {lesson.worksheet_label}
               </p>

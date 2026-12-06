@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { MeetingLink } from "@/components/classroom-workflows";
+import { CourseWeekContent } from "@/components/course-week-content";
 import { isCurrentReview, openLearningFile, reviewedEvidence } from "@/lib/classroom";
 import { CompassSummary } from "@/components/compass-summary";
 import { CompassRetakeControl } from "@/components/compass-retake-control";
@@ -207,7 +208,7 @@ function StudentHome({ data }: { data: StudentLearning }) {
                   to="/student/worksheet"
                   search={enrollment ? { enrollment: enrollment.id } : {}}
                 >
-                  Open worksheet 2.1
+                  {lesson.worksheet_label}
                 </Link>
               </Button>
             )}
@@ -453,55 +454,19 @@ function StudentWeek({ data, enrollmentId }: { data: StudentLearning; enrollment
             <div className="portal-question">
               <b>Big question:</b> {lesson.big_question}
             </div>
-            <h2 className="my-4 text-base font-bold">This week's activities</h2>
-            <div className="portal-list">
-              {[
-                "Recap & the three checks",
-                "Claim or Proof?",
-                "Strong or Weak? + Start My Truth Test",
-                "Reflect & journal",
-              ].map((title, i) => (
-                <div className="portal-list-row" key={title}>
-                  <span className="portal-step">{i + 1}</span>
-                  <div className="min-w-0 flex-1">
-                    <b>{title}</b>
-                    <p className="text-xs text-muted-foreground">
-                      {i === 0
-                        ? "with your teacher"
-                        : i === 1
-                          ? "sort the cards"
-                          : i === 2
-                            ? lesson.worksheet_label
-                            : "Your thinking, in your own words"}
-                    </p>
-                  </div>
-                  {i === 0 ? (
-                    <span className="portal-pill">In class</span>
-                  ) : (
-                    <Button asChild size="sm" variant={i === 3 ? "secondary" : "default"}>
-                      {i === 3 ? (
-                        <Link to="/student/journal">Journal</Link>
-                      ) : (
-                        <Link
-                          to="/student/worksheet"
-                          search={enrollment ? { enrollment: enrollment.id } : {}}
-                        >
-                          Open
-                        </Link>
-                      )}
-                    </Button>
-                  )}
-                </div>
-              ))}
-            </div>
+            {lesson.full_content ? (
+              <CourseWeekContent content={lesson.full_content} />
+            ) : (
+              <p className="my-4 whitespace-pre-line">{lesson.concept}</p>
+            )}
           </section>
           <p className="my-3 text-sm text-muted-foreground">
             {support} · learning support selected by your teacher
           </p>
-          <ConceptLesson concept={lesson.concept} />
+          {!lesson.full_content && <ConceptLesson concept={lesson.concept} />}
           <Button asChild>
             <Link to="/student/worksheet" search={enrollment ? { enrollment: enrollment.id } : {}}>
-              Start My Truth Test
+              {lesson.worksheet_label}
               <ArrowRight />
             </Link>
           </Button>

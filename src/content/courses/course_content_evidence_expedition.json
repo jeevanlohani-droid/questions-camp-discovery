@@ -1,0 +1,2856 @@
+{
+ "slug": "evidence-expedition",
+ "title": "Evidence Expedition",
+ "level_band": "L2→L3",
+ "lead_competencies": [
+  "C3",
+  "C2"
+ ],
+ "artifact_name": "The Truth Test",
+ "artifact_summary": "A Truth Test that checks whether a chosen claim holds up.",
+ "week_count": 12,
+ "weeks": [
+  {
+   "week_no": 1,
+   "title": "How Do We Know What's True?",
+   "type": "Learn",
+   "lead_competency": "C3 Evidence & Analysis",
+   "level_band": "L2",
+   "driving_question": "How do we know if something is really true?",
+   "about": "Learners arrive able to tell a fact from an opinion; this course goes one step deeper — how do we KNOW a claim is true? The answer is proof you can check, and some proof is stronger than other proof. Opening with ‘what makes proof good?’ sets up the whole term and the Truth Test project.",
+   "seeds": "The ‘proof you can check’ idea and the started proof list feed every week; the chosen claim becomes the learner's Truth Test.",
+   "build_bit": null,
+   "artifact": "Project kickoff; proof list started; Compass baseline",
+   "outcomes": [
+    "Knowledge: say what makes something ‘proof’ (you can check it) and that some proof is stronger than other.",
+    "Skill (C3): tell a claim apart from the proof for it, and judge proof as stronger or weaker.",
+    "Integration (C7): pick a claim to investigate and start a proof list for it."
+   ],
+   "setup": [
+    "Place Worksheet 2.1(How Do We Know?) as a Moodle copy.",
+    "Open the Curiosity Compass for a quarter-start re-take, and the Journal.",
+    "Prepare claim/proof example cards on a shared Zoom whiteboard.",
+    "Enable DaVinci (helps find proof to check; never gives the verdict)."
+   ],
+   "prework": [
+    "Re-read your Curiosity Launch fact-vs-opinion notes",
+    "/mod/fact-opinion"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 2.1— How Do We Know?",
+     "desc": "A claim/proof sort, a strong-vs-weak ranking, and space to pick a claim + first proof for your Truth Test.",
+     "role": "The student's record; starts the term project.",
+     "path": "/mod/ws-ee-1"
+    },
+    {
+     "name": "What makes proof good? — Quick Reference",
+     "desc": "A one-pager: proof = something you can check; the three checks (can you check it? would they know? is there more than one?); strong vs weak examples.",
+     "role": "Shared on screen to anchor the mini-lesson and the ranking.",
+     "path": "/mod/good-proof"
+    },
+    {
+     "name": "Curiosity Compass",
+     "desc": "The same 7-dimension self-reflection from Curiosity Launch.",
+     "role": "Re-taken at the quarter start as a fresh baseline.",
+     "path": "/mod/curiosity-compass"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps find a piece of proof to check; never issues the verdict — the learner decides.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal from Curiosity Launch.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — where we've been",
+     "mode": "Group",
+     "note": "From Curiosity Launch · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "What makes proof good? (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Claim or proof? (sort + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 2.1· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Strong or weak proof? (rank + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Pick my claim + first proof (start my Truth Test)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked example. Keep the claim/proof sort, the strong/weak rank, and picking a claim as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — where we've been (0:00–0:10) · Core",
+     "purpose": "bridge from Curiosity Launch so learners start from what they already know.",
+     "teach": [
+      "Most learners come from Curiosity Launch, so start from their wins: they can turn a curiosity into a driving question, tell a FACT (something you can check) from an OPINION (a view), and back a claim with reasons or examples they can check.",
+      "This course goes one step deeper: not just ‘fact or opinion?’ but ‘how do we KNOW it's true?’ The answer is PROOF you can check — and today they learn that some proof is stronger than other proof. If a learner is new, pair them with a Curiosity Launch veteran for the recap."
+     ],
+     "launch": "Whole group, warm. Share a two-box recap on screen — ‘I can tell a fact from an opinion' · ‘I can back a claim with reasons I can check'. Ask 2–3 learners for a fact and an opinion about any topic.",
+     "say": [
+      "“In Curiosity Launch you learned to tell a fact from an opinion, and to back what you think with reasons you can check.”",
+      "“This term we go deeper: how do we actually KNOW something is true? In one word — proof. In the chat: name one thing you're sure is true, and how you'd prove it.”"
+     ],
+     "steps": [
+      "Recall: fact vs opinion, and ‘reasons you can check'.",
+      "In the chat, name one true thing and how you'd prove it."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when the group is using ‘check it' language and ready for ‘proof'. Pair any newcomer with a veteran.",
+     "debrief": "",
+     "stretch": "Veterans can name a claim where the proof is tricky to get — a taste of what's coming this term.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · What makes proof good? (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach the core idea before the sort — what proof is, and that some proof is stronger than other.",
+     "teach": [
+      "What proof is: proof is something you can CHECK that makes a claim more (or less) believable. A claim is what someone says is true; the proof is what backs it up. ‘This bridge is safe' is a claim; ‘engineers tested it and it holds 40 tonnes' is proof.",
+      "Strong vs weak proof — the big new idea this term. Strong proof is easy to check, comes from someone who'd really know, and there's more than one piece. Weak proof is hard to check, from someone guessing, or just one example. ‘My friend said so' is weaker than ‘three measurements all agree'.",
+      "Keep it kid-sized: don't say ‘empirical' or ‘corroboration'. Use ‘proof you can check' and ‘strong vs weak'. Tie back to Curiosity Launch Week 3 — proof is usually a FACT (checkable), not an opinion.",
+      "Worked example to model: claim ‘our team is the best' → weak proof ‘we feel like it'; strong proof ‘we won the most games this season — you can look it up'. Show how the SAME claim can have weak or strong proof."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from examples, not definitions. Put one claim on a shared Zoom whiteboard and ask the group for weak proof, then strong proof, for the SAME claim.",
+     "say": [
+      "“A claim is what someone says is true. Proof is what you can CHECK to see if it really is.”",
+      "“Here's the new idea: some proof is STRONG and some is WEAK. Strong proof is easy to check, comes from someone who'd know, and there's more than one piece.”",
+      "“Let's try one: claim — ‘our school lunch is unhealthy.' What's a weak proof? What's a strong proof we could actually check?”"
+     ],
+     "steps": [
+      "Watch two examples — weak proof vs strong proof for the same claim.",
+      "As a group, give one weak and one strong proof for a shared claim."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners add a third level — ‘it depends' proof — and say what would make it stronger.",
+     "pitfall": "jumping to the sort before the strong/weak idea lands — model it with one shared claim first.",
+     "links": [
+      [
+       "Reference: ",
+       "What makes proof good? — Quick Reference",
+       "/mod/good-proof",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Claim or proof? (0:26–0:46) · Core",
+     "purpose": "tell a claim apart from the proof that backs it.",
+     "teach": [
+      "Before judging proof, learners must separate the CLAIM from the PROOF — many mix them. On the cards, some statements are claims (‘phones harm sleep') and some are proof (‘a study measured people sleeping worse after screen time').",
+      "Common trip-up: treating a confident opinion as proof. Push with ‘could you check that?' — if not, it's a claim or opinion, not proof."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with the statement cards. Model one card first on screen.",
+     "say": [
+      "“Sort each card: is it a CLAIM (what someone says) or PROOF (something you can check that backs a claim)?”",
+      "“If you can't check it, it's not proof yet.”"
+     ],
+     "steps": [
+      "On the shared whiteboard, sort cards into Claim or Proof.",
+      "For one claim, add a piece of proof you could check."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few teams share a tricky card. Surface one statement that sounds like proof but can't be checked (so it's really a claim/opinion). Praise teams that asked ‘could you check it?'",
+     "stretch": "Experts find a card that's BOTH — a claim that is itself proof for a bigger claim — and explain the chain.",
+     "pitfall": "counting a confident opinion as proof — the test is ‘can you check it?'",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.1",
+       "/mod/ws-ee-1",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Strong or weak proof? (0:46–1:06) · Core",
+     "purpose": "judge proof as stronger or weaker, with reasons.",
+     "teach": [
+      "Now learners rank proof. Give them the three questions that make proof strong: Can you check it? Would the source really know? Is there more than one piece? More ‘yes' = stronger.",
+      "This is the heart of C3 at L2→L3. Keep it to those three questions — no formal credibility scoring yet. Expect debate; that's good — ask ‘which question makes this one weak?'"
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each pair ranks a small set of proofs for one claim from weakest to strongest.",
+     "say": [
+      "“Rank these proofs from weakest to strongest. Use the three checks: can you check it? would they know? is there more than one?”",
+      "“Be ready to say WHY one is stronger than another.”"
+     ],
+     "steps": [
+      "Rank the proofs for a claim, weakest → strongest.",
+      "Write why your strongest is strong (use the three checks)."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a ranking and one disagreement. Draw out that strength isn't about how confident it sounds — it's the three checks.",
+     "stretch": "Experts name what would turn the WEAKEST proof into strong proof.",
+     "pitfall": "ranking by how convincing it sounds, not by the three checks — redirect to the checks.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.1",
+       "/mod/ws-ee-1",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Pick my claim + first proof — start my Truth Test (1:06–1:22) · Core",
+     "purpose": "choose a claim to investigate and start the proof list.",
+     "teach": [
+      "This launches the term project, the Truth Test: each learner picks a claim they're curious about and spends the term checking whether it holds up. Today they just pick one and log a first piece of proof.",
+      "Guide claim choice: it must be checkable and matter to them (they can reuse their Curiosity Launch topic). ‘Video games improve reaction time' is checkable; ‘cats are nicer than dogs' is mostly opinion — nudge toward checkable claims."
+     ],
+     "launch": "Independent on Worksheet 2.1; DaVinci open to help find a piece of proof to check. Remind them DaVinci can be wrong — they decide if proof is good.",
+     "say": [
+      "“Pick a claim you'd like to find out the truth about — something you could actually check.”",
+      "“Start your proof list: write one piece of proof you could look for, and whether it'd be strong or weak.”"
+     ],
+     "steps": [
+      "Choose a checkable claim for your Truth Test.",
+      "Write one piece of proof you could check, and rate it strong/weak."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share their claim and first proof; check each claim is really checkable. Then hand into the journal.",
+     "stretch": "Experts list proof that would support AND proof that might go against their claim — real investigators look for both.",
+     "pitfall": "picking an opinion claim you can't check — steer to a checkable one before they leave.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.1",
+       "/mod/ws-ee-1",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 2,
+   "title": "Did I See It or Guess It?",
+   "type": "Learn",
+   "lead_competency": "C3 Evidence & Analysis",
+   "level_band": "L2→L3",
+   "driving_question": "What did I actually see, and what did I just figure out?",
+   "about": "Last week learners judged proof as strong or weak. This week goes inside a single piece of proof and asks a sharper question: is this something someone actually SAW (observed, heard, measured), or something they WORKED OUT from what they saw? Learners constantly log a guess as if it were proof — ‘the grass is wet, so it rained.' Separating ‘saw it' from ‘worked out' is the single biggest upgrade to the quality of their Truth Test proof.",
+   "seeds": "Sorting proof into ‘saw it' vs ‘worked out' makes every later check sharper — a guess you mistook for proof gets caught now, before you build your proof list in Week 4.",
+   "build_bit": null,
+   "artifact": "Truth Test — proof sorted into ‘saw it' vs ‘worked out'",
+   "outcomes": [
+    "Knowledge: explain the difference between what you SAW and what you WORKED OUT from it.",
+    "Skill (C3): sort statements into ‘saw it' (an observation) and ‘worked out' (a guess), with a reason.",
+    "Integration (C3): go back to your own proof and fix any guess you logged as if it were proof."
+   ],
+   "setup": [
+    "Place Worksheet 2.2(Did I See It or Guess It?) as a Moodle copy.",
+    "Open the ‘Saw it vs worked out' Quick Reference on screen for the mini-lesson.",
+    "Prepare one short scene or photo description to share on screen (e.g. a messy kitchen, a wet pavement).",
+    "Enable DaVinci (helps find proof to check; never gives the verdict). Open the Journal."
+   ],
+   "prework": [
+    "Re-read the ‘What makes proof good?' Quick Reference",
+    "/mod/good-proof"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 2.2— Did I See It or Guess It?",
+     "desc": "A ‘saw it / worked out' sort, a scene where you list what you saw vs worked out, and space to re-check your own Truth Test proof.",
+     "role": "The student's record; cleans up the term project's proof.",
+     "path": "/mod/ws-ee-2"
+    },
+    {
+     "name": "Saw it vs worked out — Quick Reference",
+     "desc": "A one-pager: observation = what you saw, heard or measured; worked out = a guess you built from it; ‘the grass is wet' (saw it) vs ‘it rained' (worked out — could be a sprinkler).",
+     "role": "Shared on screen to anchor the mini-lesson and the sort.",
+     "path": "/mod/saw-vs-worked"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps find one more thing you could actually observe; never says whether your guess is right — you decide.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — strong vs weak proof",
+     "mode": "Group",
+     "note": "From Week 1 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Saw it, or worked it out? (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Saw it or worked out? (sort + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 2.2· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "What I saw vs what I worked out (scene + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Fix my guesses (clean up my Truth Test)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked example. Keep the saw/worked-out sort, the scene, and cleaning up your own proof as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — strong vs weak proof (0:00–0:10) · Core",
+     "purpose": "bridge from Week 1 so learners start from the strong/weak idea they already have.",
+     "teach": [
+      "Last week learners learned that proof is something you can check, and that some proof is strong and some is weak — judged by the three checks (can you check it? would they know? is there more than one?). Most will remember ‘strong vs weak'; start there.",
+      "This week sharpens one check. Before you can tell if proof is strong, you have to be sure it's even proof and not a guess in disguise. So today's question lives inside a single piece of proof: did someone actually SEE this, or did they figure it out? Remind the group of their chosen claim from Week 1 — they'll return to its proof at the end of today."
+     ],
+     "launch": "Whole group, warm. Put last week's three checks on screen. Ask 2–3 learners to name a piece of strong proof from last week and say which check made it strong.",
+     "say": [
+      "“Last week you learned that some proof is strong and some is weak — and the three checks: can you check it? would they know? is there more than one?”",
+      "“In the chat: tell me one piece of strong proof you met last week, and which check made it strong.”"
+     ],
+     "steps": [
+      "Recall the three checks and strong vs weak proof.",
+      "In the chat, name one strong proof and the check that made it strong."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when the group is fluent with ‘the three checks' and ready to look inside one piece of proof. Pair any newcomer with a veteran.",
+     "debrief": "",
+     "stretch": "Veterans name a piece of proof from last week that sounded strong but might actually have been a guess — a taste of today.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Saw it, or worked it out? (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach the core idea before the sort — the difference between what you observed and what you worked out from it.",
+     "teach": [
+      "Here is the big idea this week. An OBSERVATION is something a person actually saw, heard, or measured — ‘the grass is wet.' A WORKED-OUT idea is a conclusion or guess built from an observation — ‘it rained last night.' You didn't see it rain; you figured it out. It could have been a sprinkler, a dog, a hose. Same wet grass, different story.",
+      "Why this matters for proof: strong proof names what was actually observed. A guess dressed up as proof is weak — because the guess might be wrong even when the thing you saw is real. The grass really is wet (true observation), but ‘it rained' (worked out) could be false. Learners log guesses as proof all the time, so this is the most useful habit of the whole term.",
+      "Keep it kid-sized: say ‘saw it' vs ‘worked out' — never the fancy words for them. For the worked-out part, say ‘figured out' or ‘a guess', never anything grander. The test is simple: could you have taken a photo of it? If yes, it's probably something you saw. If it's a story about WHY or WHAT HAPPENED, it's usually worked out.",
+      "Worked example to model: show ‘the kitchen floor is covered in flour and a chair is pulled up to the counter.' Saw it: flour on the floor, chair by the counter. Worked out: someone was baking / a kid climbed up. Show how two people could work out different stories from the SAME things they saw."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from one scene, not definitions. Put the scene on a shared Zoom whiteboard and ask the group what they SAW, then what they WORKED OUT.",
+     "say": [
+      "“An observation is something you actually saw, heard, or measured. A worked-out idea is a guess you built from it.”",
+      "“The grass is wet — that's something you can see. ‘It rained last night' — did you SEE that? No. You worked it out. It could've been a sprinkler.”",
+      "“Here's a scene. First tell me only what you can SEE. Then tell me what you're WORKING OUT from it.”"
+     ],
+     "steps": [
+      "Watch one scene split into ‘saw it' and ‘worked out'.",
+      "As a group, give one ‘saw it' and one ‘worked out' for the scene."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners give TWO different worked-out stories for the same thing they saw — proving a guess isn't the only answer.",
+     "pitfall": "treating a worked-out story as if it were seen — keep asking ‘could you have taken a photo of that?'",
+     "links": [
+      [
+       "Reference: ",
+       "Saw it vs worked out — Quick Reference",
+       "/mod/saw-vs-worked",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Saw it or worked out? (0:26–0:46) · Core",
+     "purpose": "sort statements into ‘saw it' (an observation) and ‘worked out' (a guess).",
+     "teach": [
+      "Learners now sort a set of statements. Some are things someone saw (‘the window is broken'); some are worked out (‘a ball must have hit it'). Mixing these up is exactly the habit we're breaking.",
+      "Common trip-up: a statement can sound factual and still be worked out — ‘he was angry' is usually worked out from what you saw (‘he slammed the door'). Push with ‘did you see the anger, or the slammed door?' The feeling is the guess; the slam is the observation."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with the statement cards. Model one card first on screen.",
+     "say": [
+      "“Sort each card: is it something someone SAW, or something they WORKED OUT?”",
+      "“If it's a story about why or what happened, it's probably worked out.”"
+     ],
+     "steps": [
+      "On the shared whiteboard, sort cards into ‘Saw it' or ‘Worked out'.",
+      "For one ‘worked out' card, write the thing someone actually saw underneath it."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few teams share a tricky card. Surface one statement that sounds like a plain fact but is really worked out (like ‘he was angry'). Praise teams that asked ‘did you see it, or figure it out?'",
+     "stretch": "Experts find a card where the thing someone saw is true but the worked-out part is probably wrong — and explain the gap.",
+     "pitfall": "counting a feeling or a reason as something ‘seen' — the test is ‘could you point a camera at it?'",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.2",
+       "/mod/ws-ee-2",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · What I saw vs what I worked out (0:46–1:06) · Core",
+     "purpose": "from one scene, list what was observed and what was worked out from it.",
+     "teach": [
+      "Now learners do it themselves. Give a short scene or photo description and have each pair list TWO things they saw and TWO things they worked out. This is the move they'll make on their own proof next.",
+      "This is the heart of C3 at L2→L3. Expect the ‘worked out' column to leak into the ‘saw it' column — that's the learning. Ask ‘which of these could you have filmed?' to sort the leaks back out. Two pairs looking at the same scene will often work out different stories; that's the point."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each pair gets the same scene and fills two columns: What I saw · What I worked out.",
+     "say": [
+      "“List two things you can actually SEE in this scene. Then two things you're WORKING OUT from it.”",
+      "“Be ready to say which of your ‘saw it' ones could really have been photographed.”"
+     ],
+     "steps": [
+      "Write two things you saw and two things you worked out from the scene.",
+      "Circle any ‘worked out' one that could be wrong even though what you saw is true."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share their columns and one disagreement. Draw out that two people can see the same thing and work out different stories — so the worked-out part needs more proof.",
+     "stretch": "Experts name one extra thing they could go and observe to test whether their worked-out story is right.",
+     "pitfall": "filling the ‘saw it' column with guesses — redirect with ‘could a camera have caught that?'",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.2",
+       "/mod/ws-ee-2",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Fix my guesses — clean up my Truth Test (1:06–1:22) · Core",
+     "purpose": "re-check your own proof and fix any guess you logged as if it were proof.",
+     "teach": [
+      "This advances the term project. Learners return to the proof they started in Week 1 and mark each piece: is it something someone actually SAW, or something they WORKED OUT? Any guess they logged as proof gets fixed — either name the real observation underneath it, or note it needs checking.",
+      "Guide them gently: finding a guess in your own list isn't failing, it's exactly the job. ‘I read it online' is a source question for next week; today's job is just ‘did someone see this, or figure it out?' Keep the claim itself unchanged — we're cleaning the proof, not switching claims."
+     ],
+     "launch": "Independent on Worksheet 2.2; DaVinci open to help find one more thing they could actually observe. Remind them DaVinci can be wrong — they decide what counts as ‘saw it'.",
+     "say": [
+      "“Go back to your proof from last week. Mark each piece: did someone SEE this, or WORK it out?”",
+      "“Found a guess? Great — that's the job. Write the thing someone actually saw underneath it, or note that it still needs checking.”"
+     ],
+     "steps": [
+      "Mark each piece of your proof ‘saw it' or ‘worked out'.",
+      "For any ‘worked out' one, write the real observation under it or flag it to check."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share one guess they caught and how they fixed it; check each fix names a real observation. Then hand into the journal.",
+     "stretch": "Experts find a piece of proof where what was seen is true but their worked-out story might be wrong — and plan how to check it.",
+     "pitfall": "leaving a guess logged as proof because it ‘feels true' — the test is whether anyone actually saw it.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.2",
+       "/mod/ws-ee-2",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 3,
+   "title": "Can I Trust Who Said It?",
+   "type": "Learn",
+   "lead_competency": "C3 Evidence & Analysis",
+   "level_band": "L2→L3",
+   "driving_question": "Who said this — and would they really know?",
+   "about": "Proof never floats free — it always comes from someone. Last week learners checked whether a piece of proof was seen or worked out; this week they ask where it came from. Two kid-sized questions do the work: ‘Would this person really know?' and ‘Might they have a reason to spin it?' A vet on pet health beats a random post; a company selling the thing has a reason to tell it one way. This is the last sharpening before they build their proof list in Week 4.",
+   "seeds": "Checking who each proof comes from — would they know? might they spin it? — means the proof list built in Week 4 is sourced, not just collected.",
+   "build_bit": null,
+   "artifact": "Truth Test — each proof's source checked",
+   "outcomes": [
+    "Knowledge: explain that proof comes from a source, and that some sources are in a better position to know.",
+    "Skill (C3): for a claim and its source, decide ‘would they really know?' and spot a reason to spin it.",
+    "Integration (C3): check who each of your own proofs comes from and flag any weak source."
+   ],
+   "setup": [
+    "Place Worksheet 2.3(Can I Trust Who Said It?) as a Moodle copy.",
+    "Open the ‘Would they really know?' Quick Reference on screen for the mini-lesson.",
+    "Prepare several claim + source pairs to share on screen (e.g. a vet vs a random post on pet food).",
+    "Enable DaVinci (helps find who a proof comes from; never rates the source for them). Open the Journal."
+   ],
+   "prework": [
+    "Re-read the ‘Saw it vs worked out' Quick Reference",
+    "/mod/saw-vs-worked"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 2.3— Can I Trust Who Said It?",
+     "desc": "Claim+source pairs to tick ‘would they know?', a trust-ranking of three sources, and space to check the sources on your own Truth Test.",
+     "role": "The student's record; sources the term project's proof.",
+     "path": "/mod/ws-ee-3"
+    },
+    {
+     "name": "Would they really know? — Quick Reference",
+     "desc": "A one-pager: proof comes from a source; two questions — would they really know? might they have a reason to spin it?; a vet on pet health vs a random post; a seller vs an independent tester.",
+     "role": "Shared on screen to anchor the mini-lesson and the ranking.",
+     "path": "/mod/would-they-know"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps you find WHO a piece of proof comes from; never tells you whether to trust them — you decide.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — saw it vs worked out",
+     "mode": "Group",
+     "note": "From Week 2 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Would they really know? (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Would they know? (tick + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 2.3· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Rank the sources (rank + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Check my sources (sharpen my Truth Test)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked example. Keep the ‘would they know?' tick, the source ranking, and checking your own sources as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — saw it vs worked out (0:00–0:10) · Core",
+     "purpose": "bridge from Week 2 so learners start from the ‘saw it vs worked out' idea.",
+     "teach": [
+      "Last week learners learned to look inside a piece of proof and ask: did someone actually SEE this, or WORK it out? They cleaned guesses out of their own proof. Start by recalling that win — most will remember ‘the grass is wet vs it rained'.",
+      "This week zooms out from the proof to the person behind it. Even a clean observation came from someone — and some people are in a far better position to know than others. Remind the group of their claim and the proof they cleaned up; today they check where that proof came from."
+     ],
+     "launch": "Whole group, warm. Put ‘saw it vs worked out' on screen. Ask 2–3 learners for one guess they caught in their own proof last week and how they fixed it.",
+     "say": [
+      "“Last week you looked inside your proof and asked: did someone SEE this, or WORK it out?”",
+      "“In the chat: tell me one guess you caught in your own proof last week.”"
+     ],
+     "steps": [
+      "Recall ‘saw it vs worked out' and the camera test.",
+      "In the chat, name one guess you caught and fixed last week."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when the group is comfortable with ‘saw it vs worked out' and ready to ask ‘who said it?'. Pair any newcomer with a veteran.",
+     "debrief": "",
+     "stretch": "Veterans name a piece of their proof where they trust it partly because of WHO said it — a taste of today.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Would they really know? (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach the core idea before the tick — that proof comes from a source, and two questions tell you how much to trust it.",
+     "teach": [
+      "Here's the new idea: every piece of proof comes from a SOURCE — a person, a group, a website, a book. And sources are not all equal. Two simple questions sort most of them out, and we use ONLY these two this week.",
+      "Question one: would this person really know? A vet talking about what's healthy for dogs is in a good position to know. A random stranger's post guessing about dog food is not. It's not about being clever — it's about being close to the thing, having seen it, measured it, or studied it.",
+      "Question two: might they have a reason to spin it? ‘Spin' means telling it one way on purpose. A company selling a vitamin has a reason to say it works. That doesn't automatically make them wrong — but it's a flag to check with someone who ISN'T selling it. An independent tester with nothing to gain is usually worth more.",
+      "Keep it kid-sized: this is NOT formal source scoring — don't rank sources out of ten or use grown-up trust jargon. Just the two questions. Worked example to model: claim ‘this new game is the best of the year.' Source A: the company that made it. Source B: a reviewer who played twenty games this year. Ask the group — who'd really know, and who has a reason to spin it?"
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from one claim with two sources, not definitions. Put the two sources on a shared Zoom whiteboard and ask the group both questions for each.",
+     "say": [
+      "“Every piece of proof comes from someone — a source. Two questions tell you how much to trust them.”",
+      "“One: would they really know? A vet beats a random post on what's healthy for your dog.”",
+      "“Two: might they have a reason to spin it? A company selling the thing has a reason to tell it one way. Let's try both on these two sources.”"
+     ],
+     "steps": [
+      "Watch one claim judged by two sources using both questions.",
+      "As a group, ask ‘would they know?' and ‘any reason to spin?' for a shared claim."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners name a source that would really know AND has no reason to spin it — the best kind — for a shared claim.",
+     "pitfall": "trusting a source just because it sounds official or confident — redirect to the two questions.",
+     "links": [
+      [
+       "Reference: ",
+       "Would they really know? — Quick Reference",
+       "/mod/would-they-know",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Would they know? (0:26–0:46) · Core",
+     "purpose": "for claim + source pairs, decide ‘would they really know?' and say why.",
+     "teach": [
+      "Learners work through several claim + source pairs and tick ‘would they really know? yes/no', then say why in a few words. This builds the habit of asking before they believe.",
+      "Common trip-up: ticking ‘yes' because the source is famous or loud. Fame isn't knowing. Push with ‘what makes them close to this particular thing?' A pop star is famous but wouldn't really know about bridge safety."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with the claim+source cards. Model one pair first on screen.",
+     "say": [
+      "“For each pair, tick: would this source REALLY know? Then say why in a few words.”",
+      "“Famous isn't the same as knowing — what makes them close to THIS thing?”"
+     ],
+     "steps": [
+      "On the shared whiteboard, tick ‘would they know?' for each pair and add a reason.",
+      "For one ‘no', name a source that WOULD really know."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few teams share a tricky pair. Surface one source that's famous or loud but wouldn't really know. Praise teams that asked ‘what makes them close to this?'",
+     "stretch": "Experts find a pair where the source would know BUT has a reason to spin it — and say what to check next.",
+     "pitfall": "ticking ‘yes' for a famous source who isn't actually close to the topic — ask what makes them know.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.3",
+       "/mod/ws-ee-3",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Rank the sources (0:46–1:06) · Core",
+     "purpose": "rank three sources for one claim from most to least trustworthy, with reasons.",
+     "teach": [
+      "Now learners rank. Give one claim and three sources — say, the company that sells it, a random online comment, and an independent tester. Pairs rank them most-to-least trustworthy using the two questions.",
+      "This is the heart of C3 at L2→L3. Expect debate about the middle one — that's good. Keep it to the two questions; don't let it drift into scoring systems. Ask ‘which question splits these two apart?'"
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each pair ranks three sources for one claim, most to least trustworthy.",
+     "say": [
+      "“Rank these three sources for the claim, most trustworthy to least. Use both questions.”",
+      "“Be ready to say WHY your top one beats your bottom one.”"
+     ],
+     "steps": [
+      "Rank the three sources, most → least trustworthy.",
+      "Write why your top source beats your bottom one (use the two questions)."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a ranking and one disagreement. Draw out that trust isn't about how sure the source sounds — it's ‘would they know?' and ‘any reason to spin?'",
+     "stretch": "Experts name what would move the LEAST trusted source up — e.g. if they had nothing to gain and had actually tested it.",
+     "pitfall": "ranking by how confident a source sounds, not by the two questions — redirect to the questions.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.3",
+       "/mod/ws-ee-3",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Check my sources — sharpen my Truth Test (1:06–1:22) · Core",
+     "purpose": "check who each of your own proofs comes from and flag any weak source.",
+     "teach": [
+      "This advances the term project. Learners go through their own proof and, for each piece, write WHO it came from, then run the two questions: would they really know? any reason to spin it? They flag any weak source to strengthen later.",
+      "Guide them: a flag isn't a delete — it means ‘find a better source for this' before the end of term. If a piece has no source at all, that's the biggest flag of all. Keep the claim unchanged; we're sourcing the proof, not switching claims."
+     ],
+     "launch": "Independent on Worksheet 2.3; DaVinci open to help find WHO a piece of proof came from. Remind them DaVinci can be wrong — they decide whether to trust the source.",
+     "say": [
+      "“Go through your proof. For each piece, write WHO said it, then ask: would they really know? any reason to spin it?”",
+      "“Flag any weak source — that just means ‘find a better one' before the end of term.”"
+     ],
+     "steps": [
+      "For each proof, write its source and run both questions.",
+      "Flag any source that's weak or missing, to strengthen later."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share one weak source they flagged and who might know better; check each flag has a reason. Then hand into the journal.",
+     "stretch": "Experts find a proof where their best source still has a reason to spin it, and plan a second source with nothing to gain.",
+     "pitfall": "keeping a proof with no named source — if you can't say who said it, flag it.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.3",
+       "/mod/ws-ee-3",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 4,
+   "title": "Start My Truth Test",
+   "type": "Build",
+   "lead_competency": "C6 Investigation & Problem Solving · C3",
+   "level_band": "L2→L3",
+   "driving_question": "What proof can I actually gather for my claim?",
+   "about": "The first three weeks built the tools: proof vs claim, saw-it vs worked-out, and checking the source. This is the first BUILD week — less new theory, more doing. Learners assemble their first real proof list: their claim at the top and 2–3 pieces of proof, each with its source and a strong/weak rating. Build Bit 1 turns three weeks of skills into something they'll actually test across the rest of the term.",
+   "seeds": "Build Bit 1 — the proof list — is the spine of the whole Truth Test. Every later week adds to, checks, or weighs the proof gathered here.",
+   "build_bit": "Build Bit 1",
+   "artifact": "Build Bit 1 — proof list (2–3 pieces, each sourced and rated)",
+   "outcomes": [
+    "Knowledge: say what a good proof list looks like — a claim, 2–3 proofs, each with a source and a strong/weak rating.",
+    "Skill (C6): gather 2–3 pieces of proof for your own claim and record where each came from.",
+    "Integration (C3/C6): rate each piece strong or weak and name what proof is still missing."
+   ],
+   "setup": [
+    "Place Worksheet 2.4(Start My Truth Test) as a Moodle copy.",
+    "Open the ‘Good proof list' Quick Reference on screen for the mini-lesson.",
+    "Set up Zoom breakouts for the peer-sharpen pairs; have the three checks visible on screen.",
+    "Enable DaVinci (helps FIND proof to check; never gives the verdict). Open the Journal."
+   ],
+   "prework": [
+    "Bring your cleaned-up, sourced proof from Weeks 2–3",
+    "/mod/ws-ee-3"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 2.4— Start My Truth Test",
+     "desc": "A build sheet: claim at the top, slots for 2–3 proofs with source and strong/weak rating, a peer-sharpen check, and a ‘what's missing' box.",
+     "role": "The student's record; captures Build Bit 1.",
+     "path": "/mod/ws-ee-4"
+    },
+    {
+     "name": "Good proof list — Quick Reference",
+     "desc": "A one-pager: what a proof list looks like — claim on top; 2–3 proofs; each with its source and a strong/weak rating; the three checks and ‘saw it vs worked out' reminders.",
+     "role": "Shared on screen to anchor the mini-lesson and the build.",
+     "path": "/mod/good-proof-list"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps you FIND a piece of proof to check; never says whether your claim is true — you gather and judge the proof.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — three weeks of tools",
+     "mode": "Group",
+     "note": "From Weeks 1–3 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "What a good proof list looks like (mini-lesson)",
+     "mode": "Group",
+     "note": "Build Bit 1 overview · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Gather my proof (build)",
+     "mode": "Individual → Group",
+     "note": "Worksheet 2.4· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Peer sharpen (run the three checks)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Log + rate my proof list (Build Bit 1)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked example of a proof list. Keep gathering proof, the peer sharpen, and logging + rating the list as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — three weeks of tools (0:00–0:10) · Core",
+     "purpose": "bridge from Weeks 1–3 so learners bring all three tools into the build.",
+     "teach": [
+      "This is a build week, so the recap gathers the whole toolkit. Over three weeks learners learned: proof is something you can check and some is strong and some weak (Wk 1); proof can be something seen or something worked out (Wk 2); and proof comes from a source you can question (Wk 3). Today they use all three at once.",
+      "Set the tone: today we build, not learn a new idea. Each learner leaves with a real proof list — Build Bit 1 — for their own claim. Have them pull up the cleaned, sourced proof they brought from last week."
+     ],
+     "launch": "Whole group, warm. Put the three tools on screen as a checklist. Ask 2–3 learners to name their claim and one piece of proof they've already got.",
+     "say": [
+      "“Three weeks, three tools: strong vs weak proof · saw it vs worked out · would they really know?”",
+      "“Today we don't learn a new idea — we BUILD. In the chat: name your claim and one proof you already have.”"
+     ],
+     "steps": [
+      "Recall the three tools from Weeks 1–3.",
+      "In the chat, name your claim and one proof you already have."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when every learner has their claim and at least one proof in front of them, ready to build. Pair any newcomer with a veteran.",
+     "debrief": "",
+     "stretch": "Veterans say which of their three tools they think their proof needs the most work on today.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · What a good proof list looks like (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "show what Build Bit 1 is before the build — a claim, 2–3 proofs, each with a source and a rating.",
+     "teach": [
+      "Today's mini-lesson shows the target, not a new concept. A good proof list has a clear shape: the CLAIM sits at the top. Under it go 2–3 pieces of PROOF. Each proof has two notes beside it — its SOURCE (where it came from) and a STRONG or WEAK rating (from the three checks).",
+      "Model one on screen end to end. Claim: ‘walking to school wakes you up for the morning.' Proof 1: a sleep study found light exercise raises alertness — source: a science site — rating: strong (you can check it, the researchers would know, more than one person tested). Proof 2: ‘my brother says he feels more awake' — source: brother — rating: weak (just one person, and he might not really know). Show how the SAME list can hold strong and weak proof — that's fine, you note it honestly.",
+      "Then overview Build Bit 1: by the end of today each learner has this list for THEIR claim — 2–3 proofs, each sourced and rated — plus a note of what's still missing. Keep it kid-sized: this isn't a formal report, it's an honest list. No new jargon; reuse ‘the three checks' and ‘saw it vs worked out' they already own."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Build one example proof list live on a shared Zoom whiteboard, asking the group for the source and rating of each piece.",
+     "say": [
+      "“A proof list has a shape: your claim on top, then 2–3 proofs. Each proof gets two notes — where it came from, and strong or weak.”",
+      "“Watch me build one. Claim up top… proof one, its source, its rating… proof two, source, rating.”",
+      "“A list can hold both strong and weak proof — you just note it honestly. By the end of today you'll have yours.”"
+     ],
+     "steps": [
+      "Watch one full proof list built — claim, proofs, sources, ratings.",
+      "As a group, give the source and rating for one proof on the example."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners say what proof the example list is still MISSING, and whether it leans strong or weak overall.",
+     "pitfall": "thinking every proof must be strong — an honest list can hold weak proof as long as it's marked weak.",
+     "links": [
+      [
+       "Reference: ",
+       "Good proof list — Quick Reference",
+       "/mod/good-proof-list",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Gather my proof (0:26–0:46) · Core",
+     "purpose": "gather 2–3 pieces of proof for your own claim and record where each came from.",
+     "teach": [
+      "Now learners build. Each works independently to get their proof list to 2–3 pieces, writing the source beside each. They start from the proof they already cleaned and sourced in Weeks 2–3 and add what's needed to reach 2–3.",
+      "DaVinci's role is tight here: it helps FIND proof to check — ‘what could I look at to test this claim?' — but never gives the verdict on whether the claim is true. Watch for learners who grab the first thing DaVinci offers without checking it; remind them they're the judge. If a learner is stuck at one proof, nudge them toward ‘saw it' proof they could actually observe."
+     ],
+     "launch": "Independent build on Worksheet 2.4; DaVinci open to help FIND proof to check. Remind them DaVinci can be wrong and never gives the verdict — they gather and judge.",
+     "say": [
+      "“Build your list up to 2–3 proofs. Beside each one, write where it came from — its source.”",
+      "“Use DaVinci to FIND proof to check, not to decide if you're right. You're the judge.”"
+     ],
+     "steps": [
+      "Get your proof list to 2–3 pieces for your claim.",
+      "Write the source beside each piece as you add it."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few learners share one proof they gathered and its source. Surface one case where DaVinci suggested proof the learner chose to reject, and praise the judging. ",
+     "stretch": "Experts gather one proof that might go AGAINST their claim, not just for it — real investigators look both ways.",
+     "pitfall": "copying whatever DaVinci offers without checking it — they decide if the proof is any good.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.4",
+       "/mod/ws-ee-4",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Peer sharpen — run the three checks (0:46–1:06) · Core",
+     "purpose": "in pairs, run the three checks on each other's proof lists to catch weak spots.",
+     "teach": [
+      "Learners keep their OWN lists — this is a sharpen, not a merge. In pairs, each learner runs the three checks (can you check it? would they know? is there more than one?) on their partner's list, plus the ‘saw it vs worked out' and source questions, and points out weak spots kindly.",
+      "Model the tone: sharpening is a gift, not a takedown. The listener owns their list and decides what to change. Give a sentence frame — ‘this one might be weak because…' Expect good catches; the partner often spots a guess the owner missed."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Swap lists; each partner runs the three checks on the other's and notes weak spots. Owner decides what to change.",
+     "say": [
+      "“Swap lists. Run the three checks on your partner's proof: can you check it? would they know? more than one?”",
+      "“Be kind and be useful: ‘this one might be weak because…' The owner decides what to fix.”"
+     ],
+     "steps": [
+      "Run the three checks on your partner's proof list and note weak spots.",
+      "Take your partner's notes and decide what to change on your own list."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share one weak spot a partner caught and what the owner decided to do. Draw out that a second pair of eyes catches guesses we miss in our own list.",
+     "stretch": "Experts give their partner one SPECIFIC source that would make a weak proof stronger.",
+     "pitfall": "taking over a partner's list instead of sharpening it — the owner always decides.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.4",
+       "/mod/ws-ee-4",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Log + rate my proof list — Build Bit 1 (1:06–1:22) · Core",
+     "purpose": "log the final list, rate each proof strong or weak, and name what's still missing.",
+     "teach": [
+      "This locks in Build Bit 1. Learners finalise their list: claim on top, 2–3 proofs, each with its source, and now a STRONG or WEAK rating using the three checks. Then they write one honest line about what proof is still MISSING — a gap to fill later in the term.",
+      "Guide the rating: honesty beats optimism. A list of two weak proofs marked weak is better than two weak proofs pretending to be strong. The ‘missing' note is not a failure — it sets up the rest of the Truth Test. This is the artifact the term builds on, so make sure every piece has all three: source, rating, and that the claim is unchanged."
+     ],
+     "launch": "Independent on Worksheet 2.4; DaVinci open to help spot a gap — ‘what proof might I still be missing?' Remind them DaVinci can be wrong and never gives the verdict.",
+     "say": [
+      "“Finalise your list: claim on top, each proof with its source, and a strong or weak rating.”",
+      "“Then write one honest line: what proof are you still missing? That's your next job — not a fail.”"
+     ],
+     "steps": [
+      "Rate each proof strong or weak using the three checks.",
+      "Write one line naming the proof you still need to find."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share their finished list and the gap they named; check each proof has a source and a rating. Then hand Build Bit 1 into the journal.",
+     "stretch": "Experts say whether their list leans strong or weak overall right now, and what one piece would tip it.",
+     "pitfall": "rating proof strong to feel finished — an honest ‘weak' with a plan to improve is worth more.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.4",
+       "/mod/ws-ee-4",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 5,
+   "title": "What Do the Numbers Say?",
+   "type": "Learn",
+   "lead_competency": "C2 Critical Numeracy · C3",
+   "level_band": "L2→L3",
+   "driving_question": "What is this number really telling me?",
+   "about": "Learners can already tell strong proof from weak proof. Numbers are proof too — and they feel extra convincing, which is exactly why they need the same care. This week teaches the one habit that stops a number from fooling you: read what it actually SAYS, then ask ‘compared to what?' and ‘out of what?'. A number with no comparison can't really carry its weight.",
+   "seeds": "The ‘compared to what?' and ‘out of what?' questions feed into Week 6's number tricks and the Truth Test number-proof the learner starts here.",
+   "build_bit": null,
+   "artifact": "Truth Test — one number-proof, with its ‘compared to what'",
+   "outcomes": [
+    "Knowledge: say that a number is only clear once you know what it's compared to and out of how many.",
+    "Skill (C2/C3): read a simple chart or figure and say what it actually tells you — and what it does not.",
+    "Integration (C7): find one number for your own claim and write what it is compared to."
+   ],
+   "setup": [
+    "Place Worksheet 2.5(What Do the Numbers Say?) as a Moodle copy.",
+    "Open the ‘Reading numbers' Quick Reference on screen for the mini-lesson.",
+    "Prepare 2–3 simple charts/figures on a shared Zoom whiteboard (a bar chart, a ‘90% liked it' claim).",
+    "Enable DaVinci (helps find a number and its comparison; never says the verdict)."
+   ],
+   "prework": [
+    "Re-read your Week 4 proof list",
+    "/mod/ws-ee-4"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 2.5— What Do the Numbers Say?",
+     "desc": "Read a simple chart, spot the missing ‘out of what / compared to what', and add one number-proof to your Truth Test.",
+     "role": "The student's record; adds a number-proof to the term project.",
+     "path": "/mod/ws-ee-5"
+    },
+    {
+     "name": "Reading numbers — Quick Reference",
+     "desc": "A one-pager: a number is proof too; always ask ‘compared to what?' and ‘out of what?'; ‘90% liked it' means little without the whole group.",
+     "role": "Shared on screen to anchor the mini-lesson and the chart reading.",
+     "path": "/mod/reading-numbers"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps the learner find a number for their claim and name what it's compared to; never issues the verdict.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — my proof list so far",
+     "mode": "Group",
+     "note": "From Week 4 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Reading a number: what it says + compared to what? (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "What does this chart say? (read + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 2.5· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "What's missing? (spot the gap + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Find a number for my claim (add to my Truth Test)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked chart. Keep reading a chart, spotting what's missing, and finding one number for my claim as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — my proof list so far (0:00–0:10) · Core",
+     "purpose": "bring back last week's proof list so learners build on what they already have.",
+     "teach": [
+      "Learners spent Week 4 gathering proof for their Truth Test claim and rating each piece strong or weak. Start by reconnecting them to that list — it's the thing they'll add a number to today.",
+      "Quick reminder of the three checks for strong proof: can you check it? would the source really know? is there more than one piece? Today's new idea is that a NUMBER is a piece of proof too — and it needs the same care, maybe more, because numbers sound so sure of themselves."
+     ],
+     "launch": "Whole group, warm. Ask learners to open their Week 4 proof list and, in the chat, drop one piece of proof they already have and whether they rated it strong or weak.",
+     "say": [
+      "“Last week you gathered proof for your Truth Test and rated each piece strong or weak.”",
+      "“Today we add a new kind of proof — numbers. In the chat: does your claim have any numbers attached to it yet?”"
+     ],
+     "steps": [
+      "Open your Week 4 proof list and reread it.",
+      "In the chat, share one piece of proof and whether it was strong or weak."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when learners have their list open and are ready to add a number. Pair anyone without a list with a partner to borrow an example.",
+     "debrief": "",
+     "stretch": "Ready learners name a claim of theirs that already has a number attached — and whether that number felt strong or weak.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Reading a number: what it says + compared to what? (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach the core idea before the chart reading — read what a number actually says, then ask ‘compared to what?' and ‘out of what?'.",
+     "teach": [
+      "Numbers can be proof too, and they feel extra convincing — which is exactly why learners need a habit for reading them. The first step is simple: read what the number actually SAYS, slowly, before deciding anything. ‘Sales went up' and ‘sales went up by 3' are very different.",
+      "Then two questions do most of the work. ‘Compared to what?' — a number means more once you know what it's measured against. ‘We scored 40' tells you little until you know the other team scored 38 or 12. ‘Out of what?' — the whole group a number came from. ‘90% liked it' sounds huge, but 90% of 10 people is 9 people. A number with no comparison can't carry much weight.",
+      "Keep it kid-sized: don't say ‘statistics' or ‘sample size' — say ‘out of how many'. Tie it back to the three checks: a number is just another piece of proof, so ask ‘can I check it? would they know?' too.",
+      "Worked example to model: ‘9 out of 10 kids chose our snack.' Ask the group — out of how many kids total? Compared to which other snacks? Show how the same number feels strong or weak depending on the answers."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Put ‘90% liked it!' on a shared Zoom whiteboard and ask the group the two questions — ‘out of how many?' and ‘compared to what?' — before saying whether it's strong.",
+     "say": [
+      "“A number is proof too — and it sounds so sure of itself. So read it slowly: what does it actually say?”",
+      "“Then two questions. ‘Compared to what?' — what is this number measured against? ‘Out of what?' — how many were there in total?”",
+      "“Try it: ‘90% liked it.' Out of how many people? Ninety percent of ten is only nine. Does it still feel huge?”"
+     ],
+     "steps": [
+      "Watch one number read two ways — with and without ‘compared to what?'",
+      "As a group, ask ‘out of what?' and ‘compared to what?' about one number."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners find a number where the ‘compared to what?' is hidden on purpose, and say what comparison they'd want to see.",
+     "pitfall": "treating a big-sounding number as strong proof on its own — model the two questions before any number is judged.",
+     "links": [
+      [
+       "Reference: ",
+       "Reading numbers — Quick Reference",
+       "/mod/reading-numbers",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · What does this chart say? (0:26–0:46) · Core",
+     "purpose": "read a simple chart or set of figures and say what it actually tells you.",
+     "teach": [
+      "Learners read a simple chart or small set of figures and write, in plain words, what it actually says — just the facts on the page, not what someone wants them to think. Many jump straight to a conclusion; slow them down to describe first.",
+      "Common trip-up: reading the headline instead of the chart. Push with ‘where does the chart actually show that?' — if it isn't on the chart, it isn't what the chart says."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with the chart. Model one reading first on screen — point to the bar, say exactly what it shows.",
+     "say": [
+      "“Read the chart out loud to each other. In plain words, what does it actually show?”",
+      "“Only say what's really on the chart — not what you think it's trying to tell you.”"
+     ],
+     "steps": [
+      "On the shared whiteboard, write one or two plain-words facts the chart shows.",
+      "Point to where on the chart each fact comes from."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few teams share one fact they read off the chart. Surface one case where a team read the headline instead of the chart — gently redraw them to what the bars actually show.",
+     "stretch": "Experts write one thing the chart does NOT tell you, even though people might assume it does.",
+     "pitfall": "reading the headline or the title as if it were the data — redirect to ‘where on the chart does it show that?'",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.5",
+       "/mod/ws-ee-5",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · What's missing? (0:46–1:06) · Core",
+     "purpose": "spot the missing ‘out of what?' or ‘compared to what?' in a number.",
+     "teach": [
+      "Now learners hunt for the gap. Give them numbers that sound convincing but are missing their comparison — ‘twice as fast!', ‘most people agree', ‘90% liked it'. For each, they name what's missing: out of how many? faster than what?",
+      "This is the heart of C2 at L2→L3 — simple number sense, no formulas. Keep it to the two questions. Expect debate about whether a number is ‘enough'; that's good — ask ‘what one fact would you need to know for sure?'"
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each pair takes a short set of number claims and writes what's missing from each.",
+     "say": [
+      "“Each of these numbers is missing something. Is it ‘out of what?' or ‘compared to what?' — or both?”",
+      "“Write the one fact you'd need before you'd trust it.”"
+     ],
+     "steps": [
+      "For each number claim, write what's missing — out of what, or compared to what.",
+      "Pick the most misleading one and say why."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share the number they found most misleading and the fact it was missing. Draw out that a number with no comparison can't carry much weight.",
+     "stretch": "Experts rewrite one number claim so it's honest — adding the ‘out of what?' and ‘compared to what?' back in.",
+     "pitfall": "deciding a number is fine just because it sounds reasonable — always name the missing fact.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.5",
+       "/mod/ws-ee-5",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Find a number for my claim — add to my Truth Test (1:06–1:22) · Core",
+     "purpose": "find one number for your own claim and write what it's compared to.",
+     "teach": [
+      "This adds a number-proof to each learner's Truth Test. They find one number connected to their claim and, crucially, write what it is compared to and out of how many — so the number actually means something.",
+      "Guide the search: the number must be checkable and really about their claim. ‘My game improves reaction time — a test showed players reacted 0.1s faster than non-players' has a comparison built in; ‘lots of people play it' is not a real number. Nudge toward numbers they can check and compare."
+     ],
+     "launch": "Independent on Worksheet 2.5; DaVinci open to help find a number and its comparison. Remind them DaVinci can be wrong — they decide if the number is good proof.",
+     "say": [
+      "“Find one number that's really about your claim — something you could check.”",
+      "“Then write what it's compared to, and out of how many. A number with no comparison can't do much.”"
+     ],
+     "steps": [
+      "Find one number connected to your claim.",
+      "Write what it's compared to and out of how many, then rate it strong or weak."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share their number and what it's compared to; check each number really connects to the claim. Then hand into the journal.",
+     "stretch": "Experts find a second number that points the OTHER way — real investigators look for numbers on both sides.",
+     "pitfall": "grabbing a number with no comparison — make sure the ‘compared to what?' is written down before they leave.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.5",
+       "/mod/ws-ee-5",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 6,
+   "title": "Can Numbers Trick Me?",
+   "type": "Learn",
+   "lead_competency": "C2 Critical Numeracy",
+   "level_band": "L2→L3",
+   "driving_question": "When can a number fool me even if it's true?",
+   "about": "Last week learners learned to read a number and ask ‘compared to what?'. This week flips it round: a number can be completely TRUE and still trick you, because of how it's shown. Learning the three common number tricks — the zoomed-in graph, the percent with no base, and cherry-picking — turns learners into harder-to-fool investigators and protects the number-proof they're putting into their Truth Test.",
+   "seeds": "The three number tricks feed directly into checking the learner's own number-proof, and into weighing proof in Week 8.",
+   "build_bit": null,
+   "artifact": "Truth Test — number-proof checked for tricks",
+   "outcomes": [
+    "Knowledge: name the three number tricks — zoomed-in graph, percent with no base, cherry-picking.",
+    "Skill (C2): spot a number trick and say which one it is, even when the number is true.",
+    "Integration (C7): check your own number-proof isn't tricking anyone."
+   ],
+   "setup": [
+    "Place Worksheet 2.6(Can Numbers Trick Me?) as a Moodle copy.",
+    "Open the ‘Number tricks' Quick Reference on screen for the mini-lesson.",
+    "Prepare a ‘zoomed-in graph' and a ‘200% more!' example on a shared Zoom whiteboard.",
+    "Enable DaVinci (helps spot tricks in a number; never says the verdict)."
+   ],
+   "prework": [
+    "Re-read your Week 5 ‘compared to what?' notes",
+    "/mod/ws-ee-5"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 2.6— Can Numbers Trick Me?",
+     "desc": "Spot three number tricks, fix a tricky graph or stat so it's honest, and trick-check your own number-proof.",
+     "role": "The student's record; trick-proofs the term project's number-proof.",
+     "path": "/mod/ws-ee-6"
+    },
+    {
+     "name": "Number tricks — Quick Reference",
+     "desc": "A one-pager: three tricks — zoomed-in graph (axis starts high), percent with no base (‘200% more!' of almost nothing), cherry-pick (show the lucky number, hide the rest).",
+     "role": "Shared on screen to anchor the mini-lesson and the spot-the-trick work.",
+     "path": "/mod/number-tricks"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps the learner spot a possible trick in a number; never issues the verdict — the learner decides.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — reading numbers",
+     "mode": "Group",
+     "note": "From Week 5 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Three number tricks (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Spot the trick (find + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 2.6· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Fix it (make it honest + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Trick-check my own number (add to my Truth Test)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked trick. Keep spotting the trick, fixing one, and trick-checking my own number as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — reading numbers (0:00–0:10) · Core",
+     "purpose": "bring back last week's ‘compared to what?' habit before adding the tricks on top.",
+     "teach": [
+      "Last week learners learned a number is proof too, and to ask ‘compared to what?' and ‘out of what?'. Reconnect them to that before the twist: even a number that passes those questions can still be shown in a way that fools you.",
+      "Quick reminder: a number means more once you know what it's measured against and out of how many. Today's new idea builds on that — a number can be TRUE and still trick you, which is a surprising and sticky idea for this age."
+     ],
+     "launch": "Whole group, warm. In the chat, ask each learner to finish the sentence ‘A number means more once I know…' — looking for ‘compared to what?' and ‘out of what?'.",
+     "say": [
+      "“Last week: a number is proof too, so we ask ‘compared to what?' and ‘out of what?'.”",
+      "“Here's today's twist — in the chat: can a number be completely true and STILL trick you? Thumbs up or down.”"
+     ],
+     "steps": [
+      "Recall the two questions: compared to what? out of what?",
+      "In the chat, guess — can a true number still trick you?"
+     ],
+     "lookfors": "Re-activating, not assessing. Done when learners are curious about how a true number could mislead. Pair any newcomer with a partner.",
+     "debrief": "",
+     "stretch": "Ready learners give an example of a number that's true but feels misleading — a taste of today's tricks.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Three number tricks (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach the three tricks before the spot-the-trick work — a number can be true and still mislead.",
+     "teach": [
+      "The big idea: a number can be completely true and still trick you, because of how it's shown. There are three common tricks worth knowing by name, so learners can point at them.",
+      "Trick one — the zoomed-in graph. The bottom of the graph starts high (say at 98 instead of 0), so a tiny change looks like a giant cliff. The numbers are real; the picture is exaggerated. Trick two — a percent with no base. ‘200% more!' sounds massive, but 200% more of almost nothing is still almost nothing. Always ask ‘200% more than what?'. Trick three — cherry-picking: showing the one lucky number that helps you and quietly hiding all the rest.",
+      "Keep it kid-sized: don't say ‘axis manipulation' or ‘statistical'. Say ‘zoomed-in graph', ‘percent with no base', and ‘cherry-pick'. Tie back to last week — these tricks all survive because people forget to ask ‘compared to what?' and ‘out of what?'.",
+      "Worked example to model: show the same data as a zoomed-in graph and then starting at zero. Same true numbers, completely different feeling. Then do ‘sales up 200%!' and ask the group ‘200% of what — and how much is that really?'"
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Put a zoomed-in graph on the shared Zoom whiteboard, then redraw it starting at zero so the group sees the same true numbers look different.",
+     "say": [
+      "“Surprise: a number can be totally TRUE and still trick you — it's all in how it's shown.”",
+      "“Three tricks. A zoomed-in graph makes a tiny change look huge. ‘200% more!' with no base can be 200% of almost nothing. Cherry-picking shows the one lucky number and hides the rest.”",
+      "“Watch: same real numbers, two graphs. Which one feels scarier — and why isn't that fair?”"
+     ],
+     "steps": [
+      "Watch the same true numbers shown two ways — zoomed-in vs starting at zero.",
+      "As a group, name which of the three tricks is happening in one example."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners spot an example that uses TWO tricks at once and name both.",
+     "pitfall": "assuming a number is a lie because it tricks you — stress the numbers are true; it's the showing that's unfair.",
+     "links": [
+      [
+       "Reference: ",
+       "Number tricks — Quick Reference",
+       "/mod/number-tricks",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Spot the trick (0:26–0:46) · Core",
+     "purpose": "spot a number trick and say which of the three it is.",
+     "teach": [
+      "Learners get a set of graphs and number claims, each using one of the three tricks, and name the trick in each. The point is recognition — can they catch it and say its name?",
+      "Common trip-up: saying ‘it's wrong' without naming which trick. Push with ‘which of the three is it — zoomed-in, no base, or cherry-pick?' Naming it makes the skill stick."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with the examples. Model one first on screen — point to the axis, name the trick.",
+     "say": [
+      "“Each of these uses one of the three tricks. Which one? Zoomed-in graph, percent with no base, or cherry-pick?”",
+      "“Say how you know — point to the clue.”"
+     ],
+     "steps": [
+      "On the shared whiteboard, match each example to one of the three tricks.",
+      "For one, write the clue that gave the trick away."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few teams share a tricky one and the trick they named. Surface any example teams disagreed on and work it through — sometimes a number uses more than one trick.",
+     "stretch": "Experts find an example that could be read as two different tricks and argue which fits best.",
+     "pitfall": "just calling a number ‘wrong' without naming the trick — insist on which of the three.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.6",
+       "/mod/ws-ee-6",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Fix it (0:46–1:06) · Core",
+     "purpose": "make a tricky graph or stat honest again.",
+     "teach": [
+      "Now learners turn fixer: take a tricky graph or stat and make it honest. Fixing a trick proves you really understand it. For a zoomed-in graph, start the axis at zero. For ‘200% more!', add the base — 200% more than what, and how much is that? For cherry-picking, show the numbers that were hidden.",
+      "This is C2 at L2→L3 — number sense, no formulas. Keep it to the three fixes. Expect ‘but then it's boring!' — great teaching moment: honest proof is sometimes less dramatic, and that's the point."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each pair takes one tricky example and rewrites or redraws it honestly.",
+     "say": [
+      "“Your job: make this honest. Start the graph at zero, add the base, or show the hidden numbers.”",
+      "“Then say — does it still feel as dramatic? Why not?”"
+     ],
+     "steps": [
+      "Fix one tricky example so it's honest.",
+      "Write one sentence on how the honest version feels different."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a before-and-after. Draw out that the honest version is often less dramatic — and that's exactly why the trick was used.",
+     "stretch": "Experts explain WHY someone might want to use the trick in the first place — who benefits from the exaggerated version?",
+     "pitfall": "fixing the look but leaving the trick in — check the base is added or the axis really starts at zero.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.6",
+       "/mod/ws-ee-6",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Trick-check my own number — add to my Truth Test (1:06–1:22) · Core",
+     "purpose": "check your own number-proof isn't using any of the three tricks.",
+     "teach": [
+      "Learners turn the lens on themselves: they take the number-proof they added to their Truth Test last week and check it isn't using a trick. This keeps their own case honest — the heart of being a fair investigator.",
+      "Guide the check: is their number shown with a fair comparison and out of how many? Is it one cherry-picked lucky figure, or does it hold up with the rest? If it fails, they note how to make it honest. Steer them to fix rather than ditch — an honest smaller number beats a flashy trick."
+     ],
+     "launch": "Independent on Worksheet 2.6; DaVinci open to help spot a possible trick. Remind them DaVinci can be wrong — they decide if their number is honest.",
+     "say": [
+      "“Look at your own number-proof. Is it using any of the three tricks?”",
+      "“If it is, don't delete it — make it honest. An honest smaller number beats a flashy trick.”"
+     ],
+     "steps": [
+      "Run your number-proof through the three tricks.",
+      "Write whether it's honest, or how you'd fix it to be honest."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share whether their number passed or how they'd fix it; praise honest fixes. Then hand into the journal.",
+     "stretch": "Experts find where their number could be MISread as a trick even if it's honest — and add a note to head that off.",
+     "pitfall": "declaring their number fine without really checking all three tricks — walk through each one.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.6",
+       "/mod/ws-ee-6",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 7,
+   "title": "Claim, Proof, Reason",
+   "type": "Build",
+   "lead_competency": "C4 Reasoning · C3",
+   "level_band": "L2→L3",
+   "driving_question": "Why does my proof actually back my claim?",
+   "about": "Learners now have a claim and a pile of proof, some of it numbers. This build week gives that pile a shape: a strong case is a Claim (what I say) + Proof (what I can check) + Reason (why the proof backs the claim). The reason is the piece people forget — proof doesn't speak for itself, you have to say how it connects. Building that chain turns a loose proof list into an argument that holds together.",
+   "seeds": "The claim → proof → reason chain built here becomes the structure learners weigh and reach a verdict on in Week 8, and the backbone of the final Truth Test.",
+   "build_bit": "Build Bit 2",
+   "artifact": "Build Bit 2 — claim → proof → reason laid out",
+   "outcomes": [
+    "Knowledge: say that a strong case links a claim to proof with a reason — and that the reason is the glue.",
+    "Skill (C4): build a claim → proof → reason chain where the reason really connects the two.",
+    "Integration (C7): lay out your own claim → proof → reason as Build Bit 2 of the Truth Test."
+   ],
+   "setup": [
+    "Place Worksheet 2.7(Claim, Proof, Reason) as a Moodle copy.",
+    "Open the ‘Claim-proof-reason' Quick Reference on screen for the mini-lesson.",
+    "Prepare one worked claim → proof → reason chain on a shared Zoom whiteboard.",
+    "Enable DaVinci (helps test whether a reason connects proof to claim; never writes the reason for them)."
+   ],
+   "prework": [
+    "Gather your proof and number-proof from Weeks 1–6",
+    "/mod/ws-ee-5"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 2.7— Claim, Proof, Reason",
+     "desc": "Build a claim → proof → reason chain, sharpen a partner's reason, and lay out your own as Build Bit 2.",
+     "role": "The student's record; captures Build Bit 2 of the term project.",
+     "path": "/mod/ws-ee-7"
+    },
+    {
+     "name": "Claim-proof-reason — Quick Reference",
+     "desc": "A one-pager: claim = what you say; proof = what you can check; reason = why the proof backs the claim. The reason is the glue people forget.",
+     "role": "Shared on screen to anchor the mini-lesson and the build.",
+     "path": "/mod/claim-proof-reason"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps the learner test whether a reason really connects proof to claim; never writes the reason for them.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — my proof and numbers",
+     "mode": "Group",
+     "note": "From Weeks 1–6 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Claim → proof → reason (mini-lesson + Build Bit 2 overview)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Build my chain (build + share)",
+     "mode": "Individual → Group",
+     "note": "Worksheet 2.7· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Sharpen the reason (peer + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Log my claim-proof-reason (Build Bit 2 into my Truth Test)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked chain. Keep building my chain, sharpening the reason, and logging Build Bit 2 as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — my proof and numbers (0:00–0:10) · Core",
+     "purpose": "pull together everything learners have gathered so far, ready to give it a shape.",
+     "teach": [
+      "Over Weeks 1–6 learners have gathered proof, rated it strong or weak, and added a number-proof checked for tricks. Today they stop gathering and start BUILDING — giving that pile a shape. Reconnect them to all the proof they're holding.",
+      "This is a build week (Build Bit 2), so the energy shifts from ‘find more' to ‘put it together'. Remind them the goal today is structure, not new proof."
+     ],
+     "launch": "Whole group, warm. Ask learners to count up, in the chat, how many pieces of proof their Truth Test has so far — including the number-proof.",
+     "say": [
+      "“You've gathered a lot: proof, strong and weak, and a number checked for tricks.”",
+      "“Today we stop gathering and start building. In the chat: how many pieces of proof does your Truth Test have so far?”"
+     ],
+     "steps": [
+      "Gather all your proof and number-proof in one place.",
+      "In the chat, share how many pieces you have."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when learners have their proof together and know today is a build day. Pair anyone short on proof with a partner to think aloud.",
+     "debrief": "",
+     "stretch": "Ready learners pick, in advance, which one piece of proof is their strongest — they'll build their chain around it.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Claim → proof → reason (mini-lesson + Build Bit 2 overview) (0:10–0:26) · Core",
+     "purpose": "teach the claim-proof-reason chain and overview Build Bit 2 before the build.",
+     "teach": [
+      "The big idea for this build week: a strong case has three linked parts. The CLAIM is what you say is true. The PROOF is what you can check. The REASON is why that proof backs the claim — and the reason is the glue people forget. Proof doesn't speak for itself; you have to say how it connects.",
+      "Here's the move that makes it click: two people can have the same claim and the same proof but a weak reason in between, and the case falls apart. ‘My game improves reaction time (claim). A test showed players reacted faster (proof). That's because the game makes you spot and tap targets quickly — the same skill as fast reactions (reason).' Take the reason away and the proof just floats there.",
+      "Keep it kid-sized — do NOT call it ‘CER' or ‘argumentation'. Say claim, proof, reason, and ‘the reason is the glue'. Build Bit 2 is simply: lay out your own claim → proof → reason so your case holds together. Overview it now so learners know where the three build steps are heading.",
+      "Worked example to model: build one chain live on the whiteboard, then try a bad reason (‘because I like the game') and show how it doesn't actually connect the proof to the claim. Same claim, same proof, weak glue."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Build one claim → proof → reason chain on the shared Zoom whiteboard, then swap in a weak reason so the group sees the glue fail.",
+     "say": [
+      "“A strong case has three parts. Claim — what you say. Proof — what you can check. Reason — why the proof backs the claim.”",
+      "“The reason is the glue everyone forgets. Watch: same claim, same proof, but a weak reason — see how it falls apart?”",
+      "“This is Build Bit 2: you'll lay out your OWN claim → proof → reason so your case holds together.”"
+     ],
+     "steps": [
+      "Watch one chain built, then watch a weak reason break it.",
+      "As a group, say the reason that connects one proof to one claim."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners add a second proof to the same claim and write the reason for THAT one too.",
+     "pitfall": "skipping the reason and assuming the proof ‘obviously' backs the claim — model a broken reason so the glue is visible.",
+     "links": [
+      [
+       "Reference: ",
+       "Claim-proof-reason — Quick Reference",
+       "/mod/claim-proof-reason",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Build my chain (0:26–0:46) · Core",
+     "purpose": "build a claim → proof → reason chain of your own, independently.",
+     "teach": [
+      "Learners build their own chain for the first time: their claim, their strongest proof, and the reason that connects them. This is independent build work — each learner owns their own chain.",
+      "Common trip-up: writing a reason that just repeats the claim (‘the proof backs it because it's true'). Push with ‘what is it ABOUT the proof that makes the claim more believable?' The reason should explain the connection, not restate the claim."
+     ],
+     "launch": "Independent on Worksheet 2.7, with the worked chain still on screen as a model. Learners build quietly; circulate the breakout rooms to nudge reasons.",
+     "say": [
+      "“Build your chain: your claim, your strongest proof, and the reason that connects them.”",
+      "“The reason has to explain WHY the proof backs the claim — not just repeat the claim.”"
+     ],
+     "steps": [
+      "Write your claim, then your strongest proof.",
+      "Write the reason that connects the proof to the claim."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few learners share their chain. Surface one reason that just repeats the claim and, together, sharpen it into a real connection. Praise reasons that explain the link.",
+     "stretch": "Experts build a second chain for a proof that works AGAINST their claim — and write that reason honestly too.",
+     "pitfall": "a reason that restates the claim instead of connecting the proof — ask ‘what about the proof makes the claim believable?'",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.7",
+       "/mod/ws-ee-7",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Sharpen the reason (0:46–1:06) · Core",
+     "purpose": "test whether a partner's proof really backs their claim, and sharpen the reason.",
+     "teach": [
+      "Learners swap chains and sharpen each other's REASON — the one part most likely to be weak. This is a team-sharpen, not a rebuild: they help their partner make the glue stronger, and keep their own chain their own.",
+      "The key question they ask each other is: ‘does this proof really back this claim, and does the reason say why?' Common trip-up is being too polite to push. Coach them that the best help is an honest ‘I don't see how the proof connects yet' — kindly."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Partners read each other's chain and sharpen only the reason — the owner writes the improved version.",
+     "say": [
+      "“Read your partner's chain. Does the proof really back the claim? Does the reason say WHY?”",
+      "“Be kind and honest — ‘I don't see the link yet' is the most helpful thing you can say.”"
+     ],
+     "steps": [
+      "Read your partner's claim → proof → reason.",
+      "Tell them one way to make the reason connect more clearly."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a reason before and after sharpening. Draw out that a strong reason names exactly how the proof backs the claim — the glue is visible.",
+     "stretch": "Experts find a case where the proof is strong but the reason still doesn't fit the claim — and explain the mismatch.",
+     "pitfall": "rewriting a partner's whole chain instead of sharpening the reason — the owner keeps ownership; partners only sharpen.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.7",
+       "/mod/ws-ee-7",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Log my claim-proof-reason — Build Bit 2 into my Truth Test (1:06–1:22) · Core",
+     "purpose": "lay out your sharpened claim → proof → reason as Build Bit 2 of the Truth Test.",
+     "teach": [
+      "Learners lock in Build Bit 2: their sharpened claim → proof → reason, written out cleanly in their Truth Test. This is the structured case they'll weigh next week — so it needs to be clear and honest.",
+      "Guide the logging: the reason must be the sharpened one, not the first draft. Encourage them to log more than one proof-and-reason if they have them — real cases rest on more than a single piece. Make sure the chain reads top to bottom: claim, then proof, then the reason that joins them."
+     ],
+     "launch": "Independent on Worksheet 2.7; DaVinci open to test whether the reason connects. Remind them DaVinci can be wrong, and must never write the reason for them.",
+     "say": [
+      "“Write your sharpened chain into your Truth Test — this is Build Bit 2.”",
+      "“Use the better reason, not your first draft. Next week you'll weigh this whole case.”"
+     ],
+     "steps": [
+      "Write your claim → proof → reason cleanly into your Truth Test.",
+      "Add a second proof-and-reason if you have one."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners read their Build Bit 2 chain aloud; check each reason truly connects. Then hand into the journal.",
+     "stretch": "Experts lay out two chains — one for and one against their claim — so next week they can weigh both sides.",
+     "pitfall": "logging the first-draft reason instead of the sharpened one — make sure the improved reason is the one that gets saved.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.7",
+       "/mod/ws-ee-7",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 8,
+   "title": "Should I Believe This?",
+   "type": "Learn",
+   "lead_competency": "C3 Evidence & Analysis · C4 Reasoning",
+   "level_band": "L2→L3",
+   "driving_question": "Adding it all up — how good is my proof so far?",
+   "about": "Learners have a structured case — claim, proof, reason. Now they have to make a call: adding it all up, how good is the proof? This week teaches weighing — count strong vs weak, for vs against, and decide. The most important lesson is that ‘not sure yet' is a fair, honest verdict when the proof is thin. Learning to weigh, and to hold back when the proof isn't enough, is the real mark of an investigator.",
+   "seeds": "The first verdict written here, and the ‘what would change my mind?' habit, carry into the final weeks of the Truth Test as learners keep testing their claim.",
+   "build_bit": null,
+   "artifact": "Truth Test — proof weighed, first verdict written",
+   "outcomes": [
+    "Knowledge: say that you weigh proof by counting strong vs weak and for vs against — and that ‘not sure yet' is a fair call.",
+    "Skill (C3/C4): weigh a set of proofs and reach a verdict you can explain.",
+    "Integration (C7): weigh your own proof so far and write a first verdict for the Truth Test."
+   ],
+   "setup": [
+    "Place Worksheet 2.8(Should I Believe This?) as a Moodle copy.",
+    "Open the ‘Weighing proof' Quick Reference on screen for the mini-lesson.",
+    "Prepare a ‘scales' image and one mixed set of proofs on a shared Zoom whiteboard.",
+    "Enable DaVinci (helps lay out proof for and against; never gives the verdict)."
+   ],
+   "prework": [
+    "Re-read your Build Bit 2 claim → proof → reason",
+    "/mod/ws-ee-7"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 2.8— Should I Believe This?",
+     "desc": "Weigh a set of proofs to a verdict, write what would change your mind, and reach a first verdict for your Truth Test.",
+     "role": "The student's record; writes the first verdict for the term project.",
+     "path": "/mod/ws-ee-8"
+    },
+    {
+     "name": "Weighing proof — Quick Reference",
+     "desc": "A one-pager: put the proof on the scales — strong vs weak, for vs against; three verdicts — true, not true, not sure yet; ‘not sure yet' is honest when proof is thin.",
+     "role": "Shared on screen to anchor the mini-lesson and the weighing.",
+     "path": "/mod/weighing-proof"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps the learner lay out proof for and against; never issues the verdict — the learner decides.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — my claim-proof-reason",
+     "mode": "Group",
+     "note": "From Week 7 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Weighing proof — and it's OK to say ‘not sure yet' (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Weigh these proofs (weigh + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 2.8· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "What would change my mind? (write + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Weigh my own proof — first verdict (into my Truth Test)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked weighing. Keep weighing a given set, the change-my-mind test, and my own first verdict as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — my claim-proof-reason (0:00–0:10) · Core",
+     "purpose": "bring back the Build Bit 2 chain so learners have a case ready to weigh.",
+     "teach": [
+      "Last week learners built Build Bit 2 — their claim, proof, and the reason connecting them. Today they weigh that case and reach a first verdict, so start by getting the chain back in front of them.",
+      "Remind them of the three checks and the ‘compared to what?' habit — all of it feeds into weighing. Today's new idea is that after gathering and structuring, an investigator has to make a CALL."
+     ],
+     "launch": "Whole group, warm. Ask learners to reread their Build Bit 2 chain and, in the chat, drop their claim in one line.",
+     "say": [
+      "“Last week you built your case: claim, proof, reason.”",
+      "“Today you weigh it and make a first call. In the chat: what's your claim, in one line?”"
+     ],
+     "steps": [
+      "Reread your Build Bit 2 claim → proof → reason.",
+      "In the chat, share your claim in one line."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when learners have their chain open and know today they'll reach a verdict. Pair anyone without a full chain with a partner.",
+     "debrief": "",
+     "stretch": "Ready learners predict their verdict now — true, not true, or not sure yet — to test against after weighing.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Weighing proof — and it's OK to say ‘not sure yet' (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach how to weigh proof and reach a verdict — including ‘not sure yet'.",
+     "teach": [
+      "The big idea: once you've gathered and structured your proof, you weigh it. Picture a set of scales. On them you put your proof — strong vs weak, and for vs against the claim. Then you look at which way they tip. Weighing isn't counting pieces; one strong proof can outweigh three weak ones.",
+      "There are three honest verdicts: true, not true, and ‘not sure yet'. The third one matters most this week. If the proof is thin, or the strong proof is split for and against, ‘not sure yet' is the fair, honest call — not a failure. Real investigators say it all the time.",
+      "Keep it kid-sized: don't say ‘conclusion' or ‘weight of evidence' formally — say ‘weigh the proof', ‘put it on the scales', and ‘verdict'. Tie it together: strong vs weak (Weeks 1–4), the numbers (Weeks 5–6), and the reason (Week 7) all land here as what goes on the scales.",
+      "Worked example to model: put a mixed set of proofs on the whiteboard scales — two strong for, one weak against — and think aloud to a verdict. Then change it to one weak for, one weak against, and show how ‘not sure yet' becomes the honest answer."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Draw scales on the shared Zoom whiteboard and place proofs on each side, thinking aloud as they tip — then show a case that lands on ‘not sure yet'.",
+     "say": [
+      "“Weighing proof is like using scales: strong vs weak, for vs against. Which way does it tip?”",
+      "“It's not about counting pieces — one strong proof can outweigh three weak ones.”",
+      "“And here's the big one: ‘not sure yet' is a real, honest verdict. If the proof is thin, that's the fair call.”"
+     ],
+     "steps": [
+      "Watch a mixed set of proofs weighed to a verdict.",
+      "As a group, decide which way one set of scales tips — or if it's ‘not sure yet'."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners name what one piece of proof would need to be added to tip a ‘not sure yet' into a clear verdict.",
+     "pitfall": "treating ‘not sure yet' as a cop-out — frame it as the honest, grown-up call when the proof isn't enough.",
+     "links": [
+      [
+       "Reference: ",
+       "Weighing proof — Quick Reference",
+       "/mod/weighing-proof",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Weigh these proofs (0:26–0:46) · Core",
+     "purpose": "weigh a given set of proofs and reach a verdict you can explain.",
+     "teach": [
+      "Learners practise on a shared set first: a claim with a mix of strong/weak and for/against proofs. They weigh it and reach a verdict — true, not true, or not sure yet — and say why.",
+      "Common trip-up: counting pieces instead of weighing strength. Push with ‘is that your strongest proof, or just your most proof?' Also watch for learners who refuse ‘not sure yet' — remind them it's a real option here."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with the proof set. Model one piece being placed on the scales first on screen.",
+     "say": [
+      "“Weigh this set: which proofs are strong, which are weak, which are for and against?”",
+      "“Reach a verdict — true, not true, or not sure yet — and be ready to say why.”"
+     ],
+     "steps": [
+      "On the shared whiteboard, sort the proofs onto for/against and strong/weak.",
+      "Write your team's verdict and one sentence of why."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few teams share their verdict and reasoning. Surface two teams who reached different verdicts from the same proof — and talk about why that can happen honestly.",
+     "stretch": "Experts reach a verdict, then say how confident they are and which single proof is doing the most work.",
+     "pitfall": "counting pieces instead of weighing strength — redirect to ‘which proof is strongest, for and against?'",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.8",
+       "/mod/ws-ee-8",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · What would change my mind? (0:46–1:06) · Core",
+     "purpose": "name the proof that would flip your verdict — the change-my-mind test.",
+     "teach": [
+      "Learners name what would change their mind: the one piece of proof that would flip their verdict. This is a powerful habit — it keeps an investigator honest and shows whether their verdict rests on real proof.",
+      "Common trip-up: saying ‘nothing would change my mind'. Gently push back — if nothing could change it, it's not really a verdict based on proof, it's a belief. Everyone should be able to name at least one thing that would flip them."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each learner writes the change-my-mind proof for the verdict they reached, then tests it on their partner.",
+     "say": [
+      "“For your verdict, what's the one piece of proof that would flip it?”",
+      "“If you can't name anything, your verdict might be a belief, not a call based on proof.”"
+     ],
+     "steps": [
+      "Write the one piece of proof that would change your verdict.",
+      "Tell your partner, and check it really would flip you."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a change-my-mind proof. Draw out that being able to name one is a sign of a strong, honest verdict — and that ‘nothing' is a warning sign.",
+     "stretch": "Experts name a change-my-mind proof for BOTH a ‘true' and a ‘not sure yet' verdict — what would move each.",
+     "pitfall": "‘nothing would change my mind' — press for at least one honest piece of proof that would flip it.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.8",
+       "/mod/ws-ee-8",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Weigh my own proof — first verdict — into my Truth Test (1:06–1:22) · Core",
+     "purpose": "weigh your own proof so far and write a first verdict for the Truth Test.",
+     "teach": [
+      "Learners weigh their own Build Bit 2 case and write a first verdict. ‘First' matters — the Truth Test runs on, so this is an honest checkpoint, not the end. Many will land on ‘not sure yet', and that's a healthy result this early.",
+      "Guide the weighing: they put their own proof on the scales — strong vs weak, for vs against — reach a verdict, and write the change-my-mind proof beside it. Steer anyone forcing a ‘true' verdict on thin proof back to ‘not sure yet'. The verdict must match what the proof actually supports."
+     ],
+     "launch": "Independent on Worksheet 2.8; DaVinci open to help lay out proof for and against. Remind them DaVinci can be wrong and never gives the verdict — they decide.",
+     "say": [
+      "“Weigh your own proof so far: strong vs weak, for vs against. What's your first verdict?”",
+      "“If the proof is thin, ‘not sure yet' is the honest call. Write what would change your mind too.”"
+     ],
+     "steps": [
+      "Weigh your own proof and write a first verdict — true, not true, or not sure yet.",
+      "Write the one piece of proof that would change it."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share their first verdict and what would change it; praise honest ‘not sure yet' calls. Then hand into the journal.",
+     "stretch": "Experts write what they'd go looking for next to move their ‘not sure yet' toward a clear verdict.",
+     "pitfall": "forcing a ‘true' verdict on thin proof — steer to ‘not sure yet' when the proof doesn't carry it.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.8",
+       "/mod/ws-ee-8",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 9,
+   "title": "Make My Truth Test Work",
+   "type": "Build",
+   "lead_competency": "C6 Investigation & Problem Solving · C7 Metacognition",
+   "level_band": "L2→L3",
+   "driving_question": "Where is my Truth Test weak, and how do I fix it?",
+   "about": "By now each learner has a whole Truth Test — a claim, a proof list, sources checked, numbers, and a claim-proof-reason structure. The best investigators don't just build; they stress-test their own work before anyone else does. This week learners hunt for the weakest link in their OWN case and fix it. That's a big thinking-about-your-own-thinking move, and it's exactly what turns a shaky project into a strong one before the showcase.",
+   "seeds": "The weak spots found and the fixes logged this week become Build Bit 3; a hole-free Truth Test is what gets made clear in Week 10 and judged for confidence in Week 11.",
+   "build_bit": "Build Bit 3",
+   "artifact": "Build Bit 3 — weak spots found and fixed",
+   "outcomes": [
+    "Knowledge: say what a ‘weakest link' is and name three ways to fix weak proof — strengthen it, replace it, or add one more piece.",
+    "Skill (C6): run the three checks on your OWN proof and find the shakiest part of your case.",
+    "Integration (C7): take a partner's red-team feedback, decide what to fix, and log the fixes into your Truth Test."
+   ],
+   "setup": [
+    "Place Worksheet 2.9(Make My Truth Test Work) as a Moodle copy.",
+    "Open each learner's Truth Test so far (claim, proof list, checks, numbers) and the Journal.",
+    "Load the ‘Find your weakest link — Quick Reference' on a shared screen.",
+    "Set up red-team pairs in advance so partners can swap Truth Tests quickly in breakouts.",
+    "Enable DaVinci (helps spot a weak proof to strengthen; never decides the verdict)."
+   ],
+   "prework": [
+    "Re-read your own Truth Test so far — claim, proof list, checks and numbers",
+    "/mod/ws-ee-8"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 2.9— Make My Truth Test Work",
+     "desc": "A self-check of your own proof with the three checks, a red-team page where a partner pokes holes, and a fix-log for your Truth Test.",
+     "role": "The student's record; captures Build Bit 3.",
+     "path": "/mod/ws-ee-9"
+    },
+    {
+     "name": "Find your weakest link — Quick Reference",
+     "desc": "A one-pager: the three checks turned on your OWN work; how to spot the shakiest proof; three fixes — strengthen, replace, add one more piece.",
+     "role": "Shared on screen to anchor the mini-lesson and the self-check.",
+     "path": "/mod/weakest-link"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps spot which proof looks weakest and suggest a way to strengthen it; the learner decides what to fix.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — the Truth Test so far",
+     "mode": "Group",
+     "note": "From Week 8 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Find your weakest link (mini-lesson) + Build Bit 3",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Self-check build — the three checks on my own proof",
+     "mode": "Individual → Group",
+     "note": "Worksheet 2.9· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Peer red-team — a partner pokes holes",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Log my fixes into the Truth Test (Build Bit 3)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked example of a weak-vs-fixed proof. Keep the self-check, the red-team, and logging fixes as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — the Truth Test so far (0:00–0:10) · Core",
+     "purpose": "bring the whole project back into view so learners can stress-test it as one piece.",
+     "teach": [
+      "Learners have built a lot: a claim, a proof list, sources they checked, numbers, and a claim-proof-reason structure. Start by having them lay all of it out in front of them so they can see the whole case at once — you can't find a weak spot in something you can't see.",
+      "This week flips the job. For eight weeks they built up their Truth Test; now they turn the same three checks on their OWN work to find where it's shaky. Frame it as what real investigators do — poke holes in your own case before anyone else can."
+     ],
+     "launch": "Whole group, warm. Ask each learner to open their Truth Test and skim it top to bottom. On screen, show a simple ‘whole case' map — claim → proof list → checks → numbers → reason → verdict.",
+     "say": [
+      "“Open your Truth Test and read it like a stranger would. You've built a claim, a proof list, checks, numbers, and a reason.”",
+      "“This week we do something new: we hunt for the WEAKEST part of your own case — and fix it. In the chat: which part of your case do you already feel unsure about?”"
+     ],
+     "steps": [
+      "Open your Truth Test and read the whole thing top to bottom.",
+      "In the chat, name the part you feel least sure about."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when every learner has their full Truth Test open and has named one shaky-feeling part. Help anyone whose pieces are scattered to gather them first.",
+     "debrief": "",
+     "stretch": "Ready learners rank their whole case into ‘solid / okay / shaky' before the mini-lesson even starts.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Find your weakest link (mini-lesson) + Build Bit 3 (0:10–0:26) · Core",
+     "purpose": "teach how to find the weakest link and introduce Build Bit 3 before learners self-check.",
+     "teach": [
+      "The big idea: a case is only as strong as its weakest link. One shaky proof or one weak reason can sink a whole Truth Test, even if everything else is great. So the smart move is to find that weakest link on purpose and fix it.",
+      "How to find it: run the three checks on each piece of your OWN proof — can you check it? would the source really know? is there more than one piece? The proof with the most ‘no' answers is your weakest link. It usually feels uncomfortable to admit, which is exactly why learners skip it — so make finding one a win, not a failure.",
+      "Three ways to fix a weak proof: STRENGTHEN it (find a better source or a second piece), REPLACE it (swap in stronger proof), or ADD one more piece (so it's not standing alone). Keep the words kid-sized — ‘weakest link', ‘fix', ‘red-team' — no formal error analysis.",
+      "Build Bit 3 is this week's piece of the project: the weak spots you find and the fixes you make. Worked example to model: claim ‘our club is growing' with proof ‘it feels busier' (weak — can't check, one person's feeling) → fix by replacing it with ‘sign-up list went from 8 to 19' (checkable, more than one data point)."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from one real-looking Truth Test with a planted weak link. Run the three checks on it live and ask the group ‘which piece is the weakest link?'",
+     "say": [
+      "“A chain breaks at its weakest link — and so does a case. One shaky proof can sink the whole thing.”",
+      "“To find yours, run the three checks on each of your own proofs. The one with the most ‘no' answers is your weakest link.”",
+      "“Then fix it three ways: strengthen it, replace it, or add one more piece. That's Build Bit 3.”"
+     ],
+     "steps": [
+      "Watch the three checks run on a sample Truth Test to spot its weakest link.",
+      "As a group, pick a fix — strengthen, replace, or add one more piece."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners name a weakest link that isn't a proof at all — a shaky REASON that doesn't quite connect the proof to the claim.",
+     "pitfall": "learners defending every piece instead of hunting for a weak one — make finding a weakest link the goal, and praise honesty.",
+     "links": [
+      [
+       "Reference: ",
+       "Find your weakest link — Quick Reference",
+       "/mod/weakest-link",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Self-check build — the three checks on my own proof (0:26–0:46) · Core",
+     "purpose": "run the three checks on your own proof list and name your weakest link.",
+     "teach": [
+      "Now learners turn the three checks inward. For each piece of their own proof they ask: can I check it? would the source really know? is there more than one piece? They mark each proof as strong, okay, or shaky — and circle the single weakest link.",
+      "The hard part is honesty. It's tempting to rate your own proof generously. Push with ‘would this convince someone who disagrees with you?' If a learner says everything is strong, challenge them to find at least one ‘okay' or ‘shaky' piece — nearly every case has one."
+     ],
+     "launch": "Independent on Worksheet 2.9with each learner's own proof list open. Model one proof on screen first, running all three checks aloud. DaVinci open to help spot a weak-looking piece.",
+     "say": [
+      "“Go through your own proof list. For each piece, run the three checks and mark it strong, okay, or shaky.”",
+      "“Be honest — would it convince someone who disagrees? Then circle your single weakest link.”"
+     ],
+     "steps": [
+      "Run the three checks on each piece of your own proof and mark it strong/okay/shaky.",
+      "Circle your weakest link — the shakiest piece of your case."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few learners share the weakest link they found and why the three checks flagged it. Celebrate honest ‘shaky' ratings — finding a weak spot is the win, not a loss.",
+     "stretch": "Experts find TWO weak links and decide which one matters more to the claim.",
+     "pitfall": "rating your own proof too kindly — the test is ‘would it convince someone who disagrees?'",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.9",
+       "/mod/ws-ee-9",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Peer red-team — a partner pokes holes (0:46–1:06) · Core",
+     "purpose": "let a partner try to find holes you missed, and listen for the useful ones.",
+     "teach": [
+      "Red-teaming is when a friend tries hard to poke holes in your case — not to be mean, but to find the weak spots you're too close to see. Partners swap Truth Tests and each hunts for the shakiest proof and any reason that doesn't quite connect.",
+      "Set the tone carefully: red-team feedback is a gift, and the receiver's job is to LISTEN, not defend. Give partners sentence starters like ‘I wasn't sure how you could check this…' Remind them to be kind and specific — poke the proof, not the person. Not every hole is real; the owner decides which ones to fix next activity."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Partners swap worksheets on the shared whiteboard. Each writes 2–3 holes they found on the other's red-team page. Keep a timer so both get a turn.",
+     "say": [
+      "“Red-team your partner's Truth Test: hunt for the weakest link and any reason that doesn't connect. Be kind, be specific — poke the proof, not the person.”",
+      "“When it's your turn to receive, just listen and write it down. You decide what to fix next.”"
+     ],
+     "steps": [
+      "Read your partner's Truth Test and write 2–3 holes you found.",
+      "Receive your partner's holes — listen and note them, don't defend yet."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share one hole that was genuinely useful. Draw out that the best red-team notes point at a specific proof or reason, not a vague ‘it's weak'. Normalise that receiving holes feels hard — and is how cases get strong.",
+     "stretch": "Experts red-team by asking ‘what proof would go AGAINST this claim?' — the hardest hole to find.",
+     "pitfall": "red-teaming turning into arguing — the receiver only listens and records this round.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.9",
+       "/mod/ws-ee-9",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Log my fixes into the Truth Test — Build Bit 3 (1:06–1:22) · Core",
+     "purpose": "decide which holes to fix and log the fixes into the Truth Test.",
+     "teach": [
+      "Now learners pull their self-check and their partner's red-team together and decide what to actually fix. They pick their weakest link (and maybe one more) and choose a fix: strengthen it, replace it, or add one more piece. Then they log it — that log IS Build Bit 3.",
+      "Guide the decisions: they don't have to fix everything, but they must fix the weakest link. If a fix needs proof they don't have yet, they write the plan — ‘I'll look for ___ before the showcase'. A clear ‘here's what was weak and here's how I fixed it' is exactly what makes the Truth Test showcase-ready."
+     ],
+     "launch": "Independent on Worksheet 2.9; DaVinci open to suggest how to strengthen a weak proof. Remind them DaVinci can be wrong — they decide the fix and keep the verdict.",
+     "say": [
+      "“Look at your self-check and your partner's holes together. Pick your weakest link and choose a fix: strengthen, replace, or add one more piece.”",
+      "“Write it in your fix-log — what was weak, and exactly how you're fixing it. That's Build Bit 3.”"
+     ],
+     "steps": [
+      "Choose your weakest link (and maybe one more) to fix.",
+      "Log the fix — what was weak and how you're fixing it — into your Truth Test."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share their weakest link and the fix they chose. Check each fix actually targets the weak spot, then hand into the journal.",
+     "stretch": "Experts log a fix AND write how they'll know the fix worked — what the stronger proof should show.",
+     "pitfall": "logging a vague fix like ‘make it better' — push for a specific strengthen, replace, or add.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.9",
+       "/mod/ws-ee-9",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 10,
+   "title": "Make It Clear & Strong",
+   "type": "Build",
+   "lead_competency": "C4 Reasoning · C6 Investigation",
+   "level_band": "L2→L3",
+   "driving_question": "How do I make my Truth Test clear for other people?",
+   "about": "A Truth Test can be strong and still fail if nobody else can follow it. Last week learners made their case solid; this week they make it CLEAR. Good investigators don't just find the truth — they explain it so others get it fast. Learning to lead with your claim, show your best proof, give the reason, and land the verdict is a real communication skill, and it's what turns a strong case into a great showcase.",
+   "seeds": "The clear explanation drafted and polished this week becomes Build Bit 4; it's what gets a confidence level in Week 11 and gets presented in the Week 12 showcase.",
+   "build_bit": "Build Bit 4",
+   "artifact": "Build Bit 4 — clear explanation drafted and polished",
+   "outcomes": [
+    "Knowledge: name the clear order for explaining a case — claim, then best proof, then reason, then verdict.",
+    "Skill (C4): draft an explanation that leads with the claim and shows the strongest proof first.",
+    "Integration (C6): use a partner's ‘did you get it?' feedback to polish the explanation showcase-ready."
+   ],
+   "setup": [
+    "Place Worksheet 2.10(Make It Clear & Strong) as a Moodle copy.",
+    "Open each learner's fixed, stronger Truth Test from Week 9 and the Journal.",
+    "Load the ‘Say it so others get it — Quick Reference' on a shared screen.",
+    "Set up feedback pairs so partners can listen to each other's explanations in breakouts.",
+    "Enable DaVinci (helps make a sentence clearer; never writes the explanation for the learner)."
+   ],
+   "prework": [
+    "Re-read your fixed Truth Test from Week 9 — claim, best proof, reason, verdict",
+    "/mod/ws-ee-9"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 2.10— Make It Clear & Strong",
+     "desc": "A draft frame for your explanation (claim → best proof → reason → verdict), a partner feedback page, and a polish checklist.",
+     "role": "The student's record; captures Build Bit 4.",
+     "path": "/mod/ws-ee-10"
+    },
+    {
+     "name": "Say it so others get it — Quick Reference",
+     "desc": "A one-pager: the clear order (claim → best proof → reason → verdict); how to pick your BEST proof; tips to cut confusing words.",
+     "role": "Shared on screen to anchor the mini-lesson and the draft.",
+     "path": "/mod/say-it-clear"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps make a sentence clearer or spot a confusing word; the learner writes and owns the explanation.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — my stronger Truth Test",
+     "mode": "Group",
+     "note": "From Week 9 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Say it so others get it (mini-lesson) + Build Bit 4",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Draft my explanation (claim → best proof → reason → verdict)",
+     "mode": "Individual → Group",
+     "note": "Worksheet 2.10· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Peer feedback — did they actually get it?",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Polish and prep for the showcase (Build Bit 4)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked example of the clear order. Keep the draft, the peer feedback, and the polish as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — my stronger Truth Test (0:00–0:10) · Core",
+     "purpose": "bring back last week's fixed case so learners can now focus on explaining it.",
+     "teach": [
+      "Last week learners found their weakest link and fixed it — their Truth Test is now stronger and hole-free. Start by having them re-read it and notice how the fix made it better. A quick win before a new challenge keeps momentum.",
+      "Then shift the goal: being right isn't enough if no one else can follow you. This week is about making the case CLEAR so an audience gets it fast. Frame clear explaining as a power — the truth only helps people if they can understand it."
+     ],
+     "launch": "Whole group, warm. Ask each learner to re-read their fixed Truth Test and drop one word in the chat for how strong it feels now. Show the two-part goal on screen — ‘strong' (done last week) → ‘clear' (this week).",
+     "say": [
+      "“Last week you fixed your weakest link — your Truth Test is stronger now. Re-read it and feel the difference.”",
+      "“This week: being right isn't enough if nobody can follow you. We make it CLEAR. In the chat: one word for how strong your case feels now.”"
+     ],
+     "steps": [
+      "Re-read your fixed Truth Test from last week.",
+      "Drop one word in the chat for how strong it feels now."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when learners can state their claim and their best proof out loud. Help anyone whose Week-9 fix is unfinished to note it before drafting.",
+     "debrief": "",
+     "stretch": "Ready learners say their whole case in one breath — a first try at being clear and quick.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Say it so others get it (mini-lesson) + Build Bit 4 (0:10–0:26) · Core",
+     "purpose": "teach the clear order for an explanation before learners draft one.",
+     "teach": [
+      "The big idea: say it so others get it. Audiences follow a case best in one clear order — CLAIM first (what you're saying is true), then your BEST proof (your single strongest piece, shown first), then the REASON (how that proof backs the claim), then the VERDICT (your final call). Lead with your strongest, not your weakest.",
+      "Why ‘best proof first': people decide fast whether to keep listening. If you open with your strongest, checkable proof, you've got them; if you open with your shakiest, you've lost them. This is a C4 reasoning move — ordering your case so the logic lands.",
+      "Keep it clear: short sentences, plain words, cut anything a listener would have to ask about. If a word needs explaining, swap it for a simpler one. No jargon — if the learner wouldn't say it to a friend, cut it.",
+      "Build Bit 4 is this week's piece: the clear explanation, drafted and polished. Worked example to model: claim ‘our lunch line is too slow' → best proof ‘we timed it: average wait was 11 minutes across five days' → reason ‘11 minutes eats a third of lunch, so it's too slow' → verdict ‘I'm pretty sure the line is too slow.' Show how leading with the timed proof makes it land."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from one example said two ways — a muddled version, then the clear claim→best proof→reason→verdict version. Ask the group which they followed better and why.",
+     "say": [
+      "“Here's the clear order: claim first, then your BEST proof, then the reason, then your verdict.”",
+      "“Lead with your strongest proof — people decide fast whether to keep listening.”",
+      "“Keep words simple. If a listener would have to ask what you mean, swap it for an easier word. That's Build Bit 4.”"
+     ],
+     "steps": [
+      "Watch one case said two ways — muddled, then clear.",
+      "As a group, pick the BEST proof to lead with and say why."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners add a one-line ‘hook' opener before the claim that makes an audience want to listen — without overselling.",
+     "pitfall": "dumping every proof in a pile — clear means choosing your BEST proof to lead with, not listing them all.",
+     "links": [
+      [
+       "Reference: ",
+       "Say it so others get it — Quick Reference",
+       "/mod/say-it-clear",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Draft my explanation (0:26–0:46) · Core",
+     "purpose": "draft an explanation in the clear order, leading with the best proof.",
+     "teach": [
+      "Now learners write their explanation using the frame: claim → best proof → reason → verdict. The key choice is which proof is their BEST — the strongest, most checkable piece — and putting it first. Everything else is support.",
+      "Watch for two things: burying the claim (it should be the first thing) and leading with weak proof. If a learner isn't sure which proof is best, send them back to their Week-9 strong/okay/shaky marks — the strongest one leads. Drafts can be rough; clarity gets polished after feedback."
+     ],
+     "launch": "Independent on Worksheet 2.10with each learner's Truth Test open. Model filling the frame on screen with the sample case first. DaVinci open to help make one sentence clearer.",
+     "say": [
+      "“Fill the frame: claim first, then your BEST proof, then the reason, then your verdict.”",
+      "“Which of your proofs is strongest? That's the one you lead with.”"
+     ],
+     "steps": [
+      "Write your claim, then your best proof, then the reason, then your verdict.",
+      "Read it back — did you lead with your STRONGEST proof?"
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few learners read their claim and best proof aloud. Draw out whether the claim came first and whether the proof they led with was really their strongest.",
+     "stretch": "Experts draft two openers — one leading with the best proof, one with a surprising fact — and pick which lands better.",
+     "pitfall": "hiding the claim in the middle — the claim goes first so listeners know what you're proving.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.10",
+       "/mod/ws-ee-10",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Peer feedback — did they actually get it? (0:46–1:06) · Core",
+     "purpose": "find out if a listener truly understood, and what was confusing.",
+     "teach": [
+      "The real test of clear is whether a listener gets it. Learners read their explanation to a partner, then the partner says it back in their own words and names anything confusing. If the partner can't say it back, it wasn't clear yet — and that's useful, not a failure.",
+      "Coach the feedback to be specific and kind: ‘the part I got was ___' and ‘the part I'd fix was ___'. Teach receivers to resist explaining what they MEANT — if they had to explain it, the words need fixing, not the listener. The owner collects the confusing spots to polish next activity."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). One reads their explanation; the partner says it back and names one confusing spot. Swap. Keep a timer so both get a turn.",
+     "say": [
+      "“Read your explanation to your partner. Then they say it back in their OWN words and name one confusing spot.”",
+      "“If they can't say it back, it's not clear yet — that's exactly what we want to find now.”"
+     ],
+     "steps": [
+      "Read your explanation to your partner.",
+      "Listen as they say it back — write down any spot they found confusing."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a confusing spot and how they'd fix it. Draw out that ‘I had to re-read it' is gold — it points exactly where to polish. Praise listeners who said the case back accurately.",
+     "stretch": "Experts ask their partner to rate the case ‘sure / pretty sure / not sure' after hearing it — a preview of next week's confidence idea.",
+     "pitfall": "the reader explaining what they ‘really meant' — fix the words, don't re-explain to the listener.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.10",
+       "/mod/ws-ee-10",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Polish and prep for the showcase — Build Bit 4 (1:06–1:22) · Core",
+     "purpose": "polish the explanation using feedback and get it showcase-ready.",
+     "teach": [
+      "Now learners use the confusing spots their partner found and polish: swap hard words for easy ones, cut anything extra, and make the order flow claim → best proof → reason → verdict. The goal is a short, clear explanation a stranger could follow — that polished version IS Build Bit 4.",
+      "Guide the polish: fix the spots that were actually confusing, don't rewrite everything. Read it aloud one more time as a clarity check — if it sounds smooth and the claim and verdict are unmistakable, it's showcase-ready. Note what still needs doing before Week 12."
+     ],
+     "launch": "Independent on Worksheet 2.10; DaVinci open to suggest a clearer word for a confusing spot. Remind them DaVinci can be wrong — they keep their own voice and own the explanation.",
+     "say": [
+      "“Use the confusing spots your partner found. Swap hard words for easy ones and cut anything extra.”",
+      "“Read it aloud one more time — is your claim clear, your best proof first, and your verdict obvious? That's Build Bit 4, showcase-ready.”"
+     ],
+     "steps": [
+      "Polish the confusing spots your partner found.",
+      "Read it aloud — check the claim, best proof, and verdict are all clear."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners read their polished explanation. Check the claim leads, the best proof is first, and the verdict is clear, then hand into the journal.",
+     "stretch": "Experts time their polished explanation and trim it to under a minute without losing the claim, best proof, reason, or verdict.",
+     "pitfall": "over-polishing into fancy words — clear beats fancy; a stranger should follow it easily.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.10",
+       "/mod/ws-ee-10",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 11,
+   "title": "Test It — How Sure Am I?",
+   "type": "Learn",
+   "lead_competency": "C7 Metacognition · C3 Evidence & Analysis",
+   "level_band": "L2→L3",
+   "driving_question": "How sure am I — and does my proof back that up?",
+   "about": "The last big thinking skill of the term: matching how sure you are to how strong your proof is. It's tempting to sound certain, but honest investigators let the proof decide the confidence. Strong proof earns ‘sure'; weak proof earns ‘not sure yet' — and that's a fair, grown-up answer. This is a lighter week by design, right before the showcase, so learners can land a verdict they can stand behind.",
+   "seeds": "The confidence level and final verdict set this week go straight into the Week-12 showcase as the honest bottom line of the whole Truth Test.",
+   "build_bit": null,
+   "artifact": "Truth Test — confidence set to match the proof",
+   "outcomes": [
+    "Knowledge: say the three confidence levels — sure / pretty sure / not sure yet — and that strong proof earns more confidence, weak proof earns less.",
+    "Skill (C3): rate how sure you should be for a claim given the strength of its proof.",
+    "Integration (C7): set an honest confidence level for your own claim and write your final verdict to match."
+   ],
+   "setup": [
+    "Place Worksheet 2.11(Test It — How Sure Am I?) as a Moodle copy.",
+    "Open each learner's clear, polished Truth Test from Week 10 and the Journal.",
+    "Load the ‘Confidence should match proof — Quick Reference' on a shared screen.",
+    "Prepare a few sample claims with proof of different strengths for the rating activity.",
+    "Enable DaVinci (helps ask what would raise confidence; never sets the confidence or verdict)."
+   ],
+   "prework": [
+    "Re-read your polished Truth Test from Week 10 — claim, best proof, reason, verdict",
+    "/mod/ws-ee-10"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 2.11— Test It — How Sure Am I?",
+     "desc": "A confidence-rating exercise for sample claims, a ‘what would make me more sure?' page, and a final-verdict box for your Truth Test.",
+     "role": "The student's record; sets confidence and final verdict.",
+     "path": "/mod/ws-ee-11"
+    },
+    {
+     "name": "Confidence should match proof — Quick Reference",
+     "desc": "A one-pager: the three levels (sure / pretty sure / not sure yet); strong proof = more sure, weak proof = less sure; the over-confidence trap.",
+     "role": "Shared on screen to anchor the mini-lesson and the rating.",
+     "path": "/mod/confidence-match"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps ask ‘what would make me more sure?'; the learner sets their own confidence and verdict.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — my clear Truth Test",
+     "mode": "Group",
+     "note": "From Week 10 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Confidence should match proof (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Rate the confidence — several claims and their proof",
+     "mode": "Individual → Group",
+     "note": "Worksheet 2.11· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "What would make me more sure?",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Set my confidence and write my final verdict",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked example of strong-vs-weak proof setting the confidence. Keep the rating, ‘what would make me more sure?', and the final verdict as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — my clear Truth Test (0:00–0:10) · Core",
+     "purpose": "bring back last week's clear explanation so learners can now judge how sure to be.",
+     "teach": [
+      "Last week learners made their case clear — claim, best proof, reason, verdict, in an order a stranger can follow. Start by having them re-read it, now almost showcase-ready.",
+      "Then name the last piece: the verdict needs a confidence level. Being clear isn't the same as being certain. This week is about matching how sure they sound to how strong their proof actually is — a lighter, honest week before the showcase. Frame ‘not sure yet' as a brave, fair answer, not a failure."
+     ],
+     "launch": "Whole group, warm. Ask each learner to re-read their explanation and think ‘how sure am I, really?' Show the three levels on screen — sure / pretty sure / not sure yet.",
+     "say": [
+      "“Last week you made your case clear. Re-read it — it's nearly showcase-ready.”",
+      "“This week: how SURE are you, really? Clear isn't the same as certain. In the chat: sure, pretty sure, or not sure yet?”"
+     ],
+     "steps": [
+      "Re-read your clear Truth Test from last week.",
+      "In the chat, give a first gut answer: sure, pretty sure, or not sure yet?"
+     ],
+     "lookfors": "Re-activating, not assessing. Done when every learner has a gut confidence word for their claim. Reassure anyone saying ‘not sure yet' that it's a fair answer.",
+     "debrief": "",
+     "stretch": "Ready learners say which single proof is carrying most of their confidence right now.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Confidence should match proof (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach that confidence should match proof strength before learners rate claims.",
+     "teach": [
+      "The big idea: your confidence should MATCH your proof. There are three honest levels — SURE, PRETTY SURE, and NOT SURE YET. Strong proof (checkable, from someone who'd know, more than one piece) earns more confidence. Weak proof earns less. You don't get to feel sure just because you want to.",
+      "The trap to name out loud: over-confidence on weak proof — sounding certain when the proof is thin. That's the most common mistake, and it's how people get fooled. The fix is to let the proof set the level, not your feelings.",
+      "Keep it kid-sized: ‘how sure am I?' and ‘sure / pretty sure / not sure yet'. Don't say ‘probability' or ‘certainty levels'. Tie it back to the three checks — more ‘yes' answers on your proof means you can be more sure.",
+      "Worked example to model: claim ‘it'll rain tomorrow' with proof ‘my knee aches' → not sure yet (weak, can't really check). Same claim with proof ‘three weather sites all say 80% chance' → pretty sure (strong, more than one source). Show the SAME claim earning different confidence from different proof."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from one claim shown with weak proof then strong proof, and ask the group what confidence each one earns.",
+     "say": [
+      "“Your confidence should match your proof. Three levels: sure, pretty sure, not sure yet.”",
+      "“Strong proof earns more sure; weak proof earns less. You don't get to feel sure just because you want to.”",
+      "“Watch the trap: sounding certain on weak proof. That's how people get fooled — let the proof decide.”"
+     ],
+     "steps": [
+      "Watch one claim earn different confidence from weak vs strong proof.",
+      "As a group, pick the fair confidence level for each and say why."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners add what evidence would bump a claim up one level — from ‘pretty sure' to ‘sure'.",
+     "pitfall": "treating confidence as a feeling — it's set by the proof's strength, not by how much you want it true.",
+     "links": [
+      [
+       "Reference: ",
+       "Confidence should match proof — Quick Reference",
+       "/mod/confidence-match",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Rate the confidence — claims and their proof (0:26–0:46) · Core",
+     "purpose": "rate how sure you should be for several claims, given the strength of their proof.",
+     "teach": [
+      "Now learners practise on sample claims before judging their own. For each claim they read the proof given, check its strength with the three checks, and choose sure / pretty sure / not sure yet — with a reason tied to the proof.",
+      "Watch for ratings driven by whether they personally believe the claim rather than the proof shown. Push with ‘forget whether you agree — what does the proof alone earn?' Include at least one claim with confident-sounding but weak proof to catch the over-confidence trap."
+     ],
+     "launch": "Independent on Worksheet 2.11with the sample claims. Model one on screen — read the proof, run the three checks, pick a level. DaVinci open to help ask ‘what does this proof earn?'",
+     "say": [
+      "“For each claim, read its proof, check how strong it is, and pick: sure, pretty sure, or not sure yet.”",
+      "“Forget whether YOU agree — what does the proof alone earn?”"
+     ],
+     "steps": [
+      "Rate each sample claim: sure / pretty sure / not sure yet.",
+      "Write one reason for each rating, tied to the proof's strength."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few learners share a rating and reason. Surface the claim with confident-sounding weak proof — did anyone rate it too high? Draw out that confident wording isn't proof.",
+     "stretch": "Experts find a claim where fair people could rate it differently and explain what proof would settle it.",
+     "pitfall": "rating by whether you believe the claim — rate only what the proof earns.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.11",
+       "/mod/ws-ee-11",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · What would make me more sure? (0:46–1:06) · Core",
+     "purpose": "name the proof that would raise confidence on your own claim.",
+     "teach": [
+      "This is the honest, forward-looking move: learners look at their own claim and confidence and ask ‘what would make me more sure?' Naming the missing proof shows they understand what their confidence rests on — and it's useful even if they can't get that proof before the showcase.",
+      "Partners help here: a second person often spots the gap faster. Coach them to name specific proof — ‘one more measurement', ‘a source who'd really know' — not vague ‘more info'. If the proof is reachable before Week 12, it becomes a plan; if not, it's an honest note about the limits of the case."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each shares their claim and current confidence; the partner helps name one piece of proof that would raise it. Swap. Keep a timer so both get a turn.",
+     "say": [
+      "“Look at your claim and how sure you are. What single piece of proof would make you MORE sure?”",
+      "“Partners — help name something specific and checkable, not just ‘more info'.”"
+     ],
+     "steps": [
+      "Name one piece of proof that would raise your confidence a level.",
+      "Help your partner name theirs."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share the proof that would raise their confidence. Draw out that knowing what you're missing is a sign of strong thinking, not weakness — honest investigators can say where their case stops.",
+     "stretch": "Experts name proof that would make them LESS sure — the hardest and most honest kind to look for.",
+     "pitfall": "naming vague ‘more info' — push for one specific, checkable piece of proof.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.11",
+       "/mod/ws-ee-11",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Set my confidence and write my final verdict (1:06–1:22) · Core",
+     "purpose": "set an honest confidence level and write the final verdict for the showcase.",
+     "teach": [
+      "Now learners land it: they set their confidence — sure / pretty sure / not sure yet — to match their proof, and write their final verdict in one clear line. The verdict names the claim, the confidence, and the main reason: ‘I'm pretty sure ___ because ___.' This is the honest bottom line of the whole term's Truth Test.",
+      "Guard against two things: over-confidence (sounding sure on thin proof) and under-selling (saying ‘not sure' when the proof is actually strong). The right level is whatever the proof earns. Remind them a well-backed ‘not sure yet' is a perfectly good showcase verdict — honesty is the point."
+     ],
+     "launch": "Independent on Worksheet 2.11; DaVinci open to help pressure-test ‘does my proof back this confidence?' Remind them DaVinci can be wrong — they set the confidence and own the verdict.",
+     "say": [
+      "“Set your confidence to match your proof — sure, pretty sure, or not sure yet.”",
+      "“Write your final verdict in one line: ‘I'm ___ that ___ because ___.' Make sure your proof backs the level.”"
+     ],
+     "steps": [
+      "Set your confidence level to match your proof's strength.",
+      "Write your final verdict in one clear line for the showcase."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners read their final verdict. Check the confidence matches the proof — not too high, not too low — then hand into the journal.",
+     "stretch": "Experts write their verdict two ways — the honest level now, and the level they'd reach WITH the proof they still want.",
+     "pitfall": "sounding more sure than the proof allows — match the level to the proof, even if ‘not sure yet' is the honest answer.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.11",
+       "/mod/ws-ee-11",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 12,
+   "title": "Evidence Showcase",
+   "type": "Showcase",
+   "lead_competency": "C3 Evidence & Analysis · C7 Metacognition (all competencies)",
+   "level_band": "L2→L3",
+   "driving_question": "What's the truth about my claim — and how did I grow as an investigator?",
+   "about": "The showcase is where the whole term pays off. Each learner shares their finished Truth Test — claim, best proof, reason, verdict, confidence — and an audience gets to hear what they found. It's a celebration and a real communication moment. Re-taking the Curiosity Compass against the Week-1 baseline lets learners SEE how their thinking grew, which is the perfect close to the course and a bridge to what's next.",
+   "seeds": "The presented Truth Test and the growth reflection close the term; the Compass re-take gives a before/after picture that carries into the next course.",
+   "build_bit": null,
+   "artifact": "Truth Test presented; Compass re-take; growth reflection",
+   "outcomes": [
+    "Knowledge: name what a great showcase shows — claim, best proof, reason, verdict, and how sure you are.",
+    "Skill (C3): present a finished Truth Test so an audience understands the claim and the proof behind it.",
+    "Integration (C7): re-take the Curiosity Compass and name how your thinking grew since Week 1."
+   ],
+   "setup": [
+    "Place Worksheet 2.12(Evidence Showcase) as a Moodle copy.",
+    "Open each learner's finished Truth Test from Weeks 1–11 and the Journal.",
+    "Load the ‘What a great showcase shows — Quick Reference' on a shared screen.",
+    "Open the Curiosity Compass for a term-end re-take and have each learner's Week-1 baseline ready to compare.",
+    "Set up Zoom breakouts for gallery-walk sharing, plus time for a few whole-group shares.",
+    "Enable DaVinci (helps rehearse a clear share; never presents for the learner)."
+   ],
+   "prework": [
+    "Re-read your whole finished Truth Test and your final verdict from Week 11",
+    "/mod/ws-ee-11"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 2.12— Evidence Showcase",
+     "desc": "A showcase-prep page (claim, best proof, reason, verdict, confidence), a listening page for others' shares, and a ‘how I grew since Week 1' reflection.",
+     "role": "The student's record; captures the showcase and growth reflection.",
+     "path": "/mod/ws-ee-12"
+    },
+    {
+     "name": "What a great showcase shows — Quick Reference",
+     "desc": "A one-pager: the five things to show (claim, best proof, reason, verdict, confidence); tips to share clearly and calmly; how to listen well to others.",
+     "role": "Shared on screen to anchor the prep mini-lesson.",
+     "path": "/mod/great-showcase"
+    },
+    {
+     "name": "Curiosity Compass",
+     "desc": "The same 7-dimension self-reflection from Curiosity Launch and Week 1.",
+     "role": "Re-taken at term end to show growth since the quarter-start baseline.",
+     "path": "/mod/curiosity-compass"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps rehearse a clear, calm share of the Truth Test; never presents for the learner.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — my finished Truth Test",
+     "mode": "Group",
+     "note": "From Week 11 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "What a great showcase shows (prep mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Prep my showcase — build the final share",
+     "mode": "Individual → Group",
+     "note": "Worksheet 2.12· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Present — gallery walk and a few to the whole group",
+     "mode": "Breakouts → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Reflect + re-take the Curiosity Compass",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal — celebrate the term",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the prep mini-lesson to the five things a showcase shows. Keep prepping the share, presenting, and the Compass re-take as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — my finished Truth Test (0:00–0:10) · Core",
+     "purpose": "bring the whole finished project into view and set a celebratory tone for the showcase.",
+     "teach": [
+      "This is the final week — start by celebrating. Each learner has a finished Truth Test: a claim, a proof list, checks, numbers, a clear explanation, a confidence level, and a verdict. Have them open the whole thing and take it in. They built that over a term.",
+      "Set the tone: today is a showcase, not a test. The job is to share what they found and hear what others found, then look back at how their thinking grew. Warm, proud, and relaxed — this is the payoff week."
+     ],
+     "launch": "Whole group, warm and celebratory. Ask each learner to open their finished Truth Test and drop their claim in the chat. Show the term's journey on screen — Week 1 ‘pick a claim' → Week 12 ‘share the truth'.",
+     "say": [
+      "“Look at your finished Truth Test — a whole term of work. You've got a claim, proof, checks, a verdict, and how sure you are.”",
+      "“Today we celebrate and share. In the chat: drop your claim so we can see the whole class's investigations.”"
+     ],
+     "steps": [
+      "Open your finished Truth Test and read it through.",
+      "Drop your claim in the chat to share with the class."
+     ],
+     "lookfors": "Re-activating and celebrating, not assessing. Done when every learner has their finished Truth Test open and their claim shared. Help anyone with loose ends note them before prepping.",
+     "debrief": "",
+     "stretch": "Ready learners name the single thing they're proudest of in their Truth Test.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · What a great showcase shows (prep mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach what a strong showcase includes before learners build their final share.",
+     "teach": [
+      "A great showcase shows five things, in order: the CLAIM (what you investigated), your BEST proof (strongest piece), the REASON it backs the claim, your VERDICT (your final answer), and your CONFIDENCE (how sure you are, and why). That's the whole Truth Test in a nutshell.",
+      "Sharing well is a skill, not a performance: speak clearly and calmly, lead with the claim so people know what you investigated, and don't rush the verdict and confidence — they're the payoff. Honest confidence is impressive; a well-backed ‘not sure yet' is a great showcase ending.",
+      "Listening is half the showcase. Teach the audience to listen for the five things and to give one kind, specific comment — ‘your best proof really convinced me' or ‘I liked how sure you were and why'. No ranking, no winners — everyone's investigation counts.",
+      "Worked example to model: show a 30-second sample share that hits all five — claim, best proof, reason, verdict, confidence — and ask the group to spot each one. Keep expectations kid-sized: a short, clear, honest share beats a long fancy one."
+     ],
+     "launch": "Whole group prep mini-lesson, screen shared. Model one short sample showcase, then have the group name the five things it showed. Share the ‘kind, specific comment' sentence starters for listeners.",
+     "say": [
+      "“A great showcase shows five things: your claim, your best proof, the reason, your verdict, and how sure you are.”",
+      "“Speak clearly, lead with the claim, and don't rush the verdict — that's your payoff.”",
+      "“When you listen, catch the five things and give one kind, specific comment. No winners here — every investigation counts.”"
+     ],
+     "steps": [
+      "Watch a sample showcase and name the five things it shows.",
+      "Grab a sentence starter for giving a kind, specific comment."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners plan how they'll handle a tough question — like ‘what proof goes against your claim?' — with honesty.",
+     "pitfall": "turning the showcase into a contest — it's sharing and celebrating, not competing.",
+     "links": [
+      [
+       "Reference: ",
+       "What a great showcase shows — Quick Reference",
+       "/mod/great-showcase",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Prep my showcase — build the final share (0:26–0:46) · Core",
+     "purpose": "build the final share that shows the five things clearly.",
+     "teach": [
+      "Now learners build their actual share using the five-part frame: claim → best proof → reason → verdict → confidence. Most of the pieces exist from earlier weeks — this is pulling them into one short, clear share they can deliver in about a minute.",
+      "Keep it tight and honest. If a learner is cramming in every proof, remind them to lead with their BEST one. If someone's verdict is ‘not sure yet', help them present that proudly with the reason. Let them do one quick practice run — out loud or to DaVinci — before presenting for real."
+     ],
+     "launch": "Independent on Worksheet 2.12with each learner's finished Truth Test open. Model the frame on screen with the sample. DaVinci open to help rehearse a clear, calm share.",
+     "say": [
+      "“Build your share in five parts: claim, best proof, reason, verdict, and how sure you are.”",
+      "“Keep it short and honest — lead with your BEST proof, and present your verdict proudly.”"
+     ],
+     "steps": [
+      "Fill the five-part frame: claim, best proof, reason, verdict, confidence.",
+      "Do one practice run out loud — aim for about a minute."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few learners read their claim and verdict aloud. Check all five parts are there and the best proof leads. Build excitement for the gallery walk.",
+     "stretch": "Experts add one line on what they'd investigate NEXT if the term kept going.",
+     "pitfall": "cramming in every proof — a great share leads with the single best one.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.12",
+       "/mod/ws-ee-12",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Present — gallery walk and a few to the whole group (0:46–1:06) · Core",
+     "purpose": "present the finished Truth Test and listen well to others.",
+     "teach": [
+      "Now the showcase itself. Learners share in small Zoom breakout groups first (a gallery walk — everyone presents to a few peers), which is lower-pressure and gives everyone a turn. Then bring a few volunteers to present to the whole group.",
+      "Set the audience job clearly: listen for the five things and give one kind, specific comment on the listening page. Keep it warm — applaud every share. Watch the clock so everyone in a breakout gets to present. For nervous sharers, let them read from their prep; a read-aloud share still counts."
+     ],
+     "launch": "Breakouts of 3–4 for the gallery walk — each learner presents, others listen and note. Then return to the whole group for 2–3 volunteer shares. Keep a timer so every learner presents in their breakout.",
+     "say": [
+      "“In your breakout, take turns presenting your Truth Test. Listeners — catch the five things and write one kind, specific comment.”",
+      "“Then we'll bring a few investigations to the whole group. Applaud every share — every investigation counts.”"
+     ],
+     "steps": [
+      "Present your Truth Test to your breakout group.",
+      "Listen to others and write one kind, specific comment for each."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two or three whole-group shares, with warm applause. Draw out one investigation where the proof really backed the verdict, and celebrate an honest ‘not sure yet' verdict too.",
+     "stretch": "Experts give a listener comment that names WHICH of the five things was strongest and why.",
+     "pitfall": "listeners judging whether they agree with the claim — the job is to catch the five things and be kind.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 2.12",
+       "/mod/ws-ee-12",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Reflect + re-take the Curiosity Compass (1:06–1:22) · Core",
+     "purpose": "re-take the Compass and name how your thinking grew since Week 1.",
+     "teach": [
+      "The course closes by looking back. Learners re-take the Curiosity Compass — the same 7-dimension self-reflection they did at the Week-1 baseline — and compare. Seeing the two side by side makes their growth visible: where they feel stronger now, and what still stretches them.",
+      "This is honest reflection, not a grade. Guide them to name specific growth — ‘I'm better at telling strong proof from weak' — and one thing they'd still like to get better at. Tie it to the whole journey: in Week 1 they picked a claim; now they've tested it, made it clear, and judged how sure to be. That's real investigator growth."
+     ],
+     "launch": "Independent — re-take the Curiosity Compass, then compare to the Week-1 baseline on Worksheet 2.12. DaVinci optional for reflecting; remind them this is their own honest look-back.",
+     "say": [
+      "“Re-take the Curiosity Compass — the same one from Week 1. Then compare: where did your thinking grow?”",
+      "“Name one thing you're better at now, and one thing you'd still like to grow. Be honest — this is for you.”"
+     ],
+     "steps": [
+      "Re-take the Curiosity Compass and compare to your Week-1 baseline.",
+      "Write how your thinking grew, and one thing you'd still like to improve."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share one way they grew this term. Celebrate the whole class's journey, then hand into the journal for the final entry.",
+     "stretch": "Experts set one investigator goal to carry into the next course — a skill they want to push further.",
+     "pitfall": "rushing the reflection to finish — the look-back is the point; give it real time.",
+     "links": [
+      [
+       "Open the ",
+       "Curiosity Compass",
+       "/mod/curiosity-compass",
+       ""
+      ],
+      [
+       "On ",
+       "Worksheet 2.12",
+       "/mod/ws-ee-12",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

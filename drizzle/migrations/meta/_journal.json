@@ -281,6 +281,27 @@
       "when": 1796580230317,
       "tag": "0039_fix_parent_agreement_audit",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796581843078,
+      "tag": "0040_full_course_week_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796582064712,
+      "tag": "0041_assigned_teacher_course_guides",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796582107367,
+      "tag": "0042_teacher_material_preparation_access",
+      "breakpoints": true
     }
   ]
 }

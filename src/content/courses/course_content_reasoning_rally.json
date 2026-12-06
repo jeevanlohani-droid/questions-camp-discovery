@@ -1,0 +1,2857 @@
+{
+ "slug": "reasoning-rally",
+ "title": "Reasoning Rally",
+ "level_band": "L3→L4",
+ "lead_competencies": [
+  "C4",
+  "C5"
+ ],
+ "artifact_name": "My Case",
+ "artifact_summary": "My Case: the strongest, fairest argument for a claim, defended against the best objection.",
+ "week_count": 12,
+ "weeks": [
+  {
+   "week_no": 1,
+   "title": "What Makes an Argument Strong?",
+   "type": "Learn",
+   "lead_competency": "C4 Reasoning & Argument",
+   "level_band": "L3",
+   "driving_question": "What turns an opinion into an argument that holds up?",
+   "about": "Learners arrive able to judge proof as strong or weak. Reasoning Rally takes the next step: putting proof to work inside an ARGUMENT. An argument isn't just an opinion — it's a claim backed by reasons that connect, with proof behind them. Opening on ‘what makes an argument strong?’ sets up the whole term and the My Case project.",
+   "seeds": "The ‘claim + reasons that connect + proof’ idea and the first reason feed every week; the chosen claim becomes the learner's My Case.",
+   "build_bit": null,
+   "artifact": "Project kickoff; ‘My Case' started; Compass baseline",
+   "outcomes": [
+    "Knowledge: say what makes an argument strong — a clear claim, reasons that connect, and proof you can check.",
+    "Skill (C4): tell an argument apart from a bare opinion, and spot whether a reason actually supports the claim.",
+    "Integration (C7): pick a claim to argue and write a first reason that connects."
+   ],
+   "setup": [
+    "Place Worksheet 3.1(What Makes an Argument Strong?) as a Moodle copy.",
+    "Open the Curiosity Compass for a quarter-start re-take, and the Journal.",
+    "Prepare opinion/claim/argument example cards on a shared Zoom whiteboard.",
+    "Enable DaVinci (helps test whether a reason connects; never writes the argument for the learner)."
+   ],
+   "prework": [
+    "Skim your Evidence Expedition notes on the three checks for strong proof",
+    "/mod/good-proof"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 3.1— What Makes an Argument Strong?",
+     "desc": "An opinion/claim/argument sort, a build-a-mini-argument box, and space to pick a claim + first reason for My Case.",
+     "role": "The student's record; starts the term project.",
+     "path": "/mod/ws-rr-1"
+    },
+    {
+     "name": "What makes an argument strong? — Quick Reference",
+     "desc": "A one-pager: argument = claim + reasons that connect + proof you can check; the three marks of a strong argument; opinion vs argument examples.",
+     "role": "Shared on screen to anchor the mini-lesson and the sort.",
+     "path": "/mod/strong-argument"
+    },
+    {
+     "name": "Curiosity Compass",
+     "desc": "The same 7-dimension self-reflection from the earlier courses.",
+     "role": "Re-taken at the quarter start as a fresh baseline.",
+     "path": "/mod/curiosity-compass"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps test whether a reason actually connects to the claim; never writes the argument — the learner does.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal from the earlier courses.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — where we've been",
+     "mode": "Group",
+     "note": "From Evidence Expedition · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "What makes an argument strong? (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Argument or just an opinion? (sort + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 3.1· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Build a mini-argument (build + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Pick my claim + first reason (start My Case)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked example. Keep the opinion/argument sort, the mini-argument build, and picking a claim as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — where we've been (0:00–0:10) · Core",
+     "purpose": "bridge from Evidence Expedition so learners start from what they already know.",
+     "teach": [
+      "Most learners come from Evidence Expedition, so start from their wins: they can tell a claim from the proof for it, and judge proof as strong or weak using the three checks (can you check it? would they know? is there more than one?).",
+      "This course goes one step further: not just ‘is the proof strong?’ but ‘how do I build a strong ARGUMENT with it?’ An argument is a claim backed by reasons that connect, with proof behind the reasons. If a learner is new, pair them with an Evidence Expedition veteran for the recap."
+     ],
+     "launch": "Whole group, warm. Share a two-box recap on screen — ‘I can tell a claim from its proof' · ‘I can judge proof as strong or weak'. Ask 2–3 learners for a claim and one strong proof for it.",
+     "say": [
+      "“In Evidence Expedition you learned to find proof and judge it strong or weak.”",
+      "“This term we go further: how do we build a strong ARGUMENT? In the chat: name a claim you believe, and one reason you'd give for it.”"
+     ],
+     "steps": [
+      "Recall: claim vs proof, and the three checks for strong proof.",
+      "In the chat, name a claim you believe and one reason for it."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when the group is giving reasons, not just opinions. Pair any newcomer with a veteran.",
+     "debrief": "",
+     "stretch": "Veterans can name a claim where even strong proof might not settle it — a taste of perspective, coming later this term.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · What makes an argument strong? (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach the core idea before the sort — what an argument is, and the three marks of a strong one.",
+     "teach": [
+      "What an argument is: an argument is a CLAIM plus REASONS that connect to it, with PROOF behind the reasons. It is more than an opinion. ‘Recess should be longer' on its own is just an opinion; add ‘because kids focus better after a break, and our class got more done on days with two breaks' and now it is an argument — a claim with a reason and proof.",
+      "The three marks of a strong argument — the big idea this term. (1) A clear claim. (2) Reasons that actually connect to the claim (not just true facts that don't help). (3) Proof you can check behind the reasons. Weak arguments miss one of these — most often the reason doesn't really support the claim.",
+      "Keep it kid-sized: don't say ‘premise', ‘warrant' or ‘validity'. Use ‘claim', ‘reason', and ‘does it connect?'. Tie back to Evidence Expedition — the proof behind a reason should still pass the three checks.",
+      "Worked example to model: claim ‘our team should practise on Fridays' → a reason that connects ‘we play better after a rest day, and we won more after Friday practice'; a reason that does NOT connect ‘Fridays are fun'. Show how the SAME claim can have a connecting reason or a floating one."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from examples, not definitions. Put one claim on a shared Zoom whiteboard and ask the group for a reason that connects, then one that doesn't.",
+     "say": [
+      "“An opinion just says what you think. An argument gives REASONS that connect — with proof behind them.”",
+      "“A strong argument has three marks: a clear claim, reasons that really connect, and proof you can check.”",
+      "“Let's try one: claim — ‘our school should have a garden.' What's a reason that connects? What's a reason that sounds nice but doesn't really connect?”"
+     ],
+     "steps": [
+      "Watch two examples — a connecting reason vs a floating one for the same claim.",
+      "As a group, give one connecting and one floating reason for a shared claim."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners add proof behind their connecting reason and check it with the three checks.",
+     "pitfall": "jumping to the sort before the ‘does it connect?’ idea lands — model it with one shared claim first.",
+     "links": [
+      [
+       "Reference: ",
+       "What makes an argument strong? — Quick Reference",
+       "/mod/strong-argument",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Argument or just an opinion? (0:26–0:46) · Core",
+     "purpose": "tell an argument apart from a bare opinion or claim.",
+     "teach": [
+      "Before building arguments, learners must spot when one is actually there. On the cards, some statements are bare opinions (‘summer is the best season'), some are claims with no reason yet (‘our library should stay open later'), and some are full arguments (‘our library should stay open later because lots of students study after clubs — the sign-in sheet shows 30 a night').",
+      "Common trip-up: treating a strong feeling as an argument. Push with ‘what's the reason, and does it connect?’ — no connecting reason means it's still just an opinion or a bare claim."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with the statement cards. Model one card first on screen.",
+     "say": [
+      "“Sort each card: is it an OPINION (just a view), a CLAIM (a view, no reason yet), or an ARGUMENT (a claim with a reason that connects)?”",
+      "“If there's no reason that connects, it's not an argument yet.”"
+     ],
+     "steps": [
+      "On the shared whiteboard, sort cards into Opinion / Claim / Argument.",
+      "For one bare claim, add a reason that would turn it into an argument."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few teams share a tricky card. Surface one that sounds like an argument but has no connecting reason. Praise teams that asked ‘does the reason connect?'",
+     "stretch": "Experts find a card with a reason that is TRUE but still doesn't connect to the claim, and explain the gap.",
+     "pitfall": "counting a confident opinion as an argument — the test is ‘is there a reason, and does it connect?'",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.1",
+       "/mod/ws-rr-1",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Build a mini-argument (0:46–1:06) · Core",
+     "purpose": "build a claim + two connecting reasons, with proof behind one.",
+     "teach": [
+      "Now learners build, not just sort. Give them a claim (or let them use one from the sort) and have them add two reasons that connect, then proof behind one reason. This is C4 at L3 — independent construction.",
+      "Watch for reasons that just restate the claim (‘recess should be longer because it should be longer'). A real reason adds a WHY. Expect to coach the ‘connect' test: read the reason, then the claim, and ask ‘does this actually support that?’"
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each pair builds a mini-argument for one claim: claim → two connecting reasons → proof behind one.",
+     "say": [
+      "“Build a mini-argument: write the claim, then two reasons that connect, then one piece of proof behind a reason.”",
+      "“Be ready to say WHY each reason connects to the claim.”"
+     ],
+     "steps": [
+      "Write a claim, then two reasons that connect to it.",
+      "Add one piece of proof (that passes the three checks) behind a reason."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a mini-argument and one reason they almost used but dropped because it didn't connect. Draw out that a reason must add a WHY, not restate the claim.",
+     "stretch": "Experts add a second piece of proof, or swap in a stronger reason and say why it's stronger.",
+     "pitfall": "reasons that restate the claim — ask ‘but WHY is that true?’ to push for a real reason.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.1",
+       "/mod/ws-rr-1",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Pick my claim + first reason — start My Case (1:06–1:22) · Core",
+     "purpose": "choose a claim to argue and write the first connecting reason.",
+     "teach": [
+      "This launches the term project, My Case: each learner picks a claim they care about and spends the term building the strongest, fairest argument for it. Today they just pick one and write a first connecting reason.",
+      "Guide claim choice: it must be arguable (there's a real other side) and matter to them. ‘Our city should add more bike lanes' is arguable; ‘the sun is hot' isn't — nudge toward claims people could reasonably disagree about."
+     ],
+     "launch": "Independent on Worksheet 3.1; DaVinci open to help test whether a reason connects. Remind them DaVinci can be wrong, and it never writes the argument — they do.",
+     "say": [
+      "“Pick a claim you'd like to argue — something people could reasonably disagree about.”",
+      "“Write your first reason that connects, and name one piece of proof you could find behind it.”"
+     ],
+     "steps": [
+      "Choose an arguable claim for My Case.",
+      "Write one reason that connects, and name proof you could find behind it."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share their claim and first reason; check each claim is really arguable. Then hand into the journal.",
+     "stretch": "Experts write a reason FOR their claim and jot one reason someone on the other side might give — real arguers know both.",
+     "pitfall": "picking a claim with no real other side — steer to an arguable one before they leave.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.1",
+       "/mod/ws-rr-1",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 2,
+   "title": "Reasons That Actually Connect",
+   "type": "Learn",
+   "lead_competency": "C4 Reasoning & Argument",
+   "level_band": "L3→L4",
+   "driving_question": "Does this reason actually support my claim?",
+   "about": "In Week 1 learners built arguments with a claim, reasons, and proof. The sneaky trap is a reason that is perfectly TRUE but doesn't actually support the claim — ‘our team should practise Fridays because Fridays are fun' is true, yet it does nothing for the claim. This week gives learners a tool to catch that: the connect test. It turns ‘that sounds like a reason' into ‘that reason makes my claim more likely true.'",
+   "seeds": "The connect test becomes the quality check learners run on every reason for the rest of the term; it's the first filter before proof and before objections.",
+   "build_bit": null,
+   "artifact": "My Case — reasons checked for connection",
+   "outcomes": [
+    "Knowledge: say what it means for a reason to ‘connect' — it makes the claim more likely true, not just a true fact sitting nearby.",
+    "Skill (C4): run the connect test on a claim+reason pair and tell connects / doesn't connect / just restates.",
+    "Integration (C4): rewrite a floating reason into one that connects, and apply the test to My Case reasons."
+   ],
+   "setup": [
+    "Place Worksheet 3.2(Reasons That Actually Connect) as a Moodle copy.",
+    "Open the quick reference and the Journal.",
+    "Prepare 6–8 claim+reason pair cards (some connect, some are true-but-floating, some just restate) on a shared Zoom whiteboard.",
+    "Enable DaVinci (helps test whether a reason connects; never writes the reason for the learner)."
+   ],
+   "prework": [
+    "Re-read your Week 1 claim and first reason for My Case",
+    "/mod/ws-rr-1"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 3.2— Reasons That Actually Connect",
+     "desc": "A connect-test sort for claim+reason pairs, a fix-the-floating-reason box, and space to re-check My Case reasons.",
+     "role": "The student's record; sharpens the My Case reasons.",
+     "path": "/mod/ws-rr-2"
+    },
+    {
+     "name": "The connect test — Quick Reference",
+     "desc": "A one-pager: read the reason, then the claim, ask ‘does this make the claim more likely true?'; the three verdicts (connects / true but floating / just restates) with examples.",
+     "role": "Shared on screen to anchor the mini-lesson and the sort.",
+     "path": "/mod/connect-test"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps test whether a reason connects to the claim; never writes or fixes the reason — the learner does.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — claim, reason, argument",
+     "mode": "Group",
+     "note": "From Week 1 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "The connect test (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Connects, floats, or restates? (sort + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 3.2· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Fix a floating reason (rewrite + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Connect-test my reasons (My Case)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked example. Keep the connect-test sort, the fix-a-floating-reason rewrite, and re-checking My Case reasons as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — claim, reason, argument (0:00–0:10) · Core",
+     "purpose": "bridge from Week 1 so learners start from the argument they already built.",
+     "teach": [
+      "Last week learners learned that an argument is a claim backed by reasons that connect, with proof behind them — and most started My Case with a claim and a first reason. Start there: ask a couple of learners to say their claim and reason out loud.",
+      "This week zooms in on one word from that definition: connect. Last week we said reasons have to connect; this week we learn how to actually test it. If a learner missed Week 1, pair them with someone who has a claim already and let them borrow one for today."
+     ],
+     "launch": "Whole group, warm. Put a two-box recap on screen — ‘An argument = claim + reasons that connect + proof' · ‘I started My Case'. Ask 2–3 learners to read out their claim and one reason.",
+     "say": [
+      "“Last week you learned an argument is a claim with reasons that connect, and proof behind them.”",
+      "“In the chat: drop your My Case claim and one reason you gave for it. We'll put those reasons to the test today.”"
+     ],
+     "steps": [
+      "Recall: claim, reason, argument — and that reasons have to connect.",
+      "In the chat, post your My Case claim and one reason for it."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when learners can state a claim and a reason. Pair any newcomer with someone who has a claim.",
+     "debrief": "",
+     "stretch": "Veterans predict which of their reasons might be ‘true but floating' before we even learn the test.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · The connect test (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach the connect test before the sort — how to tell a connecting reason from a floating or restating one.",
+     "teach": [
+      "Here's the big idea: a reason can be totally TRUE and still do nothing for your claim. ‘Our team should practise on Fridays because Fridays are fun.' Fridays really are fun — that part is true — but it doesn't make the claim (we should practise Fridays) any more likely to be the right call. A true fact sitting next to a claim is not the same as a reason that supports it.",
+      "The connect test is simple: read the reason, then read the claim, then ask ‘does this reason make the claim more likely true?' If yes, it connects. If the reason is true but the answer is no, it's a floating reason. Model this out loud with the Friday example — say the reason, say the claim, ask the question, and name the verdict.",
+      "There's a second trap to catch: a reason that just RESTATES the claim. ‘Recess should be longer because it should be longer' isn't a reason at all — it just says the claim again in new words. A real reason adds a WHY from somewhere else. Keep it kid-sized: don't say ‘relevance' or ‘circular' — say ‘does it connect?' and ‘it just repeats the claim.'",
+      "So there are three verdicts: it connects, it's true but floating, or it just restates. Most weak arguments fail here, long before proof. This test is the filter learners will run on every reason for the rest of the term."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from examples, not definitions. Put one claim on the Zoom whiteboard and walk the group through the three verdicts with three different reasons.",
+     "say": [
+      "“A reason can be 100% true and STILL not help your claim. Watch.”",
+      "“The connect test: read the reason, read the claim, ask — does this make the claim more likely true?”",
+      "“Three answers: it connects, it's true but floating, or it just repeats the claim. Let's try all three on one claim.”"
+     ],
+     "steps": [
+      "Watch three reasons for the same claim — one connects, one floats, one restates.",
+      "As a group, give the verdict on each using the connect test."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners come up with their own ‘true but floating' reason — a fact that's real but doesn't support the claim.",
+     "pitfall": "treating ‘is it true?' as the whole test — a reason can be true and still float. Always ask the second question: does it make the claim more likely true?",
+     "links": [
+      [
+       "Reference: ",
+       "The connect test — Quick Reference",
+       "/mod/connect-test",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Connects, floats, or restates? (0:26–0:46) · Core",
+     "purpose": "run the connect test on claim+reason pairs and give one of three verdicts.",
+     "teach": [
+      "Learners now practise the test on a batch of claim+reason pairs. Some reasons connect, some are true but floating, and some just restate the claim. The job is to read each pair, run the test, and mark which of the three it is — not just ‘good' or ‘bad', but WHICH problem.",
+      "The hardest ones are the true-but-floating pairs, because the reason sounds fine on its own. Push learners to say the claim out loud right after the reason and ask the connect question — hearing them back to back makes the gap obvious. For restating pairs, ask ‘did this add a new why, or just say the claim again?'"
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with the pair cards. Model one pair first on screen with the full test.",
+     "say": [
+      "“For each pair, run the connect test: read the reason, read the claim, ask if it makes the claim more likely true.”",
+      "“Then mark it: connects, true but floating, or just restates.”"
+     ],
+     "steps": [
+      "On the shared whiteboard, sort each claim+reason pair into connects / true but floating / just restates.",
+      "For one floating pair, say in a sentence why the reason doesn't support the claim."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A couple of teams share the pair that fooled them most. Surface a true-but-floating one and name why a true fact still didn't connect. Praise teams that read reason and claim back to back.",
+     "stretch": "Experts find a pair where the reason connects only a little — it helps the claim but not much — and explain the difference from one that connects strongly.",
+     "pitfall": "marking every true reason as ‘connects' — the test isn't ‘is it true', it's ‘does it make the claim more likely true?'",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.2",
+       "/mod/ws-rr-2",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Fix a floating reason (0:46–1:06) · Core",
+     "purpose": "rewrite an irrelevant reason into one that actually connects.",
+     "teach": [
+      "Spotting a floating reason is step one; fixing it is step two. Give learners a claim with a floating reason and have them rewrite the reason so it connects — keeping the same claim. The Friday example becomes ‘we should practise Fridays because we play better after a rest day, and we won more after Friday practice.' That version makes the claim more likely true.",
+      "Watch for two moves. Some learners will change the claim instead of the reason — stop that; the claim stays, the reason gets fixed. Others will write a new reason that also floats — run the connect test on their rewrite before they move on. A good rewrite adds a real WHY that points straight at the claim."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each pair takes a claim with a floating reason and rewrites the reason so it passes the connect test.",
+     "say": [
+      "“Keep the claim. Rewrite the reason so it actually makes the claim more likely true.”",
+      "“Then test your own rewrite — read the reason, read the claim, ask the connect question.”"
+     ],
+     "steps": [
+      "Rewrite a floating reason so it connects to the claim (keep the claim the same).",
+      "Run the connect test on your rewrite to check it really connects now."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a before-and-after reason. Draw out what they ADDED to make it connect — a real why that points at the claim.",
+     "stretch": "Experts write two connecting rewrites for the same floating reason and say which connects more strongly and why.",
+     "pitfall": "fixing the reason by changing the claim — the claim stays put; it's the reason that has to earn its connection.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.2",
+       "/mod/ws-rr-2",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Connect-test my reasons — My Case (1:06–1:22) · Core",
+     "purpose": "run the connect test on each My Case reason and fix or drop the ones that float.",
+     "teach": [
+      "Now learners turn the test on their own work. They read each reason they've written for My Case, run the connect test, and give it a verdict. Connecting reasons stay. Floating reasons get rewritten if they can be saved, or dropped if they can't. Restating reasons get a real why added or get cut.",
+      "This is where learners first improve My Case instead of just adding to it — that's the habit the whole term is building. Expect some reluctance to drop a reason they like; remind them a shorter argument made of connecting reasons is stronger than a long one padded with floaters. DaVinci can help TEST a reason but must never write or fix it."
+     ],
+     "launch": "Independent on Worksheet 3.2; DaVinci open to help test whether a reason connects. Remind them DaVinci can be wrong, and it never writes or fixes the reason — they do.",
+     "say": [
+      "“Run the connect test on every reason in your My Case. Give each one a verdict.”",
+      "“Keep the ones that connect. Fix the floaters if you can, drop them if you can't.”"
+     ],
+     "steps": [
+      "Connect-test each of your My Case reasons and mark the verdict.",
+      "Fix or drop any reason that floats or just restates — keep only reasons that connect."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share a reason they kept and one they fixed or dropped, and why. Then hand into the journal.",
+     "stretch": "Experts rank their surviving reasons strongest to weakest and say which one carries the most weight for the claim.",
+     "pitfall": "keeping a floating reason because it's liked — a shorter argument of connecting reasons beats a padded one every time.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.2",
+       "/mod/ws-rr-2",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 3,
+   "title": "Spotting Hidden Assumptions",
+   "type": "Learn",
+   "lead_competency": "C4 Reasoning & Argument · C5 Perspective Taking",
+   "level_band": "L3→L4",
+   "driving_question": "What am I taking for granted in my argument?",
+   "about": "Even a reason that connects can rest on a quiet, unsaid belief that the whole argument needs to be true. ‘We should ban phones at lunch because kids won't talk otherwise' quietly assumes kids don't talk when they have phones. If that quiet part is wrong, the argument falls. This week teaches learners to surface the quiet part — the hidden assumption — which is both a reasoning skill (C4) and the first taste of seeing an argument from the outside (C5).",
+   "seeds": "Finding and checking hidden assumptions is the move learners will use to pressure-test My Case and, later, to understand the other side fairly — it opens the door to perspective taking.",
+   "build_bit": null,
+   "artifact": "My Case — one hidden assumption found and checked",
+   "outcomes": [
+    "Knowledge: say what a hidden assumption is — the quiet part an argument needs to be true, even though no one said it.",
+    "Skill (C4/C5): find the hidden assumption behind a short argument.",
+    "Integration (C4): judge whether an assumption is safe or shaky, and surface one in My Case."
+   ],
+   "setup": [
+    "Place Worksheet 3.3(Spotting Hidden Assumptions) as a Moodle copy.",
+    "Open the quick reference and the Journal.",
+    "Prepare 6–8 short arguments on a shared Zoom whiteboard, each with one findable hidden assumption.",
+    "Enable DaVinci (helps surface a possible hidden assumption; never decides if it's safe or shaky for the learner)."
+   ],
+   "prework": [
+    "Look over your connect-tested My Case reasons from Week 2",
+    "/mod/ws-rr-2"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 3.3— Spotting Hidden Assumptions",
+     "desc": "A find-the-quiet-part activity, a safe-or-shaky check, and space to surface one hidden assumption in My Case.",
+     "role": "The student's record; pressure-tests the My Case argument.",
+     "path": "/mod/ws-rr-3"
+    },
+    {
+     "name": "Hidden assumptions — Quick Reference",
+     "desc": "A one-pager: an assumption = the quiet part an argument needs to be true; how to find it (‘this only works if…'); safe vs shaky, with examples.",
+     "role": "Shared on screen to anchor the mini-lesson and the find activity.",
+     "path": "/mod/hidden-assumptions"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps surface a possible hidden assumption behind an argument; never decides whether it's safe or shaky — the learner does.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — reasons that connect",
+     "mode": "Group",
+     "note": "From Week 2 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "The quiet part — hidden assumptions (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Find the quiet part (find + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 3.3· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Safe or shaky? (check + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Find an assumption in My Case (My Case)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked example. Keep the find-the-quiet-part activity, the safe-or-shaky check, and surfacing one assumption in My Case as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — reasons that connect (0:00–0:10) · Core",
+     "purpose": "bridge from Week 2 so learners start from the connect test they just learned.",
+     "teach": [
+      "Last week learners learned the connect test and cleaned up their My Case reasons, keeping the ones that connect and fixing or dropping the floaters. Start there: ask a learner to name a reason that passed the test and one they dropped.",
+      "This week goes underneath a connecting reason to the quiet belief it rests on. Even a reason that connects can need an unsaid thing to be true. That quiet part is the hidden assumption — today's focus. If a learner is behind, let them borrow a short argument for the recall."
+     ],
+     "launch": "Whole group, warm. Put a two-box recap on screen — ‘I can run the connect test' · ‘I kept the reasons that connect'. Ask 2–3 learners for a reason that passed and one that didn't.",
+     "say": [
+      "“Last week you tested your reasons and kept the ones that connect.”",
+      "“This week we look UNDER a reason — at the quiet part it needs to be true. In the chat: name a connecting reason from your My Case.”"
+     ],
+     "steps": [
+      "Recall: the connect test and which reasons you kept or dropped.",
+      "In the chat, post one connecting reason from your My Case."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when learners can name a connecting reason. Pair anyone behind with a partner.",
+     "debrief": "",
+     "stretch": "Veterans guess the quiet part their favourite reason might be resting on — a preview of today.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · The quiet part — hidden assumptions (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach what a hidden assumption is before the find activity — the unsaid thing an argument needs to be true.",
+     "teach": [
+      "Every argument leans on things nobody said out loud. A hidden assumption is the quiet part the argument NEEDS to be true for it to work. Take ‘we should ban phones at lunch because kids won't talk otherwise.' The quiet part is: kids don't talk to each other when they have phones. Nobody said that — but the argument falls apart without it.",
+      "How to find the quiet part: say the reason and the claim, then ask ‘this only works IF what?' Whatever fills that blank is the hidden assumption. Model it on the phone example — ‘banning phones makes kids talk' only works IF kids weren't already talking with their phones out. There's the quiet part.",
+      "Why it matters: surfacing assumptions shows you exactly where an argument is strong or shaky. If the quiet part is clearly true, the argument is solid there. If the quiet part might be false, you've found the soft spot — and so will anyone who disagrees with you. This is also your first step toward seeing your argument the way the other side sees it (C5).",
+      "Keep it kid-sized: don't say ‘premise' or ‘warrant' — say ‘the quiet part the argument needs to be true.' Finding your own quiet parts is not a weakness; it's what strong arguers do before anyone else can."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from examples. Put one short argument on the Zoom whiteboard and ask the group to fill in ‘this only works IF…'.",
+     "say": [
+      "“Every argument has a quiet part nobody said — something it NEEDS to be true.”",
+      "“To find it, ask: this only works IF what? Fill that blank and you've found the hidden assumption.”",
+      "“Let's try one together and find the quiet part it's resting on.”"
+     ],
+     "steps": [
+      "Watch an argument and find its quiet part with ‘this only works IF…'.",
+      "As a group, name the hidden assumption behind one shared argument."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners find a SECOND quiet part in the same argument — most arguments lean on more than one.",
+     "pitfall": "confusing the hidden assumption with the reason that was already said — the quiet part is the UNSAID thing the reason needs; ask ‘what did nobody say but the argument still needs?'",
+     "links": [
+      [
+       "Reference: ",
+       "Hidden assumptions — Quick Reference",
+       "/mod/hidden-assumptions",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Find the quiet part (0:26–0:46) · Core",
+     "purpose": "find the hidden assumption behind short arguments.",
+     "teach": [
+      "Learners practise finding the quiet part across several short arguments. Each one has at least one findable hidden assumption. The job is to read the argument, ask ‘this only works IF…', and write the unsaid thing it needs to be true.",
+      "The common trip-up is naming a part that WAS said — repeating the reason instead of finding the quiet one. Redirect with ‘that one they said out loud; what did they NOT say but still need?' Another is naming something true but not needed; test it by asking ‘if this were false, would the argument fall?' If yes, it's a real assumption."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with the short arguments. Model one first on screen using ‘this only works IF…'.",
+     "say": [
+      "“For each argument, ask: this only works IF what? Write the quiet part it needs to be true.”",
+      "“Check it: if that quiet part were false, would the argument fall apart?”"
+     ],
+     "steps": [
+      "On the shared whiteboard, write the hidden assumption behind each short argument.",
+      "For one, check it: if the quiet part were false, would the argument collapse?"
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A couple of teams share the trickiest quiet part they found. Surface one where the group first named something that was actually said out loud, and show the difference.",
+     "stretch": "Experts find an argument that leans on two hidden assumptions and name both.",
+     "pitfall": "naming a part that was already said — the assumption is the UNSAID thing; ask ‘what did nobody say but the argument still needs?'",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.3",
+       "/mod/ws-rr-3",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Safe or shaky? (0:46–1:06) · Core",
+     "purpose": "judge whether a hidden assumption is safe or shaky.",
+     "teach": [
+      "Finding the quiet part is step one; judging it is step two. For each assumption, learners decide: is this safe (almost certainly true, so the argument stands here) or shaky (it might be false, so this is the soft spot)? ‘The sun will rise tomorrow' is safe; ‘kids don't talk when they have phones' is shaky — lots of kids do.",
+      "This is where the argument gets honest. A shaky assumption isn't a reason to quit the argument — it's a reason to go check it or shore it up. Push learners to say WHY an assumption is shaky — ‘it's shaky because…' — not just label it. Expect some to call every assumption safe to protect an argument they like; ask ‘can you think of one case where this is false?'"
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each pair takes a few assumptions and marks each safe or shaky, with a reason.",
+     "say": [
+      "“For each quiet part, decide: safe (almost surely true) or shaky (might be false)?”",
+      "“Say WHY. A shaky assumption shows you exactly where your argument needs backup.”"
+     ],
+     "steps": [
+      "Mark each hidden assumption safe or shaky.",
+      "For one shaky assumption, say why it might be false and what could shore it up."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a shaky assumption and what would make it stronger. Draw out that finding a shaky quiet part makes an argument better, not worse.",
+     "stretch": "Experts take a shaky assumption and name one piece of proof that would tell us whether it's actually true.",
+     "pitfall": "marking everything safe to protect a liked argument — ask ‘can you name one case where this is false?'",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.3",
+       "/mod/ws-rr-3",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Find an assumption in My Case (1:06–1:22) · Core",
+     "purpose": "surface one hidden assumption in the learner's own argument and check it.",
+     "teach": [
+      "Now learners turn the lens on themselves. They take one of their connecting My Case reasons, ask ‘this only works IF…', and surface a hidden assumption their own argument is resting on. Then they judge it safe or shaky and jot what they'd do about it.",
+      "This is harder than finding assumptions in someone else's argument, because their own quiet parts feel obviously true to them. That's exactly why it matters — the quiet part they can't see is the one the other side will aim at. Reassure them: finding a shaky assumption in My Case now is a win, not a problem. DaVinci can help surface a possible quiet part but must not decide safe or shaky — the learner does."
+     ],
+     "launch": "Independent on Worksheet 3.3; DaVinci open to help surface a possible hidden assumption. Remind them DaVinci can be wrong, and it never decides safe or shaky — they do.",
+     "say": [
+      "“Take one of your reasons and ask: this only works IF what? That's a quiet part your case is resting on.”",
+      "“Name it, then judge it — safe or shaky — and note what you'd do about it.”"
+     ],
+     "steps": [
+      "Surface one hidden assumption behind a My Case reason using ‘this only works IF…'.",
+      "Judge it safe or shaky and note what you'd check or add if it's shaky."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share the quiet part they found in My Case and whether it's safe or shaky. Then hand into the journal.",
+     "stretch": "Experts surface a second hidden assumption in My Case and say which of the two is the bigger risk.",
+     "pitfall": "calling your own assumption safe just because it feels obvious — the quiet part you can't see is the one the other side will aim at.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.3",
+       "/mod/ws-rr-3",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 4,
+   "title": "Start My Case",
+   "type": "Build",
+   "lead_competency": "C6 Investigation & Problem Solving · C4",
+   "level_band": "L3→L4",
+   "driving_question": "What's the strongest version of my case so far?",
+   "about": "Weeks 1–3 gave learners the moves: build an argument, make reasons connect, and surface the quiet parts. This is a build week — less new theory, more putting it all to work. Learners assemble Build Bit 1: their claim, two or three reasons that connect, proof behind each, and any hidden assumption noted. It's the first time everything they've learned stands together as one real case they'll defend all term.",
+   "seeds": "Build Bit 1 is the backbone of My Case; every later week (objections, rebuttals, the honest verdict, the showcase) builds on this assembled case and the gaps named here.",
+   "build_bit": "Build Bit 1",
+   "artifact": "Build Bit 1 — claim + 2–3 connecting reasons + proof + assumptions noted",
+   "outcomes": [
+    "Knowledge: say what a strong case looks like — a clear claim, two or three reasons that connect, proof behind each, and any hidden assumption noted.",
+    "Skill (C6): assemble Build Bit 1 by pulling together the moves from Weeks 1–3 into one case.",
+    "Integration (C4): peer-sharpen a case with the connect test and assumption check, and name the gaps still to fill."
+   ],
+   "setup": [
+    "Place Worksheet 3.4(Start My Case — Build Bit 1) as a Moodle copy.",
+    "Open the quick reference and the Journal.",
+    "Have each learner's Weeks 1–3 worksheets handy so they can pull their claim, reasons, and assumptions together.",
+    "Enable DaVinci (helps TEST whether a reason connects; never writes the case for the learner)."
+   ],
+   "prework": [
+    "Gather your Weeks 1–3 worksheets — claim, connect-tested reasons, and the assumption you found",
+    "/mod/ws-rr-3"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 3.4— Start My Case (Build Bit 1)",
+     "desc": "A build frame (claim · reasons that connect · proof behind each · assumptions noted), a peer-sharpen checklist, and a name-the-gaps log.",
+     "role": "The student's record; the first full build of My Case.",
+     "path": "/mod/ws-rr-4"
+    },
+    {
+     "name": "What a strong case looks like — Quick Reference",
+     "desc": "A one-pager: claim at top; 2–3 reasons that connect; proof behind each; any hidden assumption noted; and what Build Bit 1 should contain.",
+     "role": "Shared on screen to anchor the build overview.",
+     "path": "/mod/strong-case"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps TEST whether a reason connects while learners build; never writes the case — the learner builds it.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — argument, connect, quiet part",
+     "mode": "Group",
+     "note": "From Weeks 1–3 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "What a strong case looks like + Build Bit 1 (mini-lesson)",
+     "mode": "Group",
+     "note": "Build overview · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Build my case (build)",
+     "mode": "Individual → Group",
+     "note": "Worksheet 3.4· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Peer sharpen (pairs test + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Log my case &amp; name the gaps (My Case)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to the Build Bit 1 overview. Keep building the case, the peer sharpen, and logging the case with named gaps as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — argument, connect, quiet part (0:00–0:10) · Core",
+     "purpose": "bridge from Weeks 1–3 so learners bring all three moves into the build.",
+     "teach": [
+      "This build week stands on three weeks of moves: Week 1 — an argument is a claim with reasons that connect and proof behind them; Week 2 — the connect test; Week 3 — the hidden assumption, the quiet part an argument needs to be true. Recap all three quickly so they're fresh for building.",
+      "Today there's little new theory — the work is assembling what they already know into one real case. Make sure everyone has their Weeks 1–3 worksheets open. Anyone missing a piece can rebuild it fast during the build activity."
+     ],
+     "launch": "Whole group, warm. Put a three-box recap on screen — ‘argument = claim + connecting reasons + proof' · ‘the connect test' · ‘the quiet part'. Ask learners which move they feel strongest on.",
+     "say": [
+      "“Three weeks, three moves: build an argument, test that reasons connect, find the quiet part.”",
+      "“Today we put them together into your real case. In the chat: which move feels strongest, and which feels shakiest?”"
+     ],
+     "steps": [
+      "Recall the three moves from Weeks 1–3.",
+      "In the chat, name the move you feel strongest on and the one you want to practise."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when learners have their Weeks 1–3 work open and can name the three moves. Help anyone missing a piece.",
+     "debrief": "",
+     "stretch": "Veterans predict which move will be hardest to apply to their OWN case, and why.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · What a strong case looks like + Build Bit 1 (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "show what a strong case looks like and overview Build Bit 1 before the build.",
+     "teach": [
+      "A strong case isn't a pile of facts — it has a shape. The claim sits at the top, clear and arguable. Under it come two or three reasons that each pass the connect test. Behind each reason sits proof you can check. And anywhere the case leans on a quiet part, that hidden assumption is noted so it's not a hidden surprise later. That's the whole picture.",
+      "Why two or three reasons, not six? A short case of connecting reasons with real proof beats a long one padded with floaters — learners saw that in Week 2. Depth beats quantity: a reason with proof behind it is worth more than three bare reasons.",
+      "Build Bit 1 is today's build: claim at top, two or three connecting reasons, proof behind each reason, and any hidden assumption noted. It's the first checkpoint of My Case — the backbone they'll defend and improve for the rest of the term. Walk the group through the build frame on the quick reference so they can picture where each piece goes.",
+      "This is a build week, so keep the teaching short and get them building. The quick reference stays on screen as the map while they work."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Walk through the strong-case shape and the Build Bit 1 frame on the quick reference. Keep it brief — this is a build week.",
+     "say": [
+      "“A strong case has a shape: claim on top, two or three reasons that connect, proof behind each, quiet parts noted.”",
+      "“Two or three reasons with real proof beats six bare ones — depth beats quantity.”",
+      "“Build Bit 1 is exactly that shape. Let's look at the frame, then you build.”"
+     ],
+     "steps": [
+      "See the shape of a strong case: claim · 2–3 connecting reasons · proof behind each · assumptions noted.",
+      "Look over the Build Bit 1 frame so you know where each piece goes."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners plan which of their reasons is strongest and will go first in their case.",
+     "pitfall": "piling on reasons instead of backing a few well — remind them two or three connecting reasons with proof beat a long floating list.",
+     "links": [
+      [
+       "Reference: ",
+       "What a strong case looks like — Quick Reference",
+       "/mod/strong-case",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Build my case (0:26–0:46) · Core",
+     "purpose": "assemble Build Bit 1 — claim, 2–3 connecting reasons, proof behind each, assumptions noted.",
+     "teach": [
+      "Now learners build. Working independently, they pull their claim, connect-tested reasons, and found assumption from Weeks 1–3 into one case on the build frame: claim at top, two or three connecting reasons, proof behind each reason, and any hidden assumption noted. This is C6 — assembling the pieces into a whole.",
+      "Circulate (drop into breakouts) and coach the shape, not the content. Common gaps: a reason with no proof yet, or a reason that quietly slipped back to floating. DaVinci may help TEST whether a reason connects, but it must never write the case — the learner builds it. If a learner is short a reason, that's fine; they'll log it as a gap next activity."
+     ],
+     "launch": "Independent build on Worksheet 3.4; DaVinci open to help TEST whether a reason connects. Remind them DaVinci never writes the case — they build it.",
+     "say": [
+      "“Build your case on the frame: claim on top, two or three connecting reasons, proof behind each, quiet parts noted.”",
+      "“Use your Weeks 1–3 work. If a reason has no proof yet, mark it — we'll log gaps soon.”"
+     ],
+     "steps": [
+      "Assemble Build Bit 1: claim, 2–3 connecting reasons, proof behind each.",
+      "Note any hidden assumption your case is resting on."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two or three learners share their claim and strongest reason-with-proof. Surface one case where noting a quiet part made the build more honest. Praise cases that chose depth over a long list.",
+     "stretch": "Experts add a second piece of proof behind their strongest reason, or note a second assumption.",
+     "pitfall": "stacking bare reasons with no proof — a reason without proof behind it isn't built yet; mark it as a gap.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.4",
+       "/mod/ws-rr-4",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Peer sharpen (0:46–1:06) · Core",
+     "purpose": "run the connect test and assumption check on a partner's case.",
+     "teach": [
+      "Learners own their own case, but a fresh pair of eyes catches what the builder can't see. In pairs, each learner reads their partner's case and runs two checks: the connect test on each reason, and the assumption check — ‘what quiet part is this resting on, and is it safe or shaky?' They give the case back with specific, kind notes.",
+      "Frame this as sharpening, not grading — the partner helps make the case stronger; they don't take it over or rewrite it. Model one kind, specific note on screen (‘your reason 2 might be floating — it's true, but does it make the claim more likely?'). Each learner stays the author of their own case; the partner only points."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Partners swap cases and run the connect test and assumption check, giving kind, specific notes. No rewriting the other's case.",
+     "say": [
+      "“Read your partner's case. Run the connect test on each reason and ask what quiet part it's resting on.”",
+      "“Give kind, specific notes — point at the soft spot, don't rewrite their case.”"
+     ],
+     "steps": [
+      "Run the connect test on each of your partner's reasons and flag any that float.",
+      "Name one hidden assumption in their case and say if it looks safe or shaky."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share one note that sharpened a case. Draw out that a good note points at the soft spot kindly and leaves the fix to the author.",
+     "stretch": "Experts give their partner one note on connection AND one on an assumption, ranked by which matters more.",
+     "pitfall": "taking over a partner's case — the author decides the fix; the partner only points at what to check.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.4",
+       "/mod/ws-rr-4",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Log my case &amp; name the gaps (1:06–1:22) · Core",
+     "purpose": "log Build Bit 1 and name the gaps still to fill.",
+     "teach": [
+      "Learners take their partner's notes, make any fixes they agree with, and log Build Bit 1 as the first official checkpoint of My Case. Then — the key move — they name the gaps: a reason still missing proof, a shaky assumption to check, a reason that might still float, a spot that needs a stronger why.",
+      "Naming gaps honestly is a strength, not a confession. A case with known gaps is far stronger than one that pretends to be finished, because the learner knows exactly what to work on next. This gap list feeds straight into the coming weeks. DaVinci can help test a reason, but the learner decides what counts as a gap and what to do about it."
+     ],
+     "launch": "Independent on Worksheet 3.4; DaVinci open to help test whether a reason connects. Remind them DaVinci can be wrong, and it never writes the case or decides the gaps — they do.",
+     "say": [
+      "“Make any fixes you agree with from your partner, then log Build Bit 1 — your first real checkpoint.”",
+      "“Now name your gaps: what's missing proof, what's shaky, what still needs a stronger why?”"
+     ],
+     "steps": [
+      "Log Build Bit 1 (claim, connecting reasons, proof, assumptions) after making any fixes you agree with.",
+      "Name the gaps still to fill — missing proof, shaky assumptions, or reasons that need work."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share Build Bit 1 and one gap they named. Praise honest gap-naming over a case that pretends to be done. Then hand into the journal.",
+     "stretch": "Experts rank their gaps by which one, if fixed, would strengthen the case the most.",
+     "pitfall": "hiding gaps to look finished — a named gap is a plan; a hidden one is a weakness waiting to be found.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.4",
+       "/mod/ws-rr-4",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 5,
+   "title": "Seeing Other Sides",
+   "type": "Learn",
+   "lead_competency": "C5 Perspective Taking & Intellectual Humility",
+   "level_band": "L3→L4",
+   "driving_question": "Who sees this differently, and why?",
+   "about": "Learners have now built a case they believe in. The danger at this point is tunnel vision — thinking anyone who disagrees is just wrong or silly. This week turns that around: real issues have people who see them differently for REAL reasons — different values, different information, different stakes. Learning to ‘stand in their shoes' is the heart of C5, and it's what makes the My Case rebuttal (coming later) honest instead of a knock-down of nobody.",
+   "seeds": "The map of who disagrees — and why they would — feeds directly into the steelman (Week 6), the best objection (Week 7), and the fair rebuttal (Week 8). Perspective-taking started here runs through the rest of the term.",
+   "build_bit": null,
+   "artifact": "My Case — other perspectives mapped",
+   "outcomes": [
+    "Knowledge: say that reasonable people can disagree for real reasons — different values, information, or stakes.",
+    "Skill (C5): for an issue, name the groups affected and explain how each would see the claim and why.",
+    "Integration (C5→C4): map who would disagree with my own claim, and the real reason behind each view."
+   ],
+   "setup": [
+    "Place Worksheet 3.5(Seeing Other Sides) as a Moodle copy.",
+    "Open the ‘Who sees it differently?' Quick Reference on screen, and the Journal.",
+    "Prepare 2–3 everyday issue cards (e.g. phones in class, a later school start) with a few named groups each, on a shared Zoom whiteboard.",
+    "Enable DaVinci (helps brainstorm WHO is affected and why they'd see it differently; never decides for the learner)."
+   ],
+   "prework": [
+    "Re-read the claim and reasons you built in Week 4 — you'll look at them from other people's eyes today",
+    "/mod/ws-rr-4"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 3.5— Seeing Other Sides",
+     "desc": "A ‘who's affected' map, a ‘why would a reasonable person disagree?' box, and space to map who disagrees with My Case and why.",
+     "role": "The student's record; adds perspectives to the term project.",
+     "path": "/mod/ws-rr-5"
+    },
+    {
+     "name": "Who sees it differently? — Quick Reference",
+     "desc": "A one-pager: perspective = how someone sees an issue; stakeholders = people affected; reasonable disagreement = smart people differing for real reasons (values, information, stakes); the ‘stand in their shoes' move.",
+     "role": "Shared on screen to anchor the mini-lesson and the mapping.",
+     "path": "/mod/perspectives"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps brainstorm WHO is affected and why each group might see the claim differently; never tells the learner what to think.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — my built case",
+     "mode": "Group",
+     "note": "From Week 4 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Who sees it differently, and why? (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Map who's affected (list + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 3.5· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Why would a REASONABLE person disagree? (build + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Map who disagrees with My Case (start)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked issue. Keep the ‘who's affected' map, the ‘why would a reasonable person disagree' build, and mapping My Case's other sides as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — my built case (0:00–0:10) · Core",
+     "purpose": "bring back last week's case so learners have something concrete to view from other sides.",
+     "teach": [
+      "Last week each learner finished building their case — a claim with reasons that connect and proof behind them. Start by having them say it out loud again, because today they'll look at that same case through other people's eyes.",
+      "Keep the tone proud, not nervous: the point today isn't that their case is weak. It's that strong arguers know who disagrees and why. A quick reminder of each learner's claim re-activates the project and makes the perspective work feel personal."
+     ],
+     "launch": "Whole group, warm. Share a one-line prompt on screen — ‘My claim is ___, and my best reason is ___.' Ask 2–3 learners to say theirs aloud.",
+     "say": [
+      "“Last week you built your case — a claim with reasons that connect and proof behind them.”",
+      "“In the chat: finish this — ‘My claim is ___.' Keep it handy; today we look at it through other people's eyes.”"
+     ],
+     "steps": [
+      "Recall your claim and your strongest reason from Week 4.",
+      "In the chat, post your claim in one line."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when every learner has their claim in front of them. Pair any newcomer with a veteran and lend them a sample claim.",
+     "debrief": "",
+     "stretch": "Veterans name one person they already know would disagree with their claim — a running start on today's map.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Who sees it differently, and why? (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach that reasonable people disagree for real reasons before learners map other sides.",
+     "teach": [
+      "The big idea: on any real issue, people see it differently — and often for REAL reasons, not because they're silly. Three things usually drive it: different VALUES (what matters most to them), different INFORMATION (what they know or have seen), and different STAKES (how the issue affects them). Teach it with one issue, like ‘phones should be allowed in class': a student, a teacher, and a parent would each see it differently, and each has a real reason.",
+      "‘Stand in their shoes' is the move: before you argue back, try to see the issue the way the other person does. Ask ‘what do they care about, what do they know, and what's at stake for them?' That's perspective-taking, the heart of this half of the term.",
+      "Name the words plainly: a PERSPECTIVE is how someone sees an issue; a STAKEHOLDER is someone affected by it; REASONABLE DISAGREEMENT means smart people differing for real reasons. Avoid making ‘the other side' a cartoon — if their view sounds obviously dumb, you probably haven't understood it yet.",
+      "Worked example to model: claim ‘our school should start an hour later.' A sleepy student sees more rest (values health); a parent sees a scramble with work schedules (stakes); a coach worries practice runs into the dark (information about the calendar). Same claim, three real perspectives — none of them silly."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from one issue, not definitions. Put a claim on a shared Zoom whiteboard and ask the group to name who's affected and why each might see it differently.",
+     "say": [
+      "“On real issues, people disagree — often for REAL reasons: different values, different information, different stakes.”",
+      "“Before you argue back, stand in their shoes: what do they care about, what do they know, what's at stake for them?”",
+      "“Let's try one: ‘phones should be allowed in class.' Who's affected, and why would each of them see it differently?”"
+     ],
+     "steps": [
+      "Watch one issue seen from three different people's shoes.",
+      "As a group, name who's affected by a shared claim and one real reason each would have."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners sort each disagreement into whether it comes from values, information, or stakes.",
+     "pitfall": "letting the other side become a cartoon — if their view sounds silly, push ‘what real reason might they have?' before moving on.",
+     "links": [
+      [
+       "Reference: ",
+       "Who sees it differently? — Quick Reference",
+       "/mod/perspectives",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Map who's affected (0:26–0:46) · Core",
+     "purpose": "name the groups affected by an issue and what each would say.",
+     "teach": [
+      "Before taking on their own claim, learners practise on a shared issue. Give them an issue card and have them list 2–3 groups affected (stakeholders) and, for each, what that group would say about the claim. This builds the habit of asking ‘who's in the room?' before arguing.",
+      "Common trip-up: listing only the two obvious sides (for / against) and missing quieter stakeholders — the younger kids, the staff, the neighbours. Push with ‘who else does this touch?' Also watch for learners writing what a group feels but not what they'd actually SAY — nudge them to a real sentence that group would use."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with an issue card. Model one group first on screen.",
+     "say": [
+      "“For your issue, list 2–3 groups it affects — the stakeholders.”",
+      "“For each group, write what they'd actually SAY about the claim.”"
+     ],
+     "steps": [
+      "On the shared whiteboard, list 2–3 groups affected by the issue.",
+      "For each group, write one sentence they would say about the claim."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few teams share their map. Surface a stakeholder that's easy to forget. Praise teams that asked ‘who else does this touch?'",
+     "stretch": "Experts add a group whose view surprised them, and say why that view makes sense once you stand in their shoes.",
+     "pitfall": "listing only ‘for' and ‘against' — ask ‘who else is affected?' to find the quieter stakeholders.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.5",
+       "/mod/ws-rr-5",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Why would a REASONABLE person disagree? (0:46–1:06) · Core",
+     "purpose": "explain a disagreeing view using a real reason — values, information, or stakes.",
+     "teach": [
+      "Now learners go deeper than ‘who' to ‘why'. Take one group that disagrees and explain their view with a REAL reason — tie it to values, information, or stakes. The goal is an explanation the other person would actually accept: ‘yes, that's why I think that.' This is C5 at L3→L4 — genuinely standing in someone else's shoes.",
+      "Watch for ‘they're just wrong' or ‘they don't get it' — that's not an explanation, it's a dismissal. Coach the move: finish the sentence ‘a reasonable person might disagree because they value / know / are affected by ___.' If the reason they write makes the other side sound foolish, it's probably a strawman sneaking in early — gently flag it for next week."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each pair takes one disagreeing group and writes the real reason behind their view.",
+     "say": [
+      "“Pick one group that disagrees. Finish this: ‘A reasonable person might disagree because they value / know / are affected by ___.'”",
+      "“Write it so that person would say ‘yes — that's exactly why.'”"
+     ],
+     "steps": [
+      "Pick one group that disagrees with the claim.",
+      "Write the real reason behind their view — tied to values, information, or stakes."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a reasonable reason they found. Draw out that a good explanation would make the other person nod, not groan. Flag any that made the other side sound silly as something to fix next week.",
+     "stretch": "Experts write the disagreeing view so convincingly a classmate can't tell which side the writer is really on.",
+     "pitfall": "writing ‘they're just wrong' — that's a dismissal, not a reason. Push for a value, a fact, or a stake.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.5",
+       "/mod/ws-rr-5",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Map who disagrees with My Case (1:06–1:22) · Core",
+     "purpose": "map who would disagree with my own claim and the real reason behind each view.",
+     "teach": [
+      "Now it comes home to the project. Each learner maps who would disagree with their OWN claim and writes the real reason behind each view. Today they just build the map — the strongest single objection gets chosen in Week 7. Aim for 2–3 disagreeing perspectives, each with a real reason.",
+      "Guide the mapping: the reasons must be ones the other side would actually own. If a learner can only write reasons that make opponents look foolish, their claim may not have a real other side — nudge them toward the strongest disagreement they can find. This map is the raw material for the steelman and the rebuttal, so honest work here pays off all term."
+     ],
+     "launch": "Independent on Worksheet 3.5; DaVinci open to help brainstorm who's affected and why. Remind them DaVinci can be wrong, and it never decides their view — they do.",
+     "say": [
+      "“Map 2–3 people or groups who would disagree with your claim.”",
+      "“For each, write the real reason — one they would actually agree is their reason.”"
+     ],
+     "steps": [
+      "List 2–3 people or groups who'd disagree with your claim.",
+      "For each, write the real reason behind their view."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share one disagreeing view and its real reason; check it's a reason the other side would own. Then hand into the journal.",
+     "stretch": "Experts mark which disagreement feels like the strongest — a head start on finding the best objection in Week 7.",
+     "pitfall": "a claim with only silly ‘other sides' — steer the learner to the strongest real disagreement before they leave.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.5",
+       "/mod/ws-rr-5",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 6,
+   "title": "Steelman, Don't Strawman",
+   "type": "Learn",
+   "lead_competency": "C5 Perspective Taking & Intellectual Humility",
+   "level_band": "L3→L4",
+   "driving_question": "Can I state the other side at its strongest?",
+   "about": "Last week learners mapped who disagrees and why. The tempting next move is to argue against the weakest, silliest version of those views — a strawman that's easy to knock down but dishonest. This week flips it: a STEELMAN states the other side at its STRONGEST and fairest. Good arguers steelman, because beating a strawman proves nothing. This is the fairness engine of the whole My Case project.",
+   "seeds": "The steelman built this week becomes the raw material for choosing the single best objection (Week 7) and writing a fair rebuttal (Week 8). The ‘beat their best, not their worst' habit runs through the rest of the term.",
+   "build_bit": null,
+   "artifact": "My Case — the opposing view steelmanned",
+   "outcomes": [
+    "Knowledge: say what a strawman and a steelman are, and why steelmanning is the fair, strong move.",
+    "Skill (C5): tell a strawman version of a view apart from a steelman, and mark which is fair.",
+    "Integration (C5): write the steelman of the view that opposes my own claim."
+   ],
+   "setup": [
+    "Place Worksheet 3.6(Steelman, Don't Strawman) as a Moodle copy.",
+    "Open the ‘Strawman vs steelman' Quick Reference on screen, and the Journal.",
+    "Prepare pairs of cards for 2–3 views — one strawman version, one steelman version of each — on a shared Zoom whiteboard.",
+    "Enable DaVinci (helps test whether a version is fair; never writes the steelman for the learner)."
+   ],
+   "prework": [
+    "Look back at the other sides you mapped in Week 5 — this week you'll make one of them as strong as it can be",
+    "/mod/ws-rr-5"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 3.6— Steelman, Don't Strawman",
+     "desc": "A strawman-vs-steelman spotting task, a ‘turn this strawman into a steelman' box, and space to steelman the view opposing My Case.",
+     "role": "The student's record; adds the fair opposing view to the term project.",
+     "path": "/mod/ws-rr-6"
+    },
+    {
+     "name": "Strawman vs steelman — Quick Reference",
+     "desc": "A one-pager: strawman = an unfair, weak version of the other side; steelman = the other side at its strongest and fairest; the fairness test — the other side would say ‘yes, that's exactly my view.'",
+     "role": "Shared on screen to anchor the mini-lesson and the spotting task.",
+     "path": "/mod/steelman"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps test whether a version of the other side is fair and strong; never writes the steelman — the learner does.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — seeing other sides",
+     "mode": "Group",
+     "note": "From Week 5 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Strawman vs steelman (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Spot the strawman (sort + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 3.6· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Turn a strawman into a steelman (build + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Steelman the view against My Case (start)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one strawman/steelman pair. Keep the spotting task, the strawman-to-steelman build, and steelmanning My Case's opposition as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — seeing other sides (0:00–0:10) · Core",
+     "purpose": "bring back last week's map so learners have real other sides to steelman today.",
+     "teach": [
+      "Last week learners mapped who disagrees with their claim and the real reason behind each view. Start there: ask a couple of learners to name one disagreeing view they found. Today they'll take a view like that and make it as strong as it can honestly be.",
+      "Set up the turn: last week was ‘who and why'; this week is ‘how do I state their view fairly?' A quick recap of one mapped view gives every learner something concrete to work on."
+     ],
+     "launch": "Whole group, warm. Share a prompt on screen — ‘One view that disagrees with my claim is ___.' Ask 2–3 learners to name theirs.",
+     "say": [
+      "“Last week you mapped who disagrees with your claim and their real reasons.”",
+      "“In the chat: name one view that disagrees with your claim. Today we'll make a view like that as strong as it honestly can be.”"
+     ],
+     "steps": [
+      "Recall one disagreeing view you mapped in Week 5.",
+      "In the chat, name that view in one line."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when every learner has a disagreeing view in hand. Pair newcomers with a veteran and lend a sample view.",
+     "debrief": "",
+     "stretch": "Veterans say whether the view they mapped was written fairly or already sounds a bit silly — a preview of strawman vs steelman.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Strawman vs steelman (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach the difference between a strawman and a steelman before learners spot and build them.",
+     "teach": [
+      "The core idea: a STRAWMAN is a weak, unfair version of the other side — you twist or shrink their view so it's easy to knock down. It feels like winning, but you've beaten a view nobody actually holds. A STEELMAN is the opposite: the other side at its STRONGEST and fairest, stated so well the other person would nod along.",
+      "The fairness test is simple and kid-sized: would the other side say ‘yes, that's exactly my view'? If yes, you've steelmanned. If they'd say ‘that's not what I meant!' you've strawmanned. Kid framing for the whole week: ‘beat their best, not their worst.' Winning against the best version is the only win worth having.",
+      "Teach it with one view and two versions. Take ‘we should have less homework.' A strawman of the OTHER side (keep homework): ‘they just want to torture kids.' A steelman: ‘homework lets you practise on your own and shows the teacher what you haven't understood yet.' Same side, but one is a cartoon and one is fair and strong.",
+      "Name why it matters: steelmanning isn't being nice for its own sake. Beating a strawman proves nothing, and the other person can just say ‘that's not my view.' Beating a steelman actually moves your case forward. Avoid the word ‘strawman' as an insult — it's a type of version, not a put-down of a person."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from one view with two versions. Put a strawman and a steelman of the same view on a shared Zoom whiteboard and ask the group which one the other side would own.",
+     "say": [
+      "“A strawman is a weak, unfair version of the other side — easy to knock down, but dishonest.”",
+      "“A steelman is the other side at its strongest and fairest. The test: would they say ‘yes, that's exactly my view'?”",
+      "“All week: beat their best, not their worst. Let's try one — here's a view in two versions. Which is the steelman?”"
+     ],
+     "steps": [
+      "Watch one view in two versions — a strawman and a steelman.",
+      "As a group, decide which version the other side would actually own, and why."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners say exactly what was twisted or dropped to turn the steelman into the strawman.",
+     "pitfall": "using ‘strawman' as an insult — keep it as a label for a version, and keep the focus on making the other side fair and strong.",
+     "links": [
+      [
+       "Reference: ",
+       "Strawman vs steelman — Quick Reference",
+       "/mod/steelman",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Spot the strawman (0:26–0:46) · Core",
+     "purpose": "tell a strawman version of a view apart from a steelman and mark which is fair.",
+     "teach": [
+      "Before building, learners sharpen their eye. Give them pairs of cards — a strawman and a steelman of the same view — and have them mark which is fair. The skill is noticing the twist: what got exaggerated, left out, or made to sound silly.",
+      "Common trip-up: picking the version they AGREE with as the ‘fair' one. Fairness isn't about whether you like the view — it's about whether the other side would own it. Push with the test: ‘would that side say yes, that's my view?' Also watch for learners who call a steelman a strawman just because it's strong — a strong, honest version is exactly what we want."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with the card pairs. Model one pair first on screen.",
+     "say": [
+      "“For each pair, mark which is the strawman and which is the steelman.”",
+      "“Use the test: would the other side say ‘yes, that's exactly my view'?”"
+     ],
+     "steps": [
+      "On the shared whiteboard, mark each pair as strawman or steelman.",
+      "For one strawman, write what got twisted or left out."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few teams share a tricky pair. Surface one where learners were tempted to call the fair-but-strong version a strawman. Praise teams that used the ‘would they say yes?' test.",
+     "stretch": "Experts find a version that looks fair at first but quietly drops the other side's best point — a sneaky strawman.",
+     "pitfall": "calling the version you disagree with the ‘strawman' — fairness is about what the other side would own, not what you like.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.6",
+       "/mod/ws-rr-6",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Turn a strawman into a steelman (0:46–1:06) · Core",
+     "purpose": "rewrite a weak, unfair version of a view into its strongest, fairest form.",
+     "teach": [
+      "Now learners build. Give them a strawman of a view and have them rewrite it as a steelman — the same side, made strong and fair. The move is: add back the best reason, drop the twist, and state it so the other side would nod. This is C5 at L3→L4 — real perspective-taking in writing.",
+      "Watch for a ‘steelman' that's really just the strawman with nicer words — if the other side still wouldn't own it, it's not done. Coach the test out loud: read it back and ask ‘would they say yes, that's my view?' Expect some learners to secretly weaken the steelman so their own case looks better — gently remind them that beating a strong version is the only real win."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each pair takes one strawman and rewrites it as a steelman.",
+     "say": [
+      "“Take this strawman and rewrite it as a steelman — same side, at its strongest and fairest.”",
+      "“Read it back: would the other side say ‘yes, that's exactly my view'? If not, make it stronger.”"
+     ],
+     "steps": [
+      "Rewrite the strawman as a steelman — add the best reason, drop the twist.",
+      "Read it back and check the other side would own every word."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a steelman they built and what they had to add or drop. Draw out that a real steelman can feel uncomfortably strong — that's the sign it's fair.",
+     "stretch": "Experts write a steelman strong enough that the class debates whether it beats the original claim.",
+     "pitfall": "a ‘steelman' that's just the strawman reworded — if the other side still wouldn't own it, it isn't fair yet.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.6",
+       "/mod/ws-rr-6",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Steelman the view against My Case (1:06–1:22) · Core",
+     "purpose": "write the steelman of the view that opposes my own claim.",
+     "teach": [
+      "Now it comes home. Each learner takes the strongest view that opposes their OWN claim — from last week's map — and writes its steelman: the other side at its best and fairest. This is the fair opposing view the whole project will have to answer.",
+      "Guide the writing with the fairness test: the steelman must be one the other side would own completely. If a learner can't write a strong version without it sounding silly, that's a sign to look harder for the real reason — or ask DaVinci for the strongest reason the other side would give. Honest work here makes Week 7's ‘best objection' and Week 8's rebuttal both possible and fair."
+     ],
+     "launch": "Independent on Worksheet 3.6; DaVinci open to help test whether the version is fair and strong. Remind them DaVinci can be wrong, and it never writes the steelman — they do.",
+     "say": [
+      "“Take the strongest view against your claim and write its steelman — the other side at its best and fairest.”",
+      "“Test it: would that side say ‘yes, that's exactly my view'?”"
+     ],
+     "steps": [
+      "Pick the strongest view that opposes your claim.",
+      "Write its steelman so the other side would own every word."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share their steelman; the group checks whether the other side would own it. Then hand into the journal.",
+     "stretch": "Experts write their steelman so strong a classmate says ‘honestly, that's a tough one to beat' — exactly the point.",
+     "pitfall": "quietly weakening the opposing view so My Case looks easy — beating a strong version is the only real win.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.6",
+       "/mod/ws-rr-6",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 7,
+   "title": "The Best Objection",
+   "type": "Build",
+   "lead_competency": "C5 Perspective Taking · C4 Reasoning",
+   "level_band": "L3→L4",
+   "driving_question": "What's the strongest objection to my case?",
+   "about": "Learners can now see other sides and steelman them. This build week puts those skills to work on their own case: find the single BEST objection — the strongest, fairest push-back — and lock it in, steelmanned. A case that can survive its best objection is genuinely strong; one that only beats weak objections just hasn't been tested. This is Build Bit 2, the spine of the second half of My Case.",
+   "seeds": "The best objection chosen and steelmanned this week is exactly what Week 8's fair rebuttal will answer. Build Bit 2 becomes a permanent part of My Case and shapes the final verdict.",
+   "build_bit": "Build Bit 2",
+   "artifact": "Build Bit 2 — the single best objection, steelmanned",
+   "outcomes": [
+    "Knowledge: say what an objection is and what makes one the BEST — strongest and fairest, not easiest.",
+    "Skill (C4/C5): brainstorm objections to a claim and judge which is strongest.",
+    "Integration (C5): choose the single best objection to my case and state it steelmanned (Build Bit 2)."
+   ],
+   "setup": [
+    "Place Worksheet 3.7(The Best Objection) as a Moodle copy.",
+    "Open the ‘Finding the best objection' Quick Reference on screen, and the Journal.",
+    "Set up breakout rooms for peer sharpening, and a shared Zoom whiteboard per group.",
+    "Enable DaVinci (helps brainstorm objections and test which is strongest; never picks the objection for the learner)."
+   ],
+   "prework": [
+    "Bring your steelman from Week 6 — this week you turn the strongest other side into the one objection your case must beat",
+    "/mod/ws-rr-6"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 3.7— The Best Objection",
+     "desc": "An objection brainstorm, a ‘pick the strongest' sharpening box, and space to log Build Bit 2 — the best objection, steelmanned — into My Case.",
+     "role": "The student's record; captures Build Bit 2 of the term project.",
+     "path": "/mod/ws-rr-7"
+    },
+    {
+     "name": "Finding the best objection — Quick Reference",
+     "desc": "A one-pager: objection = a reason someone would push back on your claim; best objection = the strongest, fairest one (steelmanned), the one your case most needs to survive; how to tell strongest from easiest; overview of Build Bit 2.",
+     "role": "Shared on screen to anchor the mini-lesson and the build steps.",
+     "path": "/mod/best-objection"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps brainstorm possible objections and test which is the strongest; never chooses the objection — the learner does.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — steelman the other side",
+     "mode": "Group",
+     "note": "From Week 6 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Finding the best objection + Build Bit 2 (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Brainstorm objections to my case (build + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 3.7· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Peer sharpen — pick the strongest (build + share)",
+     "mode": "Breakouts → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Log my best objection — Build Bit 2 (build)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to the Build Bit 2 overview plus one example. Keep the objection brainstorm, the peer-sharpen, and logging Build Bit 2 as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — steelman the other side (0:00–0:10) · Core",
+     "purpose": "bring back last week's steelman so learners start this build from a fair, strong opposing view.",
+     "teach": [
+      "Last week each learner wrote the steelman of the view against their claim — the other side at its best. Start there: a strong objection is really just a steelmanned push-back, so their steelman is the raw material for today's build.",
+      "Frame the week as a build, not a new lesson: today they'll turn the strongest other side into the ONE objection their case must beat, and lock it in as Build Bit 2. A quick recap of each learner's steelman makes the build personal from minute one."
+     ],
+     "launch": "Whole group, warm. Share a prompt on screen — ‘The strongest view against my claim is ___.' Ask 2–3 learners to say theirs.",
+     "say": [
+      "“Last week you steelmanned the other side — their view at its strongest and fairest.”",
+      "“This is a build week. Today you'll turn that into the ONE objection your case must beat. In the chat: name your strongest opposing view.”"
+     ],
+     "steps": [
+      "Recall your steelman from Week 6.",
+      "In the chat, name the strongest view against your claim."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when every learner has a steelmanned view in hand. Pair newcomers with a veteran and lend a sample steelman.",
+     "debrief": "",
+     "stretch": "Veterans say whether they think their case can already beat that view, or whether it'll be a real fight — either answer is fine to start.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Finding the best objection + Build Bit 2 (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach what makes an objection the BEST and overview Build Bit 2 before the build steps.",
+     "teach": [
+      "The core idea: an OBJECTION is a reason someone would push back on your claim. You'll have several — but they're not equal. The BEST objection is the strongest, fairest one: the push-back your case most needs to survive. It's the opposite of the easy objection, the flimsy one you could knock down without breaking a sweat. Picking the easy one feels safe but proves nothing.",
+      "How to tell strongest from easiest: imagine each objection landing on your case. Which one would make a fair person pause and think ‘hmm, good point'? Which one, if you can't answer it, really hurts your claim? That's your best objection. It should be steelmanned — stated at its strongest — because you built that skill last week.",
+      "This is a BUILD week, so name the product: Build Bit 2 is the single best objection to your case, written steelmanned. It's the second piece of My Case (the first was your built case). In Week 8 you'll answer it fairly. Build Bit 2 is done when you can point to one objection and say ‘that's the strongest fair push-back, and here it is in the other side's best words.'",
+      "Walk through one example. Claim: ‘our city should add more bike lanes.' Weak objection: ‘some people don't like bikes.' Strong objection: ‘bike lanes take road space from cars and could make traffic worse for people who have to drive to work.' The second one would make a fair person pause — that's the one worth answering."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from one claim with several objections of different strength. On a shared Zoom whiteboard, rank two or three objections from easiest to strongest with the group.",
+     "say": [
+      "“An objection is a reason someone would push back on your claim. You'll have several — but they're not equal.”",
+      "“The BEST objection is the strongest, fairest one — the push-back your case most needs to survive. Not the easiest.”",
+      "“This week's product is Build Bit 2: your single best objection, steelmanned. Let's rank a few objections together — which would make a fair person pause?”"
+     ],
+     "steps": [
+      "Watch several objections to one claim, ranked from easiest to strongest.",
+      "As a group, pick which objection a fair person would find hardest to answer, and say why."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners explain why the easiest objection is tempting to pick — and why beating it wouldn't make their case stronger.",
+     "pitfall": "picking the easiest objection because it's safe to beat — keep asking ‘which one would make a fair person pause?'",
+     "links": [
+      [
+       "Reference: ",
+       "Finding the best objection — Quick Reference",
+       "/mod/best-objection",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Brainstorm objections to my case (0:26–0:46) · Core",
+     "purpose": "generate several real objections to my own claim before choosing the best.",
+     "teach": [
+      "This is the first build step: get MANY objections on the table before judging them. Working alone or in a small group, each learner lists every real push-back someone could give to their claim — aim for three or more. Quantity first; quality comes in the next step. Last week's map and steelman are a head start.",
+      "Common trip-up: writing only objections the learner already knows they can beat. Push for the uncomfortable ones — the push-backs they're a little worried about. Also watch for objections that are really just insults (‘that's a dumb idea') rather than reasons — coach toward a real reason someone would give. If a learner is stuck, DaVinci can help surface objections they haven't thought of."
+     ],
+     "launch": "Independent or small breakouts of 3–4 on a shared Zoom whiteboard. Model one objection first on screen, then let them fill the board.",
+     "say": [
+      "“List every real objection someone could give to your claim — aim for three or more.”",
+      "“Don't dodge the scary ones. We want the push-backs you're a little worried about.”"
+     ],
+     "steps": [
+      "Brainstorm three or more real objections to your claim.",
+      "Star any that make you a little nervous — those are worth a closer look."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few learners share an objection they almost didn't write down because it worried them. Draw out that the scary objections are usually the valuable ones. Praise real reasons over insults.",
+     "stretch": "Experts add an objection that even their steelman from last week didn't cover — a brand-new angle.",
+     "pitfall": "listing only objections you can already beat — push for the push-backs that actually worry you.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.7",
+       "/mod/ws-rr-7",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Peer sharpen — pick the strongest (0:46–1:06) · Core",
+     "purpose": "use a peer group to choose the single strongest objection and state it steelmanned.",
+     "teach": [
+      "This is the sharpening step, and it's where teammates help. Each learner brings their list to a small group; the group helps them spot which objection is strongest — the one a fair person would find hardest to answer. Then the learner steelmans that one: states it in the other side's best words. The team sharpens; the learner still owns the choice and their case.",
+      "Watch for groups that pick the objection that's easiest to say rather than strongest to answer. Coach the test: ‘if your case couldn't answer this one, how much would it hurt?' Also watch for a steelman that quietly weakens the objection — same trap as last week. Remind learners that a strong objection they've named honestly is a gift: it tells them exactly what their case must handle."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard. Each learner takes a turn; the group helps rank, then the learner writes the steelman of their top objection.",
+     "say": [
+      "“Share your list. Teammates: help pick the one that would be HARDEST to answer, not easiest to say.”",
+      "“Then steelman your top objection — state it in the other side's strongest words.”"
+     ],
+     "steps": [
+      "With your group, pick the single strongest objection to your claim.",
+      "Write that objection steelmanned — the other side's best version."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two learners share the objection their group helped them pick and why it was the strongest. Draw out how a teammate's eyes spotted a push-back the writer had underrated.",
+     "stretch": "Experts take a teammate's strongest objection and sharpen it even further, so it's harder still to answer.",
+     "pitfall": "picking the objection that's easy to phrase over the one that's hard to answer — and weakening the steelman. Keep both strong.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.7",
+       "/mod/ws-rr-7",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Log my best objection — Build Bit 2 (1:06–1:22) · Core",
+     "purpose": "lock the single best objection, steelmanned, into My Case as Build Bit 2.",
+     "teach": [
+      "This is the build payoff: each learner records their chosen best objection, steelmanned, into My Case as Build Bit 2. Writing it down cleanly matters — in Week 8 they'll answer exactly this. Have them capture the objection in the other side's best words, plus a line on WHY it's the strongest one.",
+      "Guide the write-up: Build Bit 2 is solid when the objection is stated so fairly the other side would own it, and the learner can say why this one and not an easier one. If a learner's ‘best objection' is one they can obviously crush, send them back to their list for a tougher one — the whole point is a case that survives real push-back. DaVinci can test whether the objection is stated at full strength."
+     ],
+     "launch": "Independent on Worksheet 3.7; DaVinci open to test whether the objection is at full strength. Remind them DaVinci can be wrong, and it never picks their objection — they do.",
+     "say": [
+      "“Log Build Bit 2: your single best objection, written in the other side's strongest, fairest words.”",
+      "“Add one line: why is THIS the strongest objection your case has to survive?”"
+     ],
+     "steps": [
+      "Write your best objection, steelmanned, into My Case as Build Bit 2.",
+      "Add one line saying why it's the strongest one."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners read their Build Bit 2 aloud; the group checks it's strong and fairly stated. Then hand into the journal.",
+     "stretch": "Experts note one way their current case already starts to answer the objection — a running start on Week 8's rebuttal.",
+     "pitfall": "logging an objection you can easily crush as ‘best' — if it doesn't worry you, go back and find the one that does.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.7",
+       "/mod/ws-rr-7",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 8,
+   "title": "Answering Back Fairly",
+   "type": "Learn",
+   "lead_competency": "C4 Reasoning · C5 Perspective Taking",
+   "level_band": "L3→L4",
+   "driving_question": "How do I answer the objection without twisting it?",
+   "about": "Learners have locked in their best objection, steelmanned. Now they answer it — honestly. A fair rebuttal either shows why the case still holds, or concedes a fair point and adjusts the claim. The unfair moves are twisting the objection or ignoring it. The key lesson, and the one most learners resist, is that conceding a fair point is a STRENGTH, not a loss. This is where honest reasoning and perspective-taking finally meet in the My Case project.",
+   "seeds": "The fair rebuttal written this week completes the back-and-forth of My Case and sets up the honest final verdict later in the term. The ‘answer the real thing they said' habit is the heart of fair argument.",
+   "build_bit": null,
+   "artifact": "My Case — my best objection answered fairly",
+   "outcomes": [
+    "Knowledge: say what a fair rebuttal is, and that conceding a fair point is a strength, not a loss.",
+    "Skill (C4): tell a fair answer apart from a twist or a dodge, and write a fair answer to an objection.",
+    "Integration (C4/C5): answer my own best objection fairly — holding or honestly adjusting my claim."
+   ],
+   "setup": [
+    "Place Worksheet 3.8(Answering Back Fairly) as a Moodle copy.",
+    "Open the ‘Answering back fairly' Quick Reference on screen, and the Journal.",
+    "Prepare objection cards each paired with a fair answer and an unfair one (twist / ignore), on a shared Zoom whiteboard.",
+    "Enable DaVinci (helps check whether an answer meets the real objection; never writes the rebuttal for the learner)."
+   ],
+   "prework": [
+    "Bring Build Bit 2 — your best objection from Week 7. This week you answer it fairly",
+    "/mod/ws-rr-7"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 3.8— Answering Back Fairly",
+     "desc": "A match-the-fair-answer task, a ‘write a fair answer' box, and space to answer My Case's best objection — holding or adjusting the claim.",
+     "role": "The student's record; completes the objection-and-answer part of the term project.",
+     "path": "/mod/ws-rr-8"
+    },
+    {
+     "name": "Answering back fairly — Quick Reference",
+     "desc": "A one-pager: rebuttal = your fair answer to an objection; the two fair moves (show your case still holds, or concede a fair point and adjust); the two unfair moves (twist it, ignore it); conceding is a strength.",
+     "role": "Shared on screen to anchor the mini-lesson and the matching task.",
+     "path": "/mod/rebuttal"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps check whether an answer meets the REAL objection instead of a twisted one; never writes the rebuttal — the learner does.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — my best objection",
+     "mode": "Group",
+     "note": "From Week 7 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Answering back fairly (and when to concede) (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Fair answer or unfair? (match + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 3.8· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Write a fair answer (build + share)",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Answer my best objection (My Case)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one fair answer and one twist. Keep the fair/unfair match, the write-a-fair-answer build, and answering My Case's best objection as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — my best objection (0:00–0:10) · Core",
+     "purpose": "bring back Build Bit 2 so learners have the objection they'll answer today.",
+     "teach": [
+      "Last week each learner locked in Build Bit 2 — their single best objection, steelmanned. Start there: have a couple of learners read it aloud. Today they answer it, and they can only answer well if the objection is fresh in mind.",
+      "Set up the stakes gently: answering a strong objection fairly is harder than knocking down a weak one, and that's the point. A quick recap of each learner's best objection makes today's rebuttal work concrete from the start."
+     ],
+     "launch": "Whole group, warm. Share a prompt on screen — ‘The best objection to my claim is ___.' Ask 2–3 learners to read theirs.",
+     "say": [
+      "“Last week you locked in Build Bit 2 — your best objection, in the other side's strongest words.”",
+      "“Today you answer it — fairly. In the chat: name the best objection to your claim.”"
+     ],
+     "steps": [
+      "Recall Build Bit 2 — your best objection from Week 7.",
+      "In the chat, name that objection in one line."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when every learner has their best objection in hand. Pair newcomers with a veteran and lend a sample objection.",
+     "debrief": "",
+     "stretch": "Veterans say whether they think they'll hold their claim or adjust it — both are fair, and today will test the guess.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Answering back fairly (and when to concede) (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach the fair and unfair ways to answer an objection, and that conceding is a strength.",
+     "teach": [
+      "The core idea: a REBUTTAL is your answer to an objection. There are two FAIR ways to answer. One: show why your case still holds even with the objection in view — ‘that's a real concern, but here's why my claim stands anyway.' Two: concede a fair point and adjust your claim — ‘you're right about that part, so I'll change my claim to ___.' Both are honest. Both are strong.",
+      "There are two UNFAIR moves, and both are tempting. TWISTING: answering a weaker, changed version of the objection instead of the real one (that's a strawman sneaking back in). IGNORING: pretending the objection isn't there, or burying it in extra reasons. Kid framing for the week: ‘answer the real thing they said' — the actual objection, in its strong form, not a version you'd rather deal with.",
+      "The hardest lesson: conceding a fair point is a STRENGTH, not a loss. When the objection is right about something, honest arguers say so and adjust — that makes the claim more accurate, not weaker. Most learners feel like changing their claim means losing. Reframe it: a case that bends to a true point is stronger than one that pretends to be perfect.",
+      "Walk through one example. Claim: ‘our school should ban phones in class.' Objection: ‘some students need phones for medical alerts.' TWIST: ‘so you think phones are more important than learning?' IGNORE: ‘phones are still distracting, next point.' FAIR-HOLD: ‘that's real, but a few medical exceptions don't change the case for a general ban.' FAIR-CONCEDE: ‘good point — I'll change my claim to ban phones except for approved medical needs.' Show how the two fair answers both take the objection seriously."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from one objection with four answers — two fair, two unfair. On a shared Zoom whiteboard, sort them with the group.",
+     "say": [
+      "“A rebuttal is your answer to an objection. Two fair moves: show your case still holds, or concede a fair point and adjust your claim.”",
+      "“Two unfair moves: twist the objection into something weaker, or ignore it. The rule: answer the real thing they said.”",
+      "“And the big one: conceding a fair point is a STRENGTH, not a loss. Let's sort four answers — which are fair?”"
+     ],
+     "steps": [
+      "Watch one objection answered four ways — two fair, two unfair.",
+      "As a group, sort the answers into fair and unfair, and name the twist and the dodge."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners find an objection worth conceding and rewrite the claim so it's more accurate — showing a concession making a case stronger.",
+     "pitfall": "treating every concession as a loss — model one where conceding makes the claim sharper and the case stronger.",
+     "links": [
+      [
+       "Reference: ",
+       "Answering back fairly — Quick Reference",
+       "/mod/rebuttal",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Fair answer or unfair? (0:26–0:46) · Core",
+     "purpose": "tell a fair answer apart from a twist or a dodge.",
+     "teach": [
+      "Before writing, learners sharpen their eye. Give them objections each paired with several answers, and have them match each objection to the fair answer — then name why the others are unfair (a twist or an ignore). The skill is noticing when an answer quietly changed the objection or skipped it.",
+      "Common trip-up: calling an answer ‘fair' because it's confident or well-written, even though it dodges the real point. Push with ‘did this answer the actual objection, or a changed version?' Also watch for learners who think any concession is a weak answer — a fair concession is one of the two GOOD moves, not a fail."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with the objection-and-answer sets. Model one set first on screen.",
+     "say": [
+      "“Match each objection to the FAIR answer — the one that meets the real objection.”",
+      "“For the others, name the move: did it twist the objection, or ignore it?”"
+     ],
+     "steps": [
+      "On the shared whiteboard, match each objection to its fair answer.",
+      "For each unfair answer, label it a twist or an ignore."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few teams share a set where the unfair answer sounded convincing. Surface a twist that quietly changed the objection. Praise teams that spotted a fair concession as a GOOD answer.",
+     "stretch": "Experts find an answer that looks fair but subtly swaps the objection for an easier one — a hidden twist.",
+     "pitfall": "scoring a confident answer as ‘fair' even though it dodges — the test is whether it meets the REAL objection.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.8",
+       "/mod/ws-rr-8",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Write a fair answer (0:46–1:06) · Core",
+     "purpose": "write a fair answer to a given objection — holding or conceding.",
+     "teach": [
+      "Now learners build. Give them an objection (not their own) and have them write a fair answer: either show the case still holds, or concede the fair point and adjust the claim. The move is to state the real objection first, then answer THAT — no twisting, no skipping. This is C4 at L3→L4 — honest reasoning under pressure.",
+      "Watch for answers that quietly shrink the objection before answering it, and for answers that pile on new reasons instead of meeting the objection head-on. Coach the two-part shape: ‘the objection says ___; my fair answer is ___.' Expect some learners to resist conceding even when the point is clearly fair — remind them it's one of the two strong moves, and a conceded point makes the claim more accurate."
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each pair writes a fair answer to a shared objection — deciding whether to hold or concede.",
+     "say": [
+      "“State the real objection, then answer THAT — hold your ground, or concede the fair point and adjust.”",
+      "“No twisting it into something easier, and no ignoring it. Answer the real thing they said.”"
+     ],
+     "steps": [
+      "Write the objection in its real, strong form.",
+      "Write a fair answer — show the case holds, or concede and adjust."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a fair answer — ideally one that held and one that conceded. Draw out that the concession didn't weaken the case; it made the claim sharper.",
+     "stretch": "Experts write BOTH a fair hold and a fair concession for the same objection, and say which is more honest.",
+     "pitfall": "shrinking the objection before answering it — write the real objection first, then answer exactly that.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.8",
+       "/mod/ws-rr-8",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Answer my best objection (1:06–1:22) · Core",
+     "purpose": "answer my own best objection fairly — holding or honestly adjusting my claim.",
+     "teach": [
+      "Now it comes home. Each learner writes a fair rebuttal to their OWN best objection (Build Bit 2): either show their case still holds, or concede the fair point and adjust their claim. They must answer the real objection in its strong form — the one they steelmanned last week — not an easier version.",
+      "Guide the write-up: a strong rebuttal names the real objection, then answers THAT honestly. If the honest answer is a concession, celebrate it — adjusting the claim to be more accurate is exactly what a fair case-builder does, and it's a sign of real thinking, not failure. If a learner can't answer their objection at all without twisting it, that's important information too — it may mean the claim needs a bigger adjustment, and that's okay. DaVinci can check whether the answer meets the real objection."
+     ],
+     "launch": "Independent on Worksheet 3.8; DaVinci open to check whether the answer meets the real objection. Remind them DaVinci can be wrong, and it never writes the rebuttal — they do.",
+     "say": [
+      "“Write a fair answer to your OWN best objection — hold your claim, or concede the fair point and adjust it.”",
+      "“Answer the real objection, in its strong form. Conceding a fair point is a strength, not a loss.”"
+     ],
+     "steps": [
+      "Write your best objection in its real, strong form.",
+      "Answer it fairly — hold your claim, or concede and adjust it."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share their rebuttal — including anyone who conceded and adjusted. Celebrate honest concessions as strong moves. Then hand into the journal.",
+     "stretch": "Experts note how their claim is sharper now than in Week 4 — proof that answering the best objection improved the case.",
+     "pitfall": "twisting your own objection so it's easy to beat — answer the real thing, even when conceding is the honest move.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.8",
+       "/mod/ws-rr-8",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 9,
+   "title": "Spotting Weak Moves",
+   "type": "Learn",
+   "lead_competency": "C4 Reasoning & Argument",
+   "level_band": "L3→L4",
+   "driving_question": "What sneaky moves make an argument look stronger than it really is?",
+   "about": "By now each learner has a whole case — a claim, reasons that connect, proof, the strongest objection, and a fair answer to it. This week they learn to spot the ‘weak moves' — the sneaky tricks that make an argument SOUND strong without actually being strong. Learning to name them in other people's arguments is useful; catching them in your OWN is the real win. A case with the weak moves pulled out and replaced with real reasons is far harder to knock down at the showcase.",
+   "seeds": "The weak moves spotted and the real reasons that replace them clean up My Case this week; a weak-move-free case is what gets pressure-tested with AI in Week 10 and judged for confidence in Week 11.",
+   "build_bit": null,
+   "artifact": "My Case — checked for weak moves",
+   "outcomes": [
+    "Knowledge: name five common weak moves in kid terms — attack the person, everyone does it / everyone thinks so, it's always been this way, scaring instead of reasoning, and only two choices.",
+    "Skill (C4): spot a weak move in a short argument and say why it doesn't actually support the claim.",
+    "Integration (C4): check your own case for weak moves and replace any you find with a real reason."
+   ],
+   "setup": [
+    "Place Worksheet 3.9(Spotting Weak Moves) as a Moodle copy.",
+    "Open each learner's case so far (claim, reasons, proof, objection, answer) and the Journal.",
+    "Load the ‘Weak moves to watch for — Quick Reference' on a shared screen.",
+    "Prepare a set of short example arguments, each hiding one weak move, on a shared Zoom whiteboard.",
+    "Enable DaVinci (helps test whether a reason is a real reason or a weak move; never rewrites the case)."
+   ],
+   "prework": [
+    "Re-read your own case so far — claim, reasons, proof, the objection and your answer",
+    "/mod/ws-rr-8"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 3.9— Spotting Weak Moves",
+     "desc": "A spot-the-weak-move exercise on short arguments, a fix-it page that swaps a weak move for a real reason, and a self-check of your own case.",
+     "role": "The student's record; cleans up My Case.",
+     "path": "/mod/ws-rr-9"
+    },
+    {
+     "name": "Weak moves to watch for — Quick Reference",
+     "desc": "A one-pager: five weak moves in kid terms — attack the person, everyone thinks so, it's always been this way, scaring instead of reasoning, only two choices — with a quick example of each and why it's weak.",
+     "role": "Shared on screen to anchor the mini-lesson and the spotting activity.",
+     "path": "/mod/weak-moves"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps test whether a reason is really a reason or a weak move in disguise; the learner decides what to fix.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — answering objections fairly",
+     "mode": "Group",
+     "note": "From Week 8 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Weak moves to watch for (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Spot the weak move (sort + share)",
+     "mode": "Breakouts → Group",
+     "note": "Worksheet 3.9· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Fix it — swap a weak move for a real reason",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Check my case for weak moves",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to two or three weak moves with one example each. Keep the spotting sort, the fix-it, and checking your own case as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — answering objections fairly (0:00–0:10) · Core",
+     "purpose": "bring back last week's work so learners start from a case that already meets the other side fairly.",
+     "teach": [
+      "Last week learners took the strongest objection to their claim — steelmanned, at its best — and wrote a fair answer to it. Start by having them re-read their claim, their reasons, and that objection-and-answer so the whole case is fresh in mind. You can't spot a weak move in a case you've lost track of.",
+      "Then flip to this week's job. For weeks they've been building reasons that connect; now they learn to catch the opposite — reasons that only PRETEND to connect. These are ‘weak moves': tricks that make an argument sound strong without being strong. Frame it as leveling up their radar — the better you spot weak moves, the fewer sneak into your own case."
+     ],
+     "launch": "Whole group, warm. Ask each learner to open their case and re-read their claim, best reason, and the objection they answered last week. On screen, show a one-line reminder — ‘a fair case meets the other side at its strongest'.",
+     "say": [
+      "“Last week you answered the strongest objection to your claim — fairly, at its best. Re-read your claim, your reasons, and that answer.”",
+      "“This week we learn to spot ‘weak moves' — tricks that make an argument SOUND strong without being strong. In the chat: have you ever been convinced by something that turned out to be a trick?”"
+     ],
+     "steps": [
+      "Open your case and re-read your claim, reasons, and last week's objection and answer.",
+      "In the chat, name a time something sounded convincing but turned out to be a trick."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when every learner has their whole case open and can state their claim and one reason. Help anyone whose objection-and-answer is unfinished to note it before the mini-lesson.",
+     "debrief": "",
+     "stretch": "Ready learners predict one weak move they might catch themselves using before the lesson even starts.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Weak moves to watch for (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach the five common weak moves in kid terms before learners hunt for them.",
+     "teach": [
+      "The big idea: a ‘weak move' is a trick that makes an argument look stronger than it really is. It feels like a reason, but it doesn't actually support the claim. Teach five common ones in everyday words — skip the fancy names.",
+      "The five to name: ATTACK THE PERSON (arguing against who said it, not what they said — ‘you're just a kid, so you're wrong'); EVERYONE DOES IT / EVERYONE THINKS SO (using ‘everybody agrees' as if that made it true); IT'S ALWAYS BEEN THIS WAY (treating ‘we've always done it' as a reason); SCARING INSTEAD OF REASONING (trying to frighten you instead of giving proof — ‘if we don't, something terrible will happen!'); and ONLY TWO CHOICES (pretending there are just two options when there are more — ‘either we ban phones or grades collapse').",
+      "Keep it kid-sized — no Latin names, no ‘fallacy'. The test for every weak move is the same: ‘is this a real reason that connects to the claim, or is it a trick?' Tie it back to the whole term — a weak move is just a reason that fails the ‘does it connect?' test in a sneaky way.",
+      "Worked example to model: claim ‘our town should keep the old bridge' with a weak move ‘we've always had it, so we should keep it' (it's-always-been-this-way — not a reason). Show how to replace it with a real reason: ‘the bridge is the only route for the east-side school bus, so removing it adds 20 minutes to the ride.' Same claim, trick swapped for a reason that connects."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach from examples, not definitions. Put one short argument on the shared whiteboard, name the weak move hiding in it, then ask the group to swap it for a real reason.",
+     "say": [
+      "“A weak move is a trick that makes an argument look stronger than it is. It feels like a reason, but it doesn't connect.”",
+      "“Five to watch for: attack the person, everyone thinks so, it's always been this way, scaring instead of reasoning, and only two choices.”",
+      "“For each one, ask: is this a real reason — or just a trick? Let's spot one together and swap it for a reason that actually connects.”"
+     ],
+     "steps": [
+      "Watch each weak move named with a quick example of why it's a trick.",
+      "As a group, spot the weak move in one argument and replace it with a real reason."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners name a weak move not on the list — like ‘changing the subject' — and explain why it doesn't support the claim.",
+     "pitfall": "turning weak-move names into labels to throw at people — the point is to spot the trick and replace it with a real reason, not to win by name-calling.",
+     "links": [
+      [
+       "Reference: ",
+       "Weak moves to watch for — Quick Reference",
+       "/mod/weak-moves",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Spot the weak move (0:26–0:46) · Core",
+     "purpose": "spot the weak move hidden in short arguments and name why it doesn't support the claim.",
+     "teach": [
+      "Now learners practise spotting. Each short argument on the worksheet hides one weak move — an attack on the person, an ‘everyone thinks so', an ‘it's always been this way', a scare, or a false ‘only two choices'. Learners name which weak move it is and say, in a sentence, why it doesn't actually back the claim.",
+      "The common trip-up is spotting that something feels off but not naming WHY. Push with ‘where's the real reason that connects?' — if the only support is a trick, the argument is weak even if the claim happens to be true. Include at least one argument whose claim you'd agree with, so learners learn that a true claim can still rest on a weak move."
+     ],
+     "launch": "Breakouts of 3–4 on a shared Zoom whiteboard with the short-argument cards. Model one card first on screen — name the weak move, then say why it doesn't connect.",
+     "say": [
+      "“For each argument, spot the weak move and name it: attack the person, everyone thinks so, it's always been this way, scaring, or only two choices.”",
+      "“Then say WHY it doesn't support the claim — where's the real reason?”"
+     ],
+     "steps": [
+      "Name the weak move hidden in each short argument.",
+      "Write one sentence for each: why it doesn't actually support the claim."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few teams share a tricky card. Surface the argument whose claim is true but whose support is a weak move — draw out that a true claim can still rest on a trick. Praise teams that named WHY, not just that it felt off.",
+     "stretch": "Experts find an argument that hides TWO weak moves at once and separate them.",
+     "pitfall": "calling any reason you disagree with a ‘weak move' — the test is whether it's a trick, not whether you like it.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.9",
+       "/mod/ws-rr-9",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Fix it — swap a weak move for a real reason (0:46–1:06) · Core",
+     "purpose": "replace a weak move with a real reason that actually connects to the claim.",
+     "teach": [
+      "Spotting is half the skill; fixing is the other half. Learners take arguments that lean on a weak move and rebuild them — same claim, but the trick swapped for a real reason with proof behind it. This is C4 at L3→L4: not just judging an argument but repairing it.",
+      "Watch for ‘fixes' that are just a politer weak move (‘lots of smart people think so' is still ‘everyone thinks so'). A real fix adds a reason that would convince someone who disagrees. Coach the connect test: read the claim, then the new reason, and ask ‘does this actually support that, with something you could check?'"
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each pair takes two weak-move arguments and rewrites each one with a real reason that connects, and proof behind it where they can.",
+     "say": [
+      "“Keep the claim, but swap out the weak move. Write a real reason that would convince someone who disagrees — with proof behind it if you can.”",
+      "“Be ready to say WHY your new reason connects and the weak move didn't.”"
+     ],
+     "steps": [
+      "Rewrite two weak-move arguments with a real reason that connects.",
+      "Add proof behind a reason where you can, and say why it beats the weak move."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share a before-and-after fix. Draw out that a real reason survives the ‘would this convince someone who disagrees?' test, while a weak move only sounds good to people who already agree.",
+     "stretch": "Experts fix an argument where the weak move was doing ALL the work — so they have to build a real reason from scratch.",
+     "pitfall": "swapping one weak move for a nicer-sounding one — push for a reason with proof, not a smoother trick.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.9",
+       "/mod/ws-rr-9",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Check my case for weak moves (1:06–1:22) · Core",
+     "purpose": "hunt your own case for weak moves and replace any you find with a real reason.",
+     "teach": [
+      "Now learners turn the radar on their OWN case. They read their reasons and their answer to the objection and ask, honestly, ‘is any of this a weak move?' It's easy to lean on ‘everyone thinks so' or ‘it's always been this way' without noticing — especially in a case you care about.",
+      "Guide the honesty: finding a weak move in your own case is a win, not a failure — it means you caught it before anyone at the showcase could. For each one they find, they swap in a real reason with proof, or note the proof they still need. A case with the weak moves pulled out is exactly what makes My Case hard to knock down."
+     ],
+     "launch": "Independent on Worksheet 3.9; DaVinci open to help test whether a reason is real or a weak move in disguise. Remind them DaVinci can be wrong, and it never rewrites the case — they decide and they write.",
+     "say": [
+      "“Read your own reasons and your answer to the objection. Honestly — is any of it a weak move?”",
+      "“If you find one, swap it for a real reason with proof. Catching your own weak move now means no one can use it against you later.”"
+     ],
+     "steps": [
+      "Check each of your reasons for a weak move — be honest.",
+      "Swap any weak move you find for a real reason, and note proof you still need."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share a weak move they caught in their own case and the real reason they swapped in. Celebrate the honest catches, then hand into the journal.",
+     "stretch": "Experts check the OTHER side's objection too — is the objection itself leaning on a weak move they could point out fairly?",
+     "pitfall": "declaring your case ‘all clean' without really checking — nearly every case has at least one weak move hiding in it.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.9",
+       "/mod/ws-rr-9",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 10,
+   "title": "Think T.W.I.C.E with AI",
+   "type": "Build",
+   "lead_competency": "C7 Metacognition & Critical Learning Agency · C4 Reasoning",
+   "level_band": "L3→L4",
+   "driving_question": "How do I use AI to sharpen my case without letting it do my thinking?",
+   "about": "Learners have used DaVinci all term, but always lightly. This week they get the full Think T.W.I.C.E protocol — a Questions Camp check for using AI well — and put it to real work. The key move is using AI as a CRITIC, not a writer: asking it to question their reasons and their best objection so they find weak spots they couldn't see alone. Learning to stay the thinker while an AI pokes holes is exactly the skill this whole course is building toward, and it's what turns a good case into a pressure-tested one.",
+   "seeds": "The weak spots the critique surfaces and the fixes learners make become Build Bit 3; a case that has survived an AI critic is what gets its honest verdict in Week 11 and gets presented in the Week-12 showcase.",
+   "build_bit": "Build Bit 3",
+   "artifact": "Build Bit 3 — case strengthened using AI as a critic",
+   "outcomes": [
+    "Knowledge: name the five Think T.W.I.C.E questions — Task, Why, Improve, Control, Engineer — and the ‘coach not cheat' idea.",
+    "Skill (C7): write a Think T.W.I.C.E-checked prompt that asks AI to CRITIQUE a case, not write it.",
+    "Integration (C4): use an AI critique to find a weak spot in your own case and strengthen it — Build Bit 3."
+   ],
+   "setup": [
+    "Place Worksheet 3.10(Think T.W.I.C.E with AI) as a Moodle copy.",
+    "Open each learner's weak-move-free case from Week 9 (claim, reasons, proof, objection, answer) and the Journal.",
+    "Load the ‘Think T.W.I.C.E — AI Protocol & Reference' on a shared screen and give each learner a copy to keep.",
+    "Have DaVinci ready in critic mode — set to question reasons and objections, not to write them.",
+    "Enable DaVinci (acts as a critic that questions the case; never writes the reasons or the objection)."
+   ],
+   "prework": [
+    "Re-read your weak-move-free case from Week 9 — claim, reasons, proof, objection and answer",
+    "/mod/ws-rr-9"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 3.10— Think T.W.I.C.E with AI",
+     "desc": "A Think T.W.I.C.E planner for one AI use, a critique-prompt builder, a page to capture DaVinci's toughest question, and a strengthen-log for your case.",
+     "role": "The student's record; captures Build Bit 3.",
+     "path": "/mod/ws-rr-10"
+    },
+    {
+     "name": "Think T.W.I.C.E — AI Protocol & Reference",
+     "desc": "The five-question check (Task · Why · Improve · Control · Engineer) before using AI, with the coach-not-cheat idea.",
+     "role": "Shared on screen to anchor the protocol; learners keep a copy.",
+     "path": "/mod/think-twice"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Acts as a critic that questions your reasons and your best objection to find weak spots; never writes the reasons or the objection for you.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — my weak-move-free case",
+     "mode": "Group",
+     "note": "From Week 9 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Think T.W.I.C.E + coach-not-cheat (mini-lesson) + Build Bit 3",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Write a T.W.I.C.E-checked critique prompt",
+     "mode": "Individual → Group",
+     "note": "Worksheet 3.10· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Use DaVinci to find one weak spot",
+     "mode": "Individual → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Strengthen my case from the critique (Build Bit 3)",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to the five T.W.I.C.E questions with one worked prompt. Keep writing the critique prompt, running it, and strengthening the case as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — my weak-move-free case (0:00–0:10) · Core",
+     "purpose": "bring back last week's cleaned-up case so learners have a solid thing to pressure-test with AI.",
+     "teach": [
+      "Last week learners pulled the weak moves out of their case and swapped in real reasons. Start by having them re-read the cleaned-up version so the whole case — claim, reasons, proof, objection, answer — is fresh and ready to be tested.",
+      "Then set this week's job. They've used DaVinci lightly all term; now they learn to use AI on purpose and in control, with a real protocol, and point it at their own case as a CRITIC. Frame it as the grown-up way to use AI — not to get answers, but to get better questions about your own thinking."
+     ],
+     "launch": "Whole group, warm. Ask each learner to open their Week-9 case and drop one word in the chat for how solid it feels now. On screen, show the two-part goal — ‘clean case' (done) → ‘pressure-tested case' (this week).",
+     "say": [
+      "“Last week you pulled the weak moves out of your case. Re-read it — it's cleaner and stronger now.”",
+      "“This week we use AI the grown-up way: with a real check, and as a CRITIC of your own case. In the chat: one word for how solid your case feels now.”"
+     ],
+     "steps": [
+      "Re-read your weak-move-free case from last week.",
+      "Drop one word in the chat for how solid it feels now."
+     ],
+     "lookfors": "Re-activating, not assessing. Done when every learner has their cleaned-up case open and can state their claim and best reason. Help anyone whose Week-9 fixes are unfinished to note them before building the prompt.",
+     "debrief": "",
+     "stretch": "Ready learners name, before the lesson, the one reason in their case they'd most want a tough critic to test.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Think T.W.I.C.E + coach-not-cheat (mini-lesson) + Build Bit 3 (0:10–0:26) · Core",
+     "purpose": "teach the full Think T.W.I.C.E protocol and the coach-not-cheat idea before learners use AI.",
+     "teach": [
+      "The big idea: before using AI, Think T.W.I.C.E. It's a Questions Camp check — five questions you ask yourself FIRST, so you stay in charge. T — TASK: what is my task or learning goal, and why does it matter? W — WHY: why do I want to use AI for this? I — IMPROVE: will I actually improve or learn if I use AI this way? C — CONTROL: what rules, limits, or format do I need to stay in control? E — ENGINEER: build the prompt using the answers above. The motto: ‘Instead of just training the model, train yourself.'",
+      "The ‘coach not cheat' idea makes it real. A COACH shares only what you need and YOU do the work — you get stronger. The ‘cheat' (think of a cable car) carries you straight to the answer, but your own skills don't grow because you never did the climbing. Using AI to WRITE your case is the cable car. Using AI to QUESTION your case is the coach.",
+      "Keep it kid-sized — ‘Think T.W.I.C.E', ‘coach not cheat', ‘critique prompt'. Don't say ‘prompt engineering theory' or ‘metacognition' — say ‘thinking about your own thinking before you ask'. The whole point of the ‘I — Improve' question is to catch yourself before the cable-car move: if the answer is ‘AI would do it for me and I wouldn't learn', change the ask.",
+      "Build Bit 3 is this week's piece: a case strengthened by using AI as a critic. Worked example to model: TASK ‘find weak spots in my case for more bike lanes'; WHY ‘I'm too close to see them'; IMPROVE ‘yes — I'll fix them myself, so I learn'; CONTROL ‘DaVinci only QUESTIONS my reasons, doesn't rewrite them'; ENGINEER ‘DaVinci, here are my three reasons — ask me one hard question about each, but don't rewrite them.' Show how the check turns a lazy ‘write my argument' into a sharp ‘critique my argument'."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach the five questions from the reference, then show one ‘cable car' prompt (‘write my argument') beside one ‘coach' prompt (‘question my reasons') and ask the group which one makes them stronger.",
+     "say": [
+      "“Before using AI, Think T.W.I.C.E: Task, Why, Improve, Control, Engineer. Five questions you ask yourself first.”",
+      "“AI can be a coach or a cheat. A coach makes YOU do the climbing; the cable car carries you and your skills don't grow.”",
+      "“This week we point DaVinci at our own case as a CRITIC — it questions our reasons, we fix them. That's Build Bit 3.”"
+     ],
+     "steps": [
+      "Walk through the five Think T.W.I.C.E questions on one example.",
+      "As a group, compare a ‘cable car' prompt with a ‘coach' prompt and say which makes you stronger."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners rewrite a ‘do it for me' prompt into a ‘coach me' prompt for a totally different school task.",
+     "pitfall": "skipping the ‘I — Improve' question — it's the one that catches the cable-car move before it happens.",
+     "links": [
+      [
+       "Reference: ",
+       "Think T.W.I.C.E — AI Protocol & Reference",
+       "/mod/think-twice",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Write a T.W.I.C.E-checked critique prompt (0:26–0:46) · Core",
+     "purpose": "write a prompt that asks AI to CRITIQUE the case, not write it, using the five questions.",
+     "teach": [
+      "Now learners build their own prompt by running the five questions on paper first, then writing the ‘E — Engineer' prompt from their answers. The non-negotiable: the prompt must ask DaVinci to QUESTION their reasons and their best objection — not to write, rewrite, or improve them for them.",
+      "Watch for cable-car prompts in disguise — ‘make my argument better' still hands the thinking over. Coach the Control question hard: a strong critique prompt tells DaVinci exactly what to do (‘ask me one hard question about each reason') and what NOT to do (‘don't rewrite them'). A good prompt leaves all the fixing to the learner."
+     ],
+     "launch": "Independent on Worksheet 3.10with each learner's case open. Model running the five questions on the sample case and writing the critique prompt on screen first. DaVinci not yet running — this activity is planning the prompt.",
+     "say": [
+      "“Answer the five Think T.W.I.C.E questions for your case, then write your prompt from your answers.”",
+      "“Your prompt must ask DaVinci to QUESTION your reasons and your objection — not to write or fix them. Tell it exactly what to do and what NOT to do.”"
+     ],
+     "steps": [
+      "Fill in the five Think T.W.I.C.E questions for using AI on your case.",
+      "Write a critique prompt that asks DaVinci to question your reasons and objection — not write them."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few learners read their critique prompt aloud. Surface one that still secretly asks AI to do the work, and one that cleanly asks for questions only. Draw out that the Control line — ‘don't rewrite' — is what keeps you the thinker.",
+     "stretch": "Experts add a Control line that asks DaVinci to critique its OWN first question and ask a harder one.",
+     "pitfall": "a prompt that says ‘improve my case' — that's the cable car; ask for hard QUESTIONS, not improvements.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.10",
+       "/mod/ws-rr-10",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Use DaVinci to find one weak spot (0:46–1:06) · Core",
+     "purpose": "run the critique prompt and capture the toughest question DaVinci raises about the case.",
+     "teach": [
+      "Now learners actually run their critique prompt and listen. The goal isn't to argue with DaVinci or to accept everything it says — it's to catch the one question that genuinely points at a weak spot they'd missed. They write down DaVinci's toughest, most useful question about their reasons or their objection.",
+      "Coach two habits. First, stay the judge: DaVinci can be wrong or ask a silly question — the learner decides which question is actually worth something. Second, don't let it drift into writing — if DaVinci starts rewriting the case, they steer it back to questions only. The useful output of this activity is a question, not a rewrite."
+     ],
+     "launch": "Independent on Worksheet 3.10 with DaVinci now running the learner's critique prompt. Remind them DaVinci can be wrong — they pick which question is genuinely useful, and they keep it on questioning, not writing.",
+     "say": [
+      "“Run your critique prompt. Let DaVinci ask its hard questions — but YOU decide which one actually points at a weak spot.”",
+      "“Write down the single toughest, most useful question it raised. If it starts rewriting your case, steer it back to questions.”"
+     ],
+     "steps": [
+      "Run your critique prompt and read DaVinci's questions about your case.",
+      "Write down the single toughest, most useful question it raised."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few learners share the toughest question DaVinci asked and whether it found a real weak spot. Draw out that a good critic question makes you think, not just agree — and that rejecting a weak question is also staying the thinker.",
+     "stretch": "Experts ask DaVinci to question its OWN toughest question — did the follow-up go deeper or wander off?",
+     "pitfall": "accepting every DaVinci question as true — you're the judge; keep the useful ones, drop the rest.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.10",
+       "/mod/ws-rr-10",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Strengthen my case from the critique — Build Bit 3 (1:06–1:22) · Core",
+     "purpose": "use the critique to fix a weak spot and log how the case got stronger.",
+     "teach": [
+      "Now learners do the thinking the AI didn't. They take the useful question DaVinci raised and actually fix the weak spot — add proof, tighten a reason that didn't fully connect, or strengthen their answer to the objection. Then they log what was weak and how they fixed it. That log IS Build Bit 3.",
+      "The whole point lands here: the AI asked the question, but the LEARNER did the improving — that's coach not cheat. Guide them to make the fix specific; if the proof they need isn't to hand, they write the plan (‘I'll find ___ before the showcase'). A case that just survived an AI critic is genuinely pressure-tested."
+     ],
+     "launch": "Independent on Worksheet 3.10; DaVinci available to question a fix, not to write it. Remind them this is the coach-not-cheat moment — the fix has to be theirs.",
+     "say": [
+      "“Take the useful question DaVinci raised and fix the weak spot yourself — add proof, tighten a reason, or strengthen your answer.”",
+      "“Log what was weak and exactly how you fixed it. The AI asked; YOU improved. That's Build Bit 3.”"
+     ],
+     "steps": [
+      "Fix the weak spot the critique found — proof, a tighter reason, or a stronger answer.",
+      "Log what was weak and how you strengthened it — that's Build Bit 3."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share the weak spot and their fix. Check the fix actually targets the question DaVinci raised and that the learner — not the AI — did the improving, then hand into the journal.",
+     "stretch": "Experts write one line on how using AI as a coach felt different from using it as a cable car — and which made them stronger.",
+     "pitfall": "letting DaVinci write the fix — then it's the cable car; the improving has to be yours for it to count.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.10",
+       "/mod/ws-rr-10",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 11,
+   "title": "Change My Mind?",
+   "type": "Learn",
+   "lead_competency": "C5 Perspective Taking & Intellectual Humility · C7 Metacognition",
+   "level_band": "L3→L4",
+   "driving_question": "Have the reasons changed my mind — and how sure am I now?",
+   "about": "The last big thinking skill of the term, and the heart of fair argument: being willing to change your mind when the reasons say so. After pressure-testing their case against the best objection and an AI critic, learners decide honestly whether to HOLD their claim, ADJUST part of it, or CHANGE it — and set a confidence that matches how well the case held up. Learning that changing your mind for good reasons is a WIN, not a loss, is the humility this whole course has been building. It's a lighter week by design, right before the showcase.",
+   "seeds": "The hold / adjust / change decision and the honest confidence set this week become the bottom line of My Case — the verdict and confidence the learner presents in the Week-12 showcase.",
+   "build_bit": null,
+   "artifact": "My Case — hold / adjust / change decided, with honest confidence",
+   "outcomes": [
+    "Knowledge: say that changing or adjusting your claim for strong reasons is a win, and name the three honest confidence levels — sure, pretty sure, not sure yet.",
+    "Skill (C5): for a claim and its best objection, decide fairly whether to hold, adjust, or change the claim.",
+    "Integration (C7): decide hold / adjust / change for your own case and set an honest confidence that matches how it held up."
+   ],
+   "setup": [
+    "Place Worksheet 3.11(Change My Mind?) as a Moodle copy.",
+    "Open each learner's pressure-tested case from Week 10 (claim, reasons, objection, answer, strengthened spots) and the Journal.",
+    "Load the ‘Changing your mind is a strength — Quick Reference' on a shared screen.",
+    "Prepare a few sample claims, each with a strong objection, for the hold / adjust / change activity.",
+    "Enable DaVinci (helps ask what the reasons point to; never decides the verdict or confidence)."
+   ],
+   "prework": [
+    "Re-read your pressure-tested case from Week 10 — claim, reasons, the objection and your strengthened answer",
+    "/mod/ws-rr-10"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 3.11— Change My Mind?",
+     "desc": "A hold/adjust/change decision for sample claims, a ‘what would change my mind?' page, and a final decision-and-confidence box for My Case.",
+     "role": "The student's record; sets the verdict and confidence.",
+     "path": "/mod/ws-rr-11"
+    },
+    {
+     "name": "Changing your mind is a strength — Quick Reference",
+     "desc": "A one-pager: hold / adjust / change explained; changing for good reasons is a win not a loss; honest confidence (sure / pretty sure / not sure yet) matched to how the case survived its objection; the over-confidence trap.",
+     "role": "Shared on screen to anchor the mini-lesson and the decision.",
+     "path": "/mod/change-my-mind"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps ask what the reasons and the objection point to; the learner decides hold/adjust/change and sets confidence.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — my pressure-tested case",
+     "mode": "Group",
+     "note": "From Week 10 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "Changing your mind is a strength + honest confidence (mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Hold, adjust, or change? (decide for sample claims)",
+     "mode": "Individual → Group",
+     "note": "Worksheet 3.11· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "What would change my mind?",
+     "mode": "Pairs → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Decide my case and set honest confidence",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the mini-lesson to one worked hold/adjust/change example. Keep the sample decisions, ‘what would change my mind?', and setting your own verdict as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — my pressure-tested case (0:00–0:10) · Core",
+     "purpose": "bring back the pressure-tested case so learners can now judge, honestly, where they stand.",
+     "teach": [
+      "Last week learners pressure-tested their case — a weak spot found by an AI critic, fixed by them. Start by having them re-read the strengthened case so they can see how well it stands up now, objection and all.",
+      "Then name the last big move of the term: after all that testing, has your own mind changed? This week is about the honest answer — hold, adjust, or change — and how sure to be. Frame changing your mind for good reasons as the bravest, strongest move an arguer can make, not a loss. It's a lighter, reflective week before the showcase."
+     ],
+     "launch": "Whole group, warm. Ask each learner to re-read their pressure-tested case and think ‘after all this, do I still believe my claim as strongly?' Show the three choices on screen — hold / adjust / change.",
+     "say": [
+      "“Last week an AI critic helped you find a weak spot, and you fixed it. Re-read your case — it's been pressure-tested now.”",
+      "“This week's honest question: after all that testing, has your mind changed? In the chat: hold, adjust, or change — a first gut answer.”"
+     ],
+     "steps": [
+      "Re-read your pressure-tested case from last week.",
+      "In the chat, give a first gut answer: hold, adjust, or change?"
+     ],
+     "lookfors": "Re-activating, not assessing. Done when every learner has their case open and a gut lean on hold/adjust/change. Reassure anyone leaning ‘change' that it's a strong, honest answer.",
+     "debrief": "",
+     "stretch": "Ready learners name which single reason or objection is pulling them most toward hold, adjust, or change.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · Changing your mind is a strength + honest confidence (mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach that changing your mind for good reasons is a win, and that confidence should match how the case held up.",
+     "teach": [
+      "The big idea: changing your mind — or adjusting your claim — when the reasons and the best objection are strong is a WIN, not a loss. It means the reasons led you, not your pride. There are three honest landings: HOLD (your case survived the objection, so you keep your claim), ADJUST (the objection was partly right, so you change PART of your claim — not all of it), and CHANGE (the objection was strong enough that you move to a different claim).",
+      "The second half is honest confidence. After deciding, you say how sure you are — SURE, PRETTY SURE, or NOT SURE YET — matched to how well your case survived its best objection. A case that answered the objection cleanly earns more confidence; a case still shaky after the objection earns less. The trap to name out loud: over-confidence after a strong objection — sounding sure when the objection really dented your case. The fix is to let how the case held up set the confidence, not your feelings.",
+      "Keep it kid-sized — ‘hold / adjust / change', ‘honest confidence', ‘change my mind'. Don't say ‘intellectual humility' as jargon; say ‘being willing to change your mind for good reasons'. Don't say ‘metacognition' — say ‘thinking honestly about your own thinking'. Tie it to the whole term: you built the case AND the best objection to it, so you're the fairest judge of which won.",
+      "Worked example to model: claim ‘our school should drop homework' meets a strong objection ‘some practice at home really does help learning'. HOLD would ignore it; CHANGE would drop the claim entirely; ADJUST fits best — ‘our school should cut busywork homework but keep short practice'. Then set confidence: ‘pretty sure', because the adjusted claim answers the objection but some proof is still thin. Show how the honest landing is usually ‘adjust', and the confidence follows the proof."
+     ],
+     "launch": "Whole group mini-lesson, screen shared. Teach hold/adjust/change from one claim-and-objection example, then set its honest confidence. Ask the group which landing is fairest and why.",
+     "say": [
+      "“Changing or adjusting your claim for strong reasons is a WIN — it means the reasons led you, not your pride.”",
+      "“Three honest landings: hold (your case survived), adjust (change part of it), change (move to a new claim).”",
+      "“Then set honest confidence — sure, pretty sure, not sure yet — matched to how your case held up. Watch the trap: sounding sure right after a strong objection dented you.”"
+     ],
+     "steps": [
+      "Watch one claim and its objection sorted into hold, adjust, or change.",
+      "As a group, set an honest confidence for it and say why."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners name a real claim people usually ‘hold' out of pride that the reasons say should be ‘adjusted'.",
+     "pitfall": "treating ‘change my mind' as losing — the loss is clinging to a claim the reasons no longer support.",
+     "links": [
+      [
+       "Reference: ",
+       "Changing your mind is a strength — Quick Reference",
+       "/mod/change-my-mind",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Hold, adjust, or change? (0:26–0:46) · Core",
+     "purpose": "decide fairly whether to hold, adjust, or change a claim given its best objection.",
+     "teach": [
+      "Now learners practise on sample claims before judging their own. For each claim paired with its strongest objection, they decide: hold, adjust, or change — and write one sentence on why, pointing at how the objection stacks up against the reasons.",
+      "The common trip-up is deciding by whether they personally like the claim rather than by the strength of the objection. Push with ‘forget whether you agree — did the objection dent the reasons or not?' Include at least one claim where the honest landing is ‘adjust', so learners see it's usually not all-or-nothing."
+     ],
+     "launch": "Independent on Worksheet 3.11 with the sample claim-and-objection pairs. Model one on screen — weigh the objection against the reasons, then pick hold/adjust/change. DaVinci open to help ask ‘what do the reasons point to?'",
+     "say": [
+      "“For each claim and its best objection, decide: hold, adjust, or change.”",
+      "“Forget whether YOU like the claim — did the objection dent the reasons? Write one sentence of why for each.”"
+     ],
+     "steps": [
+      "Decide hold / adjust / change for each sample claim-and-objection pair.",
+      "Write one sentence of why for each, pointing at the objection and the reasons."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few learners share a decision and reason. Surface a case where the fair landing was ‘adjust', not hold or change. Draw out that adjusting part of a claim is often the most honest answer.",
+     "stretch": "Experts find a sample where fair people could land differently and explain what would tip it.",
+     "pitfall": "deciding by whether you like the claim — decide by whether the objection dented the reasons.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.11",
+       "/mod/ws-rr-11",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · What would change my mind? (0:46–1:06) · Core",
+     "purpose": "name what would move your own claim — the mark of an honest, humble arguer.",
+     "teach": [
+      "This is the honest, forward-looking move: learners look at their own claim and ask ‘what would change my mind?' Naming the proof or objection that WOULD move them shows they're holding the claim for reasons, not for pride — and it's the clearest sign of a fair thinker.",
+      "Partners help: a second person often sees the crack faster. Coach them to name something specific — ‘if it turned out the sign-in numbers were wrong' — not a vague ‘if someone proved me wrong'. If a learner says nothing could ever change their mind, that's the over-confidence trap; push gently with ‘what would an honest arguer admit might move them?'"
+     ],
+     "launch": "Pairs (Zoom breakouts of 2). Each shares their claim; the partner helps them name one specific thing that would change their mind. Swap. Keep a timer so both get a turn.",
+     "say": [
+      "“Look at your own claim. What would actually change your mind — a specific proof or a strong objection?”",
+      "“Partners, help name something specific and real, not just ‘if someone proved me wrong'.”"
+     ],
+     "steps": [
+      "Name one specific thing that would change your mind about your claim.",
+      "Help your partner name theirs."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two pairs share what would change their mind. Draw out that being able to name it is a sign of strong, honest thinking — and that ‘nothing could ever change my mind' is a warning sign, not a strength.",
+     "stretch": "Experts name the SMALLEST change that would make them adjust, versus the bigger one that would make them fully change.",
+     "pitfall": "saying ‘nothing could change my mind' — that's pride, not strength; push for one honest thing.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.11",
+       "/mod/ws-rr-11",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Decide my case and set honest confidence (1:06–1:22) · Core",
+     "purpose": "decide hold / adjust / change for My Case and set a confidence that matches how it held up.",
+     "teach": [
+      "Now learners land it for their own case. Weighing their reasons against the strongest objection, they decide honestly: hold, adjust, or change the claim. Then they set confidence — sure / pretty sure / not sure yet — matched to how well the case survived. The result is one clear line: ‘I'm ___ that ___ because ___ (and the objection ___).'",
+      "Guard against two things: over-confidence (sounding sure when the objection really landed) and under-selling (saying ‘not sure' when the case held up well). The honest level is whatever the case EARNED against its objection. Remind them an ‘adjust' with a well-matched ‘pretty sure' is a strong, grown-up showcase verdict — and that changing your mind here is the course's biggest win, not a failure."
+     ],
+     "launch": "Independent on Worksheet 3.11; DaVinci open to help pressure-test ‘does my confidence match how my case held up?' Remind them DaVinci can be wrong — they decide hold/adjust/change and own the confidence.",
+     "say": [
+      "“Weigh your reasons against the strongest objection and decide: hold, adjust, or change your claim.”",
+      "“Then set honest confidence to match how it held up — sure, pretty sure, or not sure yet. Write it in one clear line.”"
+     ],
+     "steps": [
+      "Decide hold / adjust / change for your own claim.",
+      "Set an honest confidence that matches how your case held up, in one clear line."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share their decision and confidence. Check the confidence matches how the case held up — not too high, not too low — and celebrate any honest ‘adjust' or ‘change', then hand into the journal.",
+     "stretch": "Experts write their verdict two ways — where they land now, and where they'd land if they got the one proof that would change their mind.",
+     "pitfall": "sounding more sure than the case earned — match confidence to how it held up, even if ‘adjust' or ‘not sure yet' is the honest answer.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.11",
+       "/mod/ws-rr-11",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "week_no": 12,
+   "title": "Showcase — My Case, Fairly Argued",
+   "type": "Showcase",
+   "lead_competency": "C4 Reasoning · C5 Perspective Taking (all competencies)",
+   "level_band": "L3→L4",
+   "driving_question": "What's my case — and did I argue it fairly?",
+   "about": "The showcase is where the whole term pays off. Each learner presents My Case — their claim, best reasons and proof, the strongest objection steelmanned, their fair answer, and honest confidence or what changed their mind. It's a celebration and a real argument moment: not ‘I won', but ‘I argued this fairly'. Re-taking the Curiosity Compass against the Week-1 baseline lets learners SEE how their reasoning grew, which is the perfect close to the course and a bridge to what's next.",
+   "seeds": "The presented case and the growth reflection close the term; the Compass re-take gives a before/after picture of how each learner's reasoning grew, carrying into the next course.",
+   "build_bit": null,
+   "artifact": "My Case presented; Compass re-take; growth reflection",
+   "outcomes": [
+    "Knowledge: name what a great case showcase shows — claim, best reasons and proof, the steelmanned objection, a fair answer, and honest confidence or what changed.",
+    "Skill (C4/C5): present My Case so an audience understands the claim, the proof, and how the other side was met fairly.",
+    "Integration (C7): re-take the Curiosity Compass and name how your reasoning grew since Week 1."
+   ],
+   "setup": [
+    "Place Worksheet 3.12(Showcase — My Case, Fairly Argued) as a Moodle copy.",
+    "Open each learner's finished case from Weeks 1–11 (claim, reasons, proof, objection, answer, decision, confidence) and the Journal.",
+    "Load the ‘What a great case showcase shows — Quick Reference' on a shared screen.",
+    "Open the Curiosity Compass for a term-end re-take and have each learner's Week-1 baseline ready to compare.",
+    "Set up Zoom breakouts for gallery-walk sharing, plus time for a few whole-group shares.",
+    "Enable DaVinci (helps rehearse a clear, fair share; never presents for the learner)."
+   ],
+   "prework": [
+    "Re-read your whole finished case and your decision and confidence from Week 11",
+    "/mod/ws-rr-11"
+   ],
+   "materials": [
+    {
+     "name": "Worksheet 3.12— Showcase — My Case, Fairly Argued",
+     "desc": "A showcase-prep page (claim, best reasons, steelmanned objection, fair answer, honest confidence), a listening page for others' cases, and a ‘how my reasoning grew since Week 1' reflection.",
+     "role": "The student's record; captures the showcase and growth reflection.",
+     "path": "/mod/ws-rr-12"
+    },
+    {
+     "name": "What a great case showcase shows — Quick Reference",
+     "desc": "A one-pager: the five things to show (claim, best reasons and proof, steelmanned objection, fair answer, honest confidence); tips to share clearly and fairly; how to listen well to others.",
+     "role": "Shared on screen to anchor the prep mini-lesson.",
+     "path": "/mod/great-case-showcase"
+    },
+    {
+     "name": "Curiosity Compass",
+     "desc": "The same 7-dimension self-reflection from the earlier courses and Week 1.",
+     "role": "Re-taken at term end to show growth since the quarter-start baseline.",
+     "path": "/mod/curiosity-compass"
+    },
+    {
+     "name": "DaVinci (in Moodle)",
+     "desc": "The in-Moodle AI thinking partner. Opens with the AI-disclosure line; help dial on Hints (Worked example on request, Reveal facilitator-gated); moderation on; a ‘Get a teacher' path always visible.",
+     "role": "Helps rehearse a clear, fair share of My Case; never presents for the learner.",
+     "path": "/mod/davinci"
+    },
+    {
+     "name": "Journal",
+     "desc": "The learner's running journal.",
+     "role": "Weekly reflection continues here.",
+     "path": "/mod/journal"
+    }
+   ],
+   "flow": [
+    {
+     "time": "0:00–0:10",
+     "title": "Recap — my finished case",
+     "mode": "Group",
+     "note": "From Week 11 · Core"
+    },
+    {
+     "time": "0:10–0:26",
+     "title": "What a great case showcase shows (prep mini-lesson)",
+     "mode": "Group",
+     "note": "Concept intro · Core"
+    },
+    {
+     "time": "0:26–0:46",
+     "title": "Prep my showcase — build the final share",
+     "mode": "Individual → Group",
+     "note": "Worksheet 3.12· ~5 min discuss · Core"
+    },
+    {
+     "time": "0:46–1:06",
+     "title": "Present — gallery walk and a few to the whole group",
+     "mode": "Breakouts → Group",
+     "note": "~5 min discuss · Core"
+    },
+    {
+     "time": "1:06–1:22",
+     "title": "Reflect + re-take the Curiosity Compass",
+     "mode": "Individual → Group",
+     "note": "~4 min discuss · Core"
+    },
+    {
+     "time": "1:22–1:30",
+     "title": "Reflect &amp; journal — celebrate the term",
+     "mode": "Individual",
+     "note": "· Core"
+    }
+   ],
+   "sixty_min_variant": "Set the Recap as pre-work and trim the prep mini-lesson to the five things a case showcase shows. Keep prepping the share, presenting, and the Compass re-take as Core.",
+   "activities": [
+    {
+     "title": "1 · Recap — my finished case (0:00–0:10) · Core",
+     "purpose": "bring the whole finished My Case into view and set a celebratory tone for the showcase.",
+     "teach": [
+      "This is the final week — start by celebrating. Each learner has a finished My Case: a claim, reasons that connect, proof, the strongest objection steelmanned, a fair answer, weak moves removed, a case pressure-tested with AI, and an honest decision and confidence. Have them open the whole thing and take it in. They built that over a term.",
+      "Set the tone: today is a showcase, not a contest. The job is to share their case, show they argued it FAIRLY, hear what others made, then look back at how their reasoning grew. Warm, proud, and relaxed — this is the payoff week."
+     ],
+     "launch": "Whole group, warm and celebratory. Ask each learner to open their finished case and drop their claim in the chat. Show the term's journey on screen — Week 1 ‘pick a claim' → Week 12 ‘argue it fairly'.",
+     "say": [
+      "“Look at your finished My Case — a whole term of work. You've got a claim, reasons, proof, the best objection, your fair answer, and how sure you are.”",
+      "“Today we celebrate and share. In the chat: drop your claim so we can see everyone's cases.”"
+     ],
+     "steps": [
+      "Open your finished My Case and read it through.",
+      "Drop your claim in the chat to share with the class."
+     ],
+     "lookfors": "Re-activating and celebrating, not assessing. Done when every learner has their finished case open and their claim shared. Help anyone with loose ends note them before prepping.",
+     "debrief": "",
+     "stretch": "Ready learners name the single thing they're proudest of in My Case — a reason, the objection, or a time they changed their mind.",
+     "pitfall": "",
+     "links": []
+    },
+    {
+     "title": "2 · What a great case showcase shows (prep mini-lesson) (0:10–0:26) · Core",
+     "purpose": "teach what a strong, fair case showcase includes before learners build their final share.",
+     "teach": [
+      "A great case showcase shows five things, in order: the CLAIM (what you're arguing), your BEST reasons and proof (your strongest support), the strongest OBJECTION steelmanned (the other side at its best), your fair ANSWER to it, and your honest CONFIDENCE or what changed your mind. Showing the objection fairly is what makes it ARGUED fairly, not just argued.",
+      "Sharing well is a skill, not a performance: speak clearly and calmly, lead with the claim, and give the other side a fair hearing — a steelmanned objection is the most impressive part of a case. Don't rush the answer and confidence; they're the payoff. An honest ‘I adjusted my claim because the objection was partly right' is a brilliant showcase ending, not a weak one.",
+      "Listening is half the showcase. Teach the audience to listen for the five things — especially whether the objection was steelmanned — and to give one kind, specific comment: ‘you gave the other side a really fair hearing' or ‘your answer to the objection convinced me'. No ranking, no winners — every case counts.",
+      "Worked example to model: show a 60-second sample share that hits all five — claim, best reasons, steelmanned objection, fair answer, honest confidence — and ask the group to spot each one, especially the fair objection. Keep it kid-sized: a short, clear, FAIR share beats a long fancy one."
+     ],
+     "launch": "Whole group prep mini-lesson, screen shared. Model one short sample case showcase, then have the group name the five things it showed — especially whether the objection was steelmanned. Share the ‘kind, specific comment' sentence starters for listeners.",
+     "say": [
+      "“A great case showcase shows five things: your claim, your best reasons and proof, the strongest objection fairly, your fair answer, and your honest confidence.”",
+      "“Giving the other side a fair hearing is the most impressive part — that's what ‘argued fairly' means.”",
+      "“When you listen, catch the five things and give one kind, specific comment. No winners here — every case counts.”"
+     ],
+     "steps": [
+      "Watch a sample case showcase and name the five things it shows.",
+      "Grab a sentence starter for giving a kind, specific comment."
+     ],
+     "lookfors": "",
+     "debrief": "",
+     "stretch": "Ready learners plan how they'll handle a tough question — like ‘isn't the objection actually stronger than your answer?' — with honesty.",
+     "pitfall": "turning the showcase into a debate to win — it's sharing a case argued fairly, not beating the other side.",
+     "links": [
+      [
+       "Reference: ",
+       "What a great case showcase shows — Quick Reference",
+       "/mod/great-case-showcase",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "3 · Prep my showcase — build the final share (0:26–0:46) · Core",
+     "purpose": "build the final share that shows the five things clearly and fairly.",
+     "teach": [
+      "Now learners build their actual share using the five-part frame: claim → best reasons and proof → steelmanned objection → fair answer → honest confidence. Most pieces exist from earlier weeks — this is pulling them into one short, clear, fair share they can deliver in about a minute.",
+      "Keep it tight and fair. If a learner is cramming in every reason, remind them to lead with their BEST. If someone skips or weakens the objection, coach them to present it at its strongest — that's the heart of a fair case. If their honest landing was ‘adjust' or ‘change', help them present that proudly. Let them do one quick practice run — out loud or to DaVinci — before presenting for real."
+     ],
+     "launch": "Independent on Worksheet 3.12 with each learner's finished case open. Model the frame on screen with the sample. DaVinci open to help rehearse a clear, fair share.",
+     "say": [
+      "“Build your share in five parts: claim, best reasons and proof, the strongest objection fairly, your fair answer, and your honest confidence.”",
+      "“Keep it short and fair — lead with your BEST reason, and give the objection its strongest form.”"
+     ],
+     "steps": [
+      "Fill the five-part frame: claim, best reasons and proof, steelmanned objection, fair answer, honest confidence.",
+      "Do one practice run out loud — aim for about a minute."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. A few learners read their claim and steelmanned objection aloud. Check all five parts are there and the objection is at its strongest, not a weak version. Build excitement for the gallery walk.",
+     "stretch": "Experts add one line on the claim they'd argue NEXT if the term kept going, and why.",
+     "pitfall": "presenting a weak version of the objection — a fair case shows the other side at its strongest.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.12",
+       "/mod/ws-rr-12",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "4 · Present — gallery walk and a few to the whole group (0:46–1:06) · Core",
+     "purpose": "present My Case and listen well and fairly to others.",
+     "teach": [
+      "Now the showcase itself. Learners share in small Zoom breakout groups first (a gallery walk — everyone presents to a few peers), which is lower-pressure and gives everyone a turn. Then bring a few volunteers to present to the whole group.",
+      "Set the audience job clearly: listen for the five things — especially whether the objection was steelmanned — and give one kind, specific comment on the listening page. Keep it warm — applaud every share. Watch the clock so everyone in a breakout presents. For nervous sharers, let them read from their prep; a read-aloud share still counts."
+     ],
+     "launch": "Breakouts of 3–4 for the gallery walk — each learner presents, others listen and note. Then return to the whole group for 2–3 volunteer shares. Keep a timer so every learner presents in their breakout.",
+     "say": [
+      "“In your breakout, take turns presenting My Case. Listeners — catch the five things and write one kind, specific comment.”",
+      "“Then we'll bring a few cases to the whole group. Applaud every share — every case counts.”"
+     ],
+     "steps": [
+      "Present My Case to your breakout group.",
+      "Listen to others and write one kind, specific comment for each."
+     ],
+     "lookfors": "",
+     "debrief": "≈5 min. Two or three whole-group shares, with warm applause. Draw out one case that gave the other side a genuinely fair hearing, and celebrate an honest ‘I changed my mind' too.",
+     "stretch": "Experts give a listener comment that names WHICH of the five things was strongest and why.",
+     "pitfall": "listeners judging whether they agree with the claim — the job is to catch the five things and be kind.",
+     "links": [
+      [
+       "On ",
+       "Worksheet 3.12",
+       "/mod/ws-rr-12",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "5 · Reflect + re-take the Curiosity Compass (1:06–1:22) · Core",
+     "purpose": "re-take the Compass and name how your reasoning grew since Week 1.",
+     "teach": [
+      "The course closes by looking back. Learners re-take the Curiosity Compass — the same 7-dimension self-reflection they did at the Week-1 baseline — and compare. Seeing the two side by side makes their growth visible: where they feel stronger now as a reasoner, and what still stretches them.",
+      "This is honest reflection, not a grade. Guide them to name specific growth — ‘I'm better at meeting the other side fairly' or ‘I can change my mind when the reasons say so' — and one thing they'd still like to get better at. Tie it to the whole journey: in Week 1 they picked a claim; now they've built it, met its best objection, pulled out weak moves, pressure-tested it, and judged it honestly. That's real reasoning growth."
+     ],
+     "launch": "Independent — re-take the Curiosity Compass, then compare to the Week-1 baseline on Worksheet 3.12. DaVinci optional for reflecting; remind them this is their own honest look-back.",
+     "say": [
+      "“Re-take the Curiosity Compass — the same one from Week 1. Then compare: where did your reasoning grow?”",
+      "“Name one thing you're better at now, and one thing you'd still like to grow. Be honest — this is for you.”"
+     ],
+     "steps": [
+      "Re-take the Curiosity Compass and compare to your Week-1 baseline.",
+      "Write how your reasoning grew, and one thing you'd still like to improve."
+     ],
+     "lookfors": "",
+     "debrief": "≈4 min. Two or three learners share one way their reasoning grew this term. Celebrate the whole class's journey, then hand into the journal for the final entry.",
+     "stretch": "Experts set one reasoning goal to carry into the next course — a skill they want to push further.",
+     "pitfall": "rushing the reflection to finish — the look-back is the point; give it real time.",
+     "links": [
+      [
+       "Open the ",
+       "Curiosity Compass",
+       "/mod/curiosity-compass",
+       ""
+      ],
+      [
+       "On ",
+       "Worksheet 3.12",
+       "/mod/ws-rr-12",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
