@@ -5,6 +5,13 @@ import type { Tables } from "@/integrations/supabase/types";
 export const RUBRIC_VALUES = ["Not yet", "Developing", "Met"] as const;
 export const SUPPORT_MODES = ["Supported", "Core", "Expert"] as const;
 export const ATTENDANCE_VALUES = ["present", "late", "absent"] as const;
+export function assertClassroomSaved(result: {
+  data: unknown;
+  error: { message: string } | null;
+}) {
+  if (result.error) throw new Error(result.error.message);
+  if (!result.data) throw new Error("Nothing was saved. Refresh the class and try again.");
+}
 export function attendanceSummary(rows: { status: string }[]) {
   const attended = rows.filter((r) => r.status === "present" || r.status === "late").length;
   return {

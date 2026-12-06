@@ -122,7 +122,7 @@
 - [x] Verify role navigation and desktop/mobile presentation; preserve all existing access and payment rules; do not publish
 
 # Working e2e workflows
-Status: paused at the user's request until Claude returns with the existing template. Current additions are work in progress, not accepted as complete; student photo submission was verified, but teacher feedback did not save and needs diagnosis before resuming verification. Do not publish or add further features while paused.
+Status: Stage 1 classroom-save repairs are approved. Broader work remains paused until the user reviews Stage 1; do not publish.
 - [ ] Teacher attendance, session close-out, submitted-work rubric review, feedback, student questions and catch-up follow-ups
 - [ ] Child-selected parent weekly home, teacher-validated learning growth, attendance and class directions
 - [ ] Student week selection for loaded lessons, paper worksheet photos, teacher-selected support modes and earned evidence
@@ -134,3 +134,9 @@ Status: paused at the user's request until Claude returns with the existing temp
 - [ ] Scheduled app emails — awaiting verified sending domain
 - [ ] Full student course content — deferred by user
 - [ ] Verify saved flows and privacy across roles; do not publish
+
+# Master specification — Stage 1 classroom save reliability
+- [x] Diagnose and fix the teacher-feedback save failure: notification alias collided with an uninitialized trigger record, rolling back reviews
+- [x] Repair attendance and session close-out persistence, including accurate save confirmation; capture form/event values before asynchronous saves
+- [x] Self-test signed in as the demo teacher; feedback insert/update, rubric/reply, attendance insert/update, 75-minute close-out, catch-up and support read back after refresh
+- [x] Report Stage 1 results and stop for review before Stage 2; retain explicitly labelled demo verification records, no publication

@@ -218,6 +218,13 @@
       "when": 1796536138019,
       "tag": "0030_class_assignment_and_seat_validation",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796575479826,
+      "tag": "0031_repair_classroom_feedback_notifications",
+      "breakpoints": true
     }
   ]
 }

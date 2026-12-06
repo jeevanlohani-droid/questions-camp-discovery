@@ -16,15 +16,16 @@ import {
   submittedWorksheetsQuery,
   isCurrentReview,
   openLearningFile,
+  assertClassroomSaved,
 } from "@/lib/classroom";
 
 const selectClass = "h-9 w-full rounded-md border border-input bg-card px-2 text-sm";
 function useClassroomSave() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (action: () => PromiseLike<{ error: { message: string } | null }>) => {
+    mutationFn: async (action: () => PromiseLike<{ data: unknown; error: { message: string } | null }>) => {
       const r = await action();
-      if (r.error) throw new Error(r.error.message);
+      assertClassroomSaved(r);
     },
     onSuccess: async () => {
       await Promise.all([
@@ -76,7 +77,7 @@ export function MeetingLink({
                   listing_id: listingId,
                   join_url: url,
                   updated_at: new Date().toISOString(),
-                }),
+                }).select("listing_id").single(),
             );
           }}
         >
@@ -163,7 +164,7 @@ export function ClassroomWorkflows({
                     session_date: date,
                     lesson_id: String(fd.get("lesson")) || null,
                     minutes: Number(fd.get("minutes")),
-                  }),
+                  }).select("id").single(),
               );
             }}
           >
@@ -210,7 +211,8 @@ export function ClassroomWorkflows({
                       className={`${selectClass} max-w-36`}
                       value={mark?.status ?? ""}
                       disabled={!!session.completed_at || save.isPending}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        const status = e.currentTarget.value;
                         save.mutate(() =>
                           supabase
                             .from("session_attendance")
@@ -218,12 +220,12 @@ export function ClassroomWorkflows({
                               {
                                 session_id: session.id,
                                 student_record_id: student.id,
-                                status: e.target.value,
+                                status,
                               },
                               { onConflict: "session_id,student_record_id" },
-                            ),
-                        )
-                      }
+                            ).select("id").single(),
+                        );
+                      }}
                     >
                       <option value="" disabled>
                         Not marked
@@ -251,7 +253,7 @@ export function ClassroomWorkflows({
                     supabase
                       .from("class_sessions")
                       .update({ summary, completed_at: new Date().toISOString() })
-                      .eq("id", session.id),
+                      .eq("id", session.id).select("id").single(),
                   );
                 }}
               >
@@ -323,7 +325,8 @@ export function ClassroomWorkflows({
                   )?.mode ?? "Core"
                 }
                 disabled={save.isPending}
-                onChange={(e) =>
+                onChange={(e) => {
+                  const mode = e.currentTarget.value;
                   save.mutate(() =>
                     supabase
                       .from("learning_support")
@@ -331,13 +334,13 @@ export function ClassroomWorkflows({
                         {
                           listing_id: listingId,
                           student_record_id: s.id,
-                          mode: e.target.value,
+                          mode,
                           updated_by: userId,
                         },
                         { onConflict: "listing_id,student_record_id" },
-                      ),
-                  )
-                }
+                      ).select("id").single(),
+                  );
+                }}
               >
                 {SUPPORT_MODES.map((m) => (
                   <option key={m}>{m}</option>
@@ -355,14 +358,15 @@ export function ClassroomWorkflows({
             className="mb-4 border-b border-border pb-4"
             onSubmit={(e) => {
               e.preventDefault();
+              const note = String(new FormData(e.currentTarget).get("note") ?? "");
               save.mutate(() =>
                 supabase
                   .from("session_attendance")
                   .update({
                     catch_up_done: true,
-                    catch_up_note: String(new FormData(e.currentTarget).get("note") ?? ""),
+                    catch_up_note: note,
                   })
-                  .eq("id", a.id),
+                  .eq("id", a.id).select("id").single(),
               );
             }}
           >
@@ -425,7 +429,7 @@ function WorksheetReview({
                 evidence: String(fd.get("evidence")),
                 feedback: String(fd.get("feedback") ?? ""),
                 teacher_reply: String(fd.get("teacher_reply") ?? ""),
-              }),
+              }).select("worksheet_id").single(),
           );
         }}
       >
