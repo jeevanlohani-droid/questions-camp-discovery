@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ClassroomWorkflows, MeetingLink } from "@/components/classroom-workflows";
 import { ClassNoticeComposer } from "@/components/support-conversations";
 import { CourseWeekContent } from "@/components/course-week-content";
+import { DeliveryLinks } from "@/components/delivery-links";
 
 export const teacherClassLessonsQuery = (userId: string, id: string) =>
   queryOptions({
@@ -155,6 +156,7 @@ export function TeacherClassPage({ userId, id }: { userId: string; id: string })
               <div className="portal-question">
                 <b>Big question:</b> {lesson.big_question}
               </div>
+              <DeliveryLinks lessonId={lesson.id} />
               {lesson.full_content ? (
                 <CourseWeekContent content={lesson.full_content} teacher />
               ) : (

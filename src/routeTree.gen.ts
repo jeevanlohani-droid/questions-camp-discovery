@@ -43,6 +43,7 @@ import { Route as AuthenticatedTeacherClassesIdRouteImport } from './routes/_aut
 import { Route as AuthenticatedViewsRoleIndexRouteImport } from './routes/_authenticated/views/$role/index'
 import { Route as AuthenticatedViewsRoleSectionRouteImport } from './routes/_authenticated/views/$role/$section'
 import { Route as ApiPublicJobsSendScheduledEmailsRouteImport } from './routes/api/public/jobs/send-scheduled-emails'
+import { Route as ApiPublicMoodleActivityResultRouteImport } from './routes/api/public/moodle/activity-result'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -234,6 +235,12 @@ const ApiPublicJobsSendScheduledEmailsRoute =
     path: '/api/public/jobs/send-scheduled-emails',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicMoodleActivityResultRoute =
+  ApiPublicMoodleActivityResultRouteImport.update({
+    id: '/api/public/moodle/activity-result',
+    path: '/api/public/moodle/activity-result',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -273,6 +280,7 @@ export interface FileRoutesByFullPath {
   '/teacher/classes/$id': typeof AuthenticatedTeacherClassesIdRoute
   '/views/$role/$section': typeof AuthenticatedViewsRoleSectionRoute
   '/api/public/jobs/send-scheduled-emails': typeof ApiPublicJobsSendScheduledEmailsRoute
+  '/api/public/moodle/activity-result': typeof ApiPublicMoodleActivityResultRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/teacher/classes/': typeof AuthenticatedTeacherClassesIndexRoute
   '/views/$role/': typeof AuthenticatedViewsRoleIndexRoute
@@ -305,6 +313,7 @@ export interface FileRoutesByTo {
   '/teacher/classes/$id': typeof AuthenticatedTeacherClassesIdRoute
   '/views/$role/$section': typeof AuthenticatedViewsRoleSectionRoute
   '/api/public/jobs/send-scheduled-emails': typeof ApiPublicJobsSendScheduledEmailsRoute
+  '/api/public/moodle/activity-result': typeof ApiPublicMoodleActivityResultRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/teacher/classes': typeof AuthenticatedTeacherClassesIndexRoute
   '/views/$role': typeof AuthenticatedViewsRoleIndexRoute
@@ -343,6 +352,7 @@ export interface FileRoutesById {
   '/_authenticated/teacher/classes/$id': typeof AuthenticatedTeacherClassesIdRoute
   '/_authenticated/views/$role/$section': typeof AuthenticatedViewsRoleSectionRoute
   '/api/public/jobs/send-scheduled-emails': typeof ApiPublicJobsSendScheduledEmailsRoute
+  '/api/public/moodle/activity-result': typeof ApiPublicMoodleActivityResultRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/_authenticated/teacher/classes/': typeof AuthenticatedTeacherClassesIndexRoute
   '/_authenticated/views/$role/': typeof AuthenticatedViewsRoleIndexRoute
@@ -381,6 +391,7 @@ export interface FileRouteTypes {
     | '/teacher/classes/$id'
     | '/views/$role/$section'
     | '/api/public/jobs/send-scheduled-emails'
+    | '/api/public/moodle/activity-result'
     | '/api/public/payments/webhook'
     | '/teacher/classes/'
     | '/views/$role/'
@@ -413,6 +424,7 @@ export interface FileRouteTypes {
     | '/teacher/classes/$id'
     | '/views/$role/$section'
     | '/api/public/jobs/send-scheduled-emails'
+    | '/api/public/moodle/activity-result'
     | '/api/public/payments/webhook'
     | '/teacher/classes'
     | '/views/$role'
@@ -450,6 +462,7 @@ export interface FileRouteTypes {
     | '/_authenticated/teacher/classes/$id'
     | '/_authenticated/views/$role/$section'
     | '/api/public/jobs/send-scheduled-emails'
+    | '/api/public/moodle/activity-result'
     | '/api/public/payments/webhook'
     | '/_authenticated/teacher/classes/'
     | '/_authenticated/views/$role/'
@@ -464,6 +477,7 @@ export interface RootRouteChildren {
   ListingsIdRoute: typeof ListingsIdRoute
   ListingsIndexRoute: typeof ListingsIndexRoute
   ApiPublicJobsSendScheduledEmailsRoute: typeof ApiPublicJobsSendScheduledEmailsRoute
+  ApiPublicMoodleActivityResultRoute: typeof ApiPublicMoodleActivityResultRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -707,6 +721,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicJobsSendScheduledEmailsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/moodle/activity-result': {
+      id: '/api/public/moodle/activity-result'
+      path: '/api/public/moodle/activity-result'
+      fullPath: '/api/public/moodle/activity-result'
+      preLoaderRoute: typeof ApiPublicMoodleActivityResultRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -838,6 +859,7 @@ const rootRouteChildren: RootRouteChildren = {
   ListingsIdRoute: ListingsIdRoute,
   ListingsIndexRoute: ListingsIndexRoute,
   ApiPublicJobsSendScheduledEmailsRoute: ApiPublicJobsSendScheduledEmailsRoute,
+  ApiPublicMoodleActivityResultRoute: ApiPublicMoodleActivityResultRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport

@@ -302,6 +302,20 @@
       "when": 1796582107367,
       "tag": "0042_teacher_material_preparation_access",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796589478772,
+      "tag": "0043_eth_delivery_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1796589574469,
+      "tag": "0044_moodle_results_lesson_index",
+      "breakpoints": true
     }
   ]
 }

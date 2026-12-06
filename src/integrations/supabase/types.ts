@@ -1186,6 +1186,48 @@ export type Database = {
           },
         ]
       }
+      delivery_links: {
+        Row: {
+          created_at: string
+          delivery_system: string
+          external_ref: string
+          id: string
+          label: string
+          launch_mode: string
+          lesson_id: string
+          role: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          delivery_system?: string
+          external_ref: string
+          id?: string
+          label: string
+          launch_mode?: string
+          lesson_id: string
+          role: string
+        }
+        Update: {
+          created_at?: string
+          delivery_system?: string
+          external_ref?: string
+          id?: string
+          label?: string
+          launch_mode?: string
+          lesson_id?: string
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "delivery_links_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "learning_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       enrollments: {
         Row: {
           created_at: string
@@ -1502,6 +1544,61 @@ export type Database = {
             columns: ["room_id"]
             isOneToOne: false
             referencedRelation: "center_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      moodle_activity_results: {
+        Row: {
+          completed_at: string | null
+          external_attempt_id: string
+          external_ref: string
+          grade: number | null
+          id: string
+          lesson_id: string
+          max_grade: number | null
+          received_at: string
+          response: NonNullable<Json>
+          student_record_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          external_attempt_id: string
+          external_ref: string
+          grade?: number | null
+          id?: string
+          lesson_id: string
+          max_grade?: number | null
+          received_at?: string
+          response?: NonNullable<Json>
+          student_record_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          external_attempt_id?: string
+          external_ref?: string
+          grade?: number | null
+          id?: string
+          lesson_id?: string
+          max_grade?: number | null
+          received_at?: string
+          response?: NonNullable<Json>
+          student_record_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "moodle_activity_results_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "learning_lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "moodle_activity_results_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
             referencedColumns: ["id"]
           },
         ]

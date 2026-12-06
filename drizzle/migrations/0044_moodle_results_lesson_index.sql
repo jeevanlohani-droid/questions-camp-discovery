@@ -1,0 +1,1 @@
+CREATE INDEX moodle_results_lesson_idx ON public.moodle_activity_results(lesson_id);

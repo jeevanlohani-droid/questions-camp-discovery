@@ -19,6 +19,7 @@ import { AdminDataRights } from "@/components/learning-safeguards";
 import { AdminDraftAgent, CourseAuthorAgent } from "@/components/admin-agents";
 import { EmailDraftReview } from "@/components/email-draft-review";
 import { CenterInvoices } from "@/components/center-invoices";
+import { AdminDeliveryLinks } from "@/components/delivery-links";
 import { TeacherAdmissionsAdmin } from "@/components/teacher-admissions-admin";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
@@ -279,7 +280,7 @@ export function WorkspaceSections({
       </>
     );
   if (section === "email") return <><AdminDraftAgent kind="email" /><EmailDraftReview /></>;
-  if (section === "courses" && role === "admin") return <CourseAuthorAgent userId={userId} />;
+  if (section === "courses" && role === "admin") return <><CourseAuthorAgent userId={userId} /><AdminDeliveryLinks /></>;
   if (section === "teachers" && role === "admin") return <TeacherAdmissionsAdmin userId={userId} />;
   if (section === "automations")
     return (

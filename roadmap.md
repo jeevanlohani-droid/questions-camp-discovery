@@ -164,3 +164,7 @@ Status: All remaining stages approved without review pauses. Preserve existing f
 - [x] Show all twelve weeks and complete activities/materials in Student weekly and Teacher guide views
 - [x] Verify exact source fidelity, L1/L2/L3 ladder placement and signed-in Teacher guide/Student Journey and existing weekly view; no publication
 - [ ] Verify newly loaded lessons through an enrolled student's weekly page — no existing login-linked demo student is enrolled in these three courses; existing enrollments intentionally unchanged
+
+# ETH / Moodle delivery
+- [x] Week delivery links, admin editor, student/teacher display, signed launch and results bridge
+- [ ] Connect real Moodle — waiting on Moodle site address, SSO secret and the existing moodle-sso signing format

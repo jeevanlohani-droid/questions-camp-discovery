@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { MeetingLink } from "@/components/classroom-workflows";
 import { CourseWeekContent } from "@/components/course-week-content";
+import { DeliveryLinks } from "@/components/delivery-links";
 import { isCurrentReview, openLearningFile, reviewedEvidence } from "@/lib/classroom";
 import { CompassSummary } from "@/components/compass-summary";
 import { CompassRetakeControl } from "@/components/compass-retake-control";
@@ -454,6 +455,7 @@ function StudentWeek({ data, enrollmentId }: { data: StudentLearning; enrollment
             <div className="portal-question">
               <b>Big question:</b> {lesson.big_question}
             </div>
+            <DeliveryLinks lessonId={lesson.id} {...(data.student?.id ? { studentRecordId: data.student.id } : {})} />
             {lesson.full_content ? (
               <CourseWeekContent content={lesson.full_content} />
             ) : (

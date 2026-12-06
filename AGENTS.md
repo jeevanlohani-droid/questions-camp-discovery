@@ -63,3 +63,5 @@ use the editor.
 - Admin AI agents are admin server functions; only reviewed current course revisions publish. Why: generated content needs approval.
 - Emails send only from admin-approved drafts via Resend (email-send.server.ts); hourly job sends scheduled ones. Why: review first.
 - Family booking inserts need a signed parent_agreements row (trigger). Why: consent captured at enrolment.
+- ETH/Moodle: delivery_links per lesson (admin-managed; teacher guides/plans teacher-only by RLS); launches via launchDelivery (src/lib/eth.functions.ts) re-check active enrollment and HMAC-sign Moodle SSO with MOODLE_SSO_SECRET; results arrive only at /api/public/moodle/activity-result signed with MOODLE_RESULTS_SECRET. Why: Moodle keeps scheduling/live class; learner data stays in the Marketplace.
+- Payment records are readable by payer, center providers and admins only, never teachers. Why: teachers are paid offline.
