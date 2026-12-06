@@ -50,7 +50,7 @@ use the editor.
 - Compass results carry respondent (student|parent); submit_compass validates parent/self and consumes payment_id atomically under a household lock, with unique indexes preventing credit reuse; compass_access supplies all UI eligibility. Why: independent respondent histories and paid retakes must not be bypassable or double-spent.
 - Compass tier (full vs report-only) is derived from enrollments at read time; DaVinci (src/lib/compass.server.ts) re-checks enrollment server-side. Why: entitlement follows enrollment, not result ownership.
 - Compass refresh notifications: one daily SQL job, recipient-only RLS, deduplicated. Why: no duplicate pings.
-- PageBack gives history fallback; the questionnaire owns previous-question navigation. Why: safe exits.
+- PageBack: history fallback; questionnaire owns previous-question nav.
 - Compass reports share canonical modules; percentiles via compass_report_norms (authorized targets, distinct real respondents, separate cohorts). Why: no fabricated norms.
  - Parent report child selection reuses the RLS-scoped Compass home query and navigates to the latest saved report of the current respondent type, falling back to the other type or the child's Journey when no report exists. Why: each deep dive stays tied to one child and its existing access rules.
 - Standalone recommendations reuse shared course cards/catalogue queries and computeJourney for prerequisite checks; enrollment links carry a child ID resolved against the parent's own records. Why: real course options must not bypass the ladder or enroll the wrong child.
@@ -63,5 +63,5 @@ use the editor.
 - Admin AI agents are admin server functions; only reviewed current course revisions publish. Why: generated content needs approval.
 - Emails send only from admin-approved drafts via Resend (email-send.server.ts); hourly job sends scheduled ones. Why: review first.
 - Family booking inserts need a signed parent_agreements row (trigger). Why: consent captured at enrolment.
-- ETH/Moodle: delivery_links per lesson (admin-managed; teacher guides/plans teacher-only by RLS); launches via launchDelivery (src/lib/eth.functions.ts) re-check active enrollment and HMAC-sign Moodle SSO with MOODLE_SSO_SECRET; results arrive only at /api/public/moodle/activity-result signed with MOODLE_RESULTS_SECRET. Why: Moodle keeps scheduling/live class; learner data stays in the Marketplace.
-- Payment records are readable by payer, center providers and admins only, never teachers. Why: teachers are paid offline.
+- ETH: delivery_links (admin; guides teacher-only); launchDelivery checks enrollment + HMAC SSO; results only via signed /api/public/moodle/activity-result. Why: Moodle keeps live class; data stays here.
+- Teachers never read payments. Why: paid offline.
