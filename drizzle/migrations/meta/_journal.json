@@ -337,6 +337,20 @@
       "when": 1796591079193,
       "tag": "0047_communications_consent_gate",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1796595873457,
+      "tag": "0048_restrict_family_week_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1796595989911,
+      "tag": "0049_compass_payment_agreement_status",
+      "breakpoints": true
     }
   ]
 }

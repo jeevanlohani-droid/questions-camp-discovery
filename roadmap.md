@@ -9,20 +9,14 @@
 - [x] Match official branding and imagery without changing the program ladder or Journey
 - [x] Apply level/modality pricing and availability with concrete tests
 - [x] Enable Stripe test payments, create products, and verify a paid test enrolment
-- [ ] Confirm payment status syncs back once the hosted preview picks up the new payment handler
+- [x] Confirm test payment status syncs back after checkout
 - [x] Verify booking fallback and desktop/mobile presentation
 - [x] Course availability follows published sessions only
 - [x] Curiosity Compass included on every course tier
 
-# Own-account Stripe switch
-- [x] Read-only mismatch diagnosis: confirmed current preview uses the managed test connection; report saved own-account credential identities as unverified, not inferred from secret names or unrelated chat-tool access
-- [x] Keep official course and Compass amounts unchanged
-- [x] Collect the publishable key through a secure field
-- [ ] Switch embedded checkout to the existing Stripe account — blocked on verified own-account access, browser-usable publishable-key configuration, and matching price links
-- [x] Collect the own-account webhook signing secret through a secure field
-- [ ] Verify own-account access — account-info check denied; available app connection is still the managed sandbox and the Stripe read tool found none of the app's price lookup keys
-- [ ] Configure and verify the own-account payment webhook — signing secret saved; blocked on verified own-account checkout connection and a signed delivery
-- [ ] Verify checkout and payment read-back; preserve booking requests
+# Stripe production — explicitly held
+- [x] Managed sandbox checkout, signed payment read-back and booking fallback verified
+- [ ] Live charging, own-account connection and production webhook — wait for explicit owner go-live approval; never use stored live keys during the trial
 
 # Curiosity Compass
 - [x] Assessment, saved scoring, report with radar
@@ -122,24 +116,25 @@
 - [x] Verify role navigation and desktop/mobile presentation; preserve all existing access and payment rules; do not publish
 
 # Working e2e workflows
-Status: All remaining stages approved without review pauses. Preserve existing functionality; do not publish. Full course content remains deferred; approved legal wording and external delivery connections remain prerequisites for production.
-- [ ] Teacher attendance, session close-out, submitted-work rubric review, feedback, student questions and catch-up follow-ups
-- [ ] Child-selected parent weekly home, teacher-validated learning growth, attendance and class directions
-- [ ] Student week selection for loaded lessons, paper worksheet photos, teacher-selected support modes and earned evidence
-- [ ] Center rooms, endorsed-teacher assignment, screening records, invitations, staff access and attendance reports
-- [ ] Admin account recovery/deactivation, teacher hours and oversight audit
-- [ ] In-app support conversations, class notices and learning-event reminders
+Status: Workflows built and tested with demo accounts. Preserve existing functionality; do not publish. Remaining course source content and approved legal wording are external prerequisites.
+- [x] Teacher attendance, session close-out, submitted-work rubric review, feedback, student questions and catch-up follow-ups
+- [x] Child-selected parent weekly home, teacher-validated learning growth, attendance and class directions
+- [x] Student week selection for loaded lessons, paper worksheet photos, teacher-selected support modes and earned evidence
+- [x] Center rooms, endorsed-teacher assignment, screening records, existing-approved-account linking and attendance reports
+- [x] Admin deactivation/reactivation, completed-class hours and child-access audit display
+- [ ] Complete password recovery through a received email — demo mailbox domain has no mail server; requires a real receiving test mailbox
+- [x] Parent-to-admin support conversations, replies, class notices and consent-gated learning-event reminders
 - [x] Signing and activation enabled with clearly-labelled draft wording; lawyer-approved text still needed before production
 - [x] Invoice centers at a default negotiable 20% per student; record completed-class teacher hours only, with offline teacher payments and no seat subscriptions or Stripe payouts
-- [x] Scheduled app emails — awaiting verified sending domain
+- [x] Resend approved-draft sending and hourly due-approved-email job; verified sending domain
 - [x] Full student content supplied for three courses; remaining courses await source materials
-- [ ] Verify saved flows and privacy across roles; do not publish
+- [x] Verify saved flows and cross-role privacy; teachers cannot read payments or standalone Compass; no publication
 
 # Master specification — Stage 1 classroom save reliability
 - [x] Diagnose and fix the teacher-feedback save failure: notification alias collided with an uninitialized trigger record, rolling back reviews
 - [x] Repair attendance and session close-out persistence, including accurate save confirmation; capture form/event values before asynchronous saves
 - [x] Self-test signed in as the demo teacher; feedback insert/update, rubric/reply, attendance insert/update, 75-minute close-out, catch-up and support read back after refresh
-- [x] Report Stage 1 results and stop for review before Stage 2; retain explicitly labelled demo verification records, no publication
+- [x] Stage 1 reported; later approval continued the remaining stages without review pauses
 
 # Master specification — continuous remaining stages
 - [x] Stage 2: versioned learning attempts, validated evidence, purpose-specific draft consent and data-rights requests
@@ -163,8 +158,21 @@ Status: All remaining stages approved without review pauses. Preserve existing f
 - [x] Load the supplied Curiosity Launch, Evidence Expedition and Reasoning Rally JSON by slug; preserve saved lesson IDs and all existing business rules
 - [x] Show all twelve weeks and complete activities/materials in Student weekly and Teacher guide views
 - [x] Verify exact source fidelity, L1/L2/L3 ladder placement and signed-in Teacher guide/Student Journey and existing weekly view; no publication
-- [ ] Verify newly loaded lessons through an enrolled student's weekly page — no existing login-linked demo student is enrolled in these three courses; existing enrollments intentionally unchanged
+- [x] Enrolled demo student Maya verified Reasoning Rally weekly content, activities, DaVinci and correct L1/L2/L3 Journey placement
 
-# ETH / Moodle delivery
-- [x] Week delivery links, admin editor, student/teacher display, signed launch and results bridge
-- [ ] Moodle not used (owner) — remove or repurpose the Moodle sign-in and results bridge once Claude confirms what ETH needs
+# Plain week links — corrected scope
+- [x] No ETH/Ethereum integration: "eth" was a typo; Canopy is the demo learning center
+- [x] Remove Moodle sign-in, signed launches and results endpoint; retired legacy storage has no app access
+- [x] Keep plain HTTPS teacher guide, course plan, student guide and Zoom links with role/enrollment visibility
+- [ ] Add actual operational week/Zoom URLs — waiting on supplied class links; fake verification URLs removed
+
+# Journey verification follow-up
+- [x] Stripe TEST $25 standalone Compass and $15 retake; saved parent-observer results and rejected unpaid third submission; no standalone DaVinci/teacher access
+- [x] Consent withdrawal blocks Compass submissions, worksheets/journals and DaVinci; class notices reach parents only with communications consent; requested Help replies still arrive
+- [x] Canopy room/capacity and Sam Morgan class assignment saved and read back; approved-account linking is idempotent and rejects unknown teachers
+- [x] Demo admin account controls, 1 completed session/1.3 hours and child report-access audit exercised
+- [x] Parent Help message → admin reply → parent notification verified
+- [x] Phone checks at 390×844: parental agreement, consent settings, admin invoice and authoring pages fit without horizontal overflow
+- [ ] Compass parental review before initial payment — current checkout precedes child selection; consent is enforced before questionnaire submission, not before the $25 purchase
+- [ ] Lawyer-approved agreement/consent/T&C wording — awaiting owner-supplied approved text
+- [ ] Remaining twelve courses' full lessons — awaiting owner source content

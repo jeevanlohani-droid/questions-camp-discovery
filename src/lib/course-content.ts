@@ -31,7 +31,7 @@ export function readCourseWeek(value: unknown): CourseWeekContent | null {
 export const CONTENT_COURSE_LEVELS: Record<string, number> = {
   "curiosity-launch": 1, "evidence-expedition": 2, "reasoning-rally": 3,
 };
-// Keep the original source untouched; current Compass rules win over outdated teaching notes.
+// Keep source JSON untouched; display current platform terminology and Compass rules.
 export function displayCourseText(text: string) {
-  return text.replace(/15-item/g, "28-item").replace(/&amp;/g, "&");
+  return text.replace(/\bMoodle\b/gi, "Learning Portal").replace(/15-item/g, "28-item").replace(/&amp;/g, "&");
 }

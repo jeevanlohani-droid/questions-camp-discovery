@@ -9,6 +9,7 @@ import { createCompassRetakeCheckout } from "@/lib/payments.functions";
 import { getStripeEnvironment, paymentsConfigured } from "@/lib/stripe";
 import { retakeDateLabel, type CompassAccess } from "@/lib/compass-retakes";
 import type { Respondent } from "@/lib/compass";
+import { CompassPaymentReview } from '@/components/compass-payment-review';
 
 export function CompassRetakeControl({ studentId, respondent, access }: { studentId: string; respondent: Respondent; access: CompassAccess | undefined }) {
   const [open, setOpen] = useState(false);
@@ -23,11 +24,11 @@ export function CompassRetakeControl({ studentId, respondent, access }: { studen
     <Dialog open={open} onOpenChange={setOpen}><DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
       <DialogHeader><DialogTitle>Retake Curiosity Compass</DialogTitle><DialogDescription>$15 one-time · one new {respondent === "parent" ? "parent-observed" : "student self-report"} result. Test mode.</DialogDescription></DialogHeader>
       <Button variant="ghost" size="sm" onClick={() => setOpen(false)}><ArrowLeft className="size-4" />Back</Button>
-      {open && <EmbeddedCheckoutPanel fetchSecret={async () => {
+      {open && <CompassPaymentReview studentId={studentId}><EmbeddedCheckoutPanel fetchSecret={async () => {
         const r = await start({ data: { studentId, respondent, environment: "sandbox", returnUrl: `${window.location.origin}/checkout/return?kind=compass_retake&environment=sandbox&student=${studentId}&version=${respondent}&session_id={CHECKOUT_SESSION_ID}` } });
         if ("error" in r) throw new Error(r.error);
         return r.clientSecret;
-      }} />}
+      }} /></CompassPaymentReview>}
     </DialogContent></Dialog>
   </>;
 }

@@ -4,6 +4,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { startCheckout } from "./payments.server";
 import { effectiveMonthlyCents } from "./course-billing";
+import { compassPaymentReady } from './compass-payment-gate';
 
 const env = z.enum(["sandbox", "live"]);
 type Result = { clientSecret: string } | { error: string };
@@ -31,8 +32,15 @@ export const createCourseCheckout = createServerFn({ method: "POST" })
 
 export const createCompassCheckout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ returnUrl: z.string().url(), environment: env }).parse(d))
+  .inputValidator((d) => z.object({ studentId: z.string().uuid(), returnUrl: z.string().url(), environment: env }).parse(d))
   .handler(async ({ data, context }): Promise<Result> => {
+    const [child, agreement, consent] = await Promise.all([
+      context.supabase.from('student_records').select('parent_id,user_id').eq('id', data.studentId).maybeSingle(),
+      context.supabase.rpc('has_parent_agreement', { _student: data.studentId }),
+      context.supabase.rpc('has_child_consent', { _student: data.studentId, _purpose: 'compass' }),
+    ]);
+    const ownsChild = child.data?.parent_id === context.userId || child.data?.user_id === context.userId;
+    if (child.error || agreement.error || consent.error || !compassPaymentReady(ownsChild, agreement.data === true, consent.data === true)) return { error: 'Review and sign the parental agreement and grant Curiosity Compass consent before payment.' };
     const { data: u } = await context.supabase.auth.getUser();
     return startCheckout({ kind: "compass", userId: context.userId, email: u.user?.email ?? undefined, returnUrl: data.returnUrl, environment: data.environment });
   });
@@ -41,6 +49,13 @@ export const createCompassRetakeCheckout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ studentId: z.string().uuid(), respondent: z.enum(["student", "parent"]), returnUrl: z.string().url(), environment: z.literal("sandbox") }).parse(d))
   .handler(async ({ data, context }): Promise<Result> => {
+    const [child, agreement, consent] = await Promise.all([
+      context.supabase.from('student_records').select('parent_id,user_id').eq('id', data.studentId).maybeSingle(),
+      context.supabase.rpc('has_parent_agreement', { _student: data.studentId }),
+      context.supabase.rpc('has_child_consent', { _student: data.studentId, _purpose: 'compass' }),
+    ]);
+    const ownsChild = child.data?.parent_id === context.userId || child.data?.user_id === context.userId;
+    if (child.error || agreement.error || consent.error || !compassPaymentReady(ownsChild, agreement.data === true, consent.data === true)) return { error: 'Review and sign the parental agreement and grant Curiosity Compass consent before payment.' };
     const a = await context.supabase.rpc("compass_access", { _student_id: data.studentId, _respondent: data.respondent });
     const access = a.data as { reason?: string } | null;
     if (a.error || access?.reason !== "payment_required") return { error: "This questionnaire does not need a paid retake, or is not on your account." };

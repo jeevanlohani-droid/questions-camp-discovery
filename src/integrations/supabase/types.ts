@@ -2805,6 +2805,7 @@ export type Database = {
         Args: { _purpose: string; _student: string }
         Returns: boolean
       }
+      has_parent_agreement: { Args: { _student: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

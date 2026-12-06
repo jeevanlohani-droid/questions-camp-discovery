@@ -8,11 +8,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { CONSENT_PURPOSES } from "@/lib/learning-governance";
 import { DRAFT_PARENT_AGREEMENT, PARENT_AGREEMENT_VERSION, REQUIRED_CONSENTS, canSignParentAgreement } from "@/lib/parent-agreement";
 
-export function ParentAgreementStep({ studentId, childName, onSigned }: { studentId: string; childName: string; onSigned?: () => void }) {
+export function ParentAgreementStep({ studentId, childName, onSigned, requiredPurpose, initialConsents }: { studentId: string; childName: string; onSigned?: () => void; requiredPurpose?: string; initialConsents?: Record<string, boolean> }) {
   const qc = useQueryClient();
   const [name, setName] = useState("");
   const [accepted, setAccepted] = useState(false);
-  const [consents, setConsents] = useState<Record<string, boolean>>({ learning_data: true });
+  const [consents, setConsents] = useState<Record<string, boolean>>({ learning_data: true, ...initialConsents });
   const sign = useMutation({
     mutationFn: async () => {
       const r = await supabase.rpc("sign_parent_agreement", {
@@ -49,7 +49,7 @@ export function ParentAgreementStep({ studentId, childName, onSigned }: { studen
                 checked={consents[p.key] === true}
                 onChange={(e) => setConsents((c) => ({ ...c, [p.key]: e.target.checked }))}
               />
-              <span><b>{p.label}{required ? " (required to enrol)" : p.label.includes("optional") ? "" : " (optional)"}</b> — {p.text}</span>
+              <span><b>{p.label}{p.key === requiredPurpose ? " (required for Compass)" : required ? " (required to enrol)" : p.label.includes("optional") ? "" : " (optional)"}</b> — {p.text}</span>
             </label>
           );
         })}
@@ -62,7 +62,7 @@ export function ParentAgreementStep({ studentId, childName, onSigned }: { studen
         <input type="checkbox" className="mt-1" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
         I am this child's parent or guardian and accept the agreement and terms above.
       </label>
-      <Button type="button" className="w-full" disabled={sign.isPending || !canSignParentAgreement(name, consents, accepted)} onClick={() => sign.mutate()}>
+      <Button type="button" className="w-full" disabled={sign.isPending || !canSignParentAgreement(name, consents, accepted) || (!!requiredPurpose && !consents[requiredPurpose])} onClick={() => sign.mutate()}>
         {sign.isPending ? "Signing…" : "Sign agreement & continue"}
       </Button>
     </section>
