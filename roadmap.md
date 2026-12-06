@@ -132,7 +132,7 @@ Status: All remaining stages approved without review pauses. Preserve existing f
 - [x] Signing and activation enabled with clearly-labelled draft wording; lawyer-approved text still needed before production
 - [x] Invoice centers at a default negotiable 20% per student; record completed-class teacher hours only, with offline teacher payments and no seat subscriptions or Stripe payouts
 - [x] Scheduled app emails — awaiting verified sending domain
-- [ ] Full student course content — deferred by user
+- [x] Full student content supplied for three courses; remaining courses await source materials
 - [ ] Verify saved flows and privacy across roles; do not publish
 
 # Master specification — Stage 1 classroom save reliability
@@ -160,6 +160,7 @@ Status: All remaining stages approved without review pauses. Preserve existing f
 - [x] Stripe stays TEST only; live keys not connected until explicit go-live
 
 # Uploaded full course content
-- [ ] Load the supplied Curiosity Launch, Evidence Expedition and Reasoning Rally JSON by slug; preserve saved lesson IDs and all existing business rules
-- [ ] Show all twelve weeks and complete activities/materials in Student weekly and Teacher guide views
-- [ ] Verify exact source fidelity, L1/L2/L3 ladder placement and signed-in views; do not publish
+- [x] Load the supplied Curiosity Launch, Evidence Expedition and Reasoning Rally JSON by slug; preserve saved lesson IDs and all existing business rules
+- [x] Show all twelve weeks and complete activities/materials in Student weekly and Teacher guide views
+- [x] Verify exact source fidelity, L1/L2/L3 ladder placement and signed-in Teacher guide/Student Journey and existing weekly view; no publication
+- [ ] Verify newly loaded lessons through an enrolled student's weekly page — no existing login-linked demo student is enrolled in these three courses; existing enrollments intentionally unchanged

@@ -54,7 +54,7 @@ use the editor.
 - Compass reports share canonical modules; percentiles via compass_report_norms (authorized targets, distinct real respondents, separate cohorts). Why: no fabricated norms.
  - Parent report child selection reuses the RLS-scoped Compass home query and navigates to the latest saved report of the current respondent type, falling back to the other type or the child's Journey when no report exists. Why: each deep dive stays tied to one child and its existing access rules.
 - Standalone recommendations reuse shared course cards/catalogue queries and computeJourney for prerequisite checks; enrollment links carry a child ID resolved against the parent's own records. Why: real course options must not bypass the ladder or enroll the wrong child.
-- Student learning pages share studentLearningQuery under /student; worksheet writes require owned active course enrollment and journals are student-private. Why: prototype screens must persist real work without granting progress or role privileges.
+- Student/teacher weeks render learning_lessons.full_content via course-week-content; imports preserve lesson IDs and source JSON. Worksheets need owned active enrollment; journals stay private. Why: shared real lessons without lost work or new privileges.
 - Teacher training uses fixed prototype content, database-graded sequential courses, private onboarding storage and admin-reviewed endorsement without changing roles. Why: training completion must not grant privileges.
 - All role pages share PortalShell; sections use child routes. Why: consistent e2e navigation.
 - Child-data writes need parent purpose consent; worksheets make immutable attempts and reviews make validated evidence. Why: DB-enforced privacy/progress.
