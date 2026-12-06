@@ -10,6 +10,10 @@ import { lovable } from "@/integrations/lovable/index";
 import { ACCOUNT_TYPES } from "@/lib/marketplace";
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (search: Record<string, unknown>): { role?: string; mode?: "signup" } => ({
+    ...(typeof search["role"] === "string" && ["student", "parent", "teacher", "center", "admin"].includes(search["role"]) ? { role: search["role"] } : {}),
+    ...(search["mode"] === "signup" ? { mode: "signup" as const } : {}),
+  }),
   head: () => ({
     meta: [
       { title: "Sign in — QuestionsCamp Marketplace" },
@@ -26,10 +30,21 @@ export const Route = createFileRoute("/auth")({
 type Mode = "signin" | "signup" | "forgot";
 
 function AuthPage() {
-  const [mode, setMode] = useState<Mode>("signin");
+  const entry = Route.useSearch();
+  const [mode, setMode] = useState<Mode>(entry.mode ?? "signin");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const navigate = useNavigate();
+  async function openAccount() {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const { data: profile } = await supabase.from("profiles").select("preview_role").eq("id", user.id).maybeSingle();
+    const role = entry.role ?? profile?.preview_role ?? "parent";
+    if (entry.role) await supabase.from("profiles").update({ preview_role: role }).eq("id", user.id);
+    if (role === "student") navigate({ to: "/student" });
+    else if (["teacher", "center", "admin"].includes(role)) navigate({ to: "/views/$role", params: { role } });
+    else navigate({ to: "/dashboard" });
+  }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,7 +56,7 @@ function AuthPage() {
       if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: "/dashboard" });
+        await openAccount();
       } else if (mode === "signup") {
         const { data, error } = await supabase.auth.signUp({
           email, password,
@@ -51,7 +66,7 @@ function AuthPage() {
           },
         });
         if (error) throw error;
-        if (data.session) navigate({ to: "/dashboard" });
+        if (data.session) await openAccount();
         else setNotice("Check your email to confirm your account, then sign in.");
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
@@ -69,13 +84,13 @@ function AuthPage() {
     const r = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin });
     if (r.error) { toast.error("Sign-in failed. Please try again."); return; }
     if (r.redirected) return;
-    navigate({ to: "/dashboard" });
+    await openAccount();
   }
 
   return (
     <div className="mx-auto max-w-md px-4 py-14">
       <h1 className="text-3xl font-semibold">{mode === "signup" ? "Create your account" : mode === "forgot" ? "Reset your password" : "Welcome back"}</h1>
-      <p className="mt-2 text-muted-foreground">{mode === "signup" ? "Families, teachers and centers all start here." : "Sign in to manage your requests and listings."}</p>
+      <p className="mt-2 text-muted-foreground">{mode === "signup" ? "Families, students, teachers and centers all start here." : entry.role ? `${entry.role === "center" ? "Center" : entry.role.charAt(0).toUpperCase() + entry.role.slice(1)} sign in · Continue your Questions Camp experience.` : "Sign in to continue your Questions Camp experience."}</p>
       {notice && <p className="mt-4 rounded-lg bg-secondary p-3 text-sm">{notice}</p>}
       {mode !== "forgot" && (
         <div className="mt-6 grid gap-2">

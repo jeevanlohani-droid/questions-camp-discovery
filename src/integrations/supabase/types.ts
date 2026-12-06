@@ -394,6 +394,45 @@ export type Database = {
           },
         ]
       }
+      learning_lessons: {
+        Row: {
+          big_question: string
+          concept: string
+          course_id: string
+          id: string
+          title: string
+          week_number: number
+          worksheet_label: string
+        }
+        ComputedFields: never
+        Insert: {
+          big_question: string
+          concept: string
+          course_id: string
+          id?: string
+          title: string
+          week_number: number
+          worksheet_label: string
+        }
+        Update: {
+          big_question?: string
+          concept?: string
+          course_id?: string
+          id?: string
+          title?: string
+          week_number?: number
+          worksheet_label?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_lessons_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       levels: {
         Row: {
           color: string
@@ -780,6 +819,45 @@ export type Database = {
           },
         ]
       }
+      student_journals: {
+        Row: {
+          claim_vs_proof: string
+          confidence: string
+          id: string
+          journal_date: string
+          next_check: string
+          student_record_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          claim_vs_proof?: string
+          confidence?: string
+          id?: string
+          journal_date?: string
+          next_check?: string
+          student_record_id: string
+          updated_at?: string
+        }
+        Update: {
+          claim_vs_proof?: string
+          confidence?: string
+          id?: string
+          journal_date?: string
+          next_check?: string
+          student_record_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_journals_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       student_records: {
         Row: {
           age: number | null
@@ -819,6 +897,61 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: true
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      student_worksheets: {
+        Row: {
+          checkable_proof: string
+          claim_example: string
+          id: string
+          lesson_id: string
+          proof_example: string
+          student_record_id: string
+          submitted: boolean
+          teacher_question: string
+          truth_claim: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          checkable_proof?: string
+          claim_example?: string
+          id?: string
+          lesson_id: string
+          proof_example?: string
+          student_record_id: string
+          submitted?: boolean
+          teacher_question?: string
+          truth_claim?: string
+          updated_at?: string
+        }
+        Update: {
+          checkable_proof?: string
+          claim_example?: string
+          id?: string
+          lesson_id?: string
+          proof_example?: string
+          student_record_id?: string
+          submitted?: boolean
+          teacher_question?: string
+          truth_claim?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_worksheets_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "learning_lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_worksheets_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
             referencedColumns: ["id"]
           },
         ]

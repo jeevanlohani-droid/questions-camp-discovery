@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedJourneyRouteImport } from './routes/_authenticated/journey'
+import { Route as AuthenticatedStudentRouteRouteImport } from './routes/_authenticated/student/route'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
 import { Route as ListingsIndexRouteImport } from './routes/listings.index'
 import { Route as ListingsIdRouteImport } from './routes/listings.$id'
@@ -24,6 +25,12 @@ import { Route as AuthenticatedCompassResultIdRouteImport } from './routes/_auth
 import { Route as AuthenticatedCompassTakeRouteImport } from './routes/_authenticated/compass/take'
 import { Route as AuthenticatedManageIdRouteImport } from './routes/_authenticated/manage/$id'
 import { Route as AuthenticatedManageNewRouteImport } from './routes/_authenticated/manage/new'
+import { Route as AuthenticatedStudentIndexRouteImport } from './routes/_authenticated/student/index'
+import { Route as AuthenticatedStudentCoursesRouteImport } from './routes/_authenticated/student/courses'
+import { Route as AuthenticatedStudentJournalRouteImport } from './routes/_authenticated/student/journal'
+import { Route as AuthenticatedStudentProfileRouteImport } from './routes/_authenticated/student/profile'
+import { Route as AuthenticatedStudentWeekRouteImport } from './routes/_authenticated/student/week'
+import { Route as AuthenticatedStudentWorksheetRouteImport } from './routes/_authenticated/student/worksheet'
 import { Route as AuthenticatedViewsRoleRouteImport } from './routes/_authenticated/views/$role'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
@@ -56,6 +63,12 @@ const AuthenticatedJourneyRoute = AuthenticatedJourneyRouteImport.update({
   path: '/journey',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedStudentRouteRoute =
+  AuthenticatedStudentRouteRouteImport.update({
+    id: '/student',
+    path: '/student',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   id: '/checkout/return',
   path: '/checkout/return',
@@ -104,6 +117,42 @@ const AuthenticatedManageNewRoute = AuthenticatedManageNewRouteImport.update({
   path: '/manage/new',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedStudentIndexRoute =
+  AuthenticatedStudentIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
+const AuthenticatedStudentCoursesRoute =
+  AuthenticatedStudentCoursesRouteImport.update({
+    id: '/courses',
+    path: '/courses',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
+const AuthenticatedStudentJournalRoute =
+  AuthenticatedStudentJournalRouteImport.update({
+    id: '/journal',
+    path: '/journal',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
+const AuthenticatedStudentProfileRoute =
+  AuthenticatedStudentProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
+const AuthenticatedStudentWeekRoute =
+  AuthenticatedStudentWeekRouteImport.update({
+    id: '/week',
+    path: '/week',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
+const AuthenticatedStudentWorksheetRoute =
+  AuthenticatedStudentWorksheetRouteImport.update({
+    id: '/worksheet',
+    path: '/worksheet',
+    getParentRoute: () => AuthenticatedStudentRouteRoute,
+  } as any)
 const AuthenticatedViewsRoleRoute = AuthenticatedViewsRoleRouteImport.update({
   id: '/views/$role',
   path: '/views/$role',
@@ -120,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/student': typeof AuthenticatedStudentRouteRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/journey': typeof AuthenticatedJourneyRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -130,8 +180,14 @@ export interface FileRoutesByFullPath {
   '/compass/take': typeof AuthenticatedCompassTakeRoute
   '/manage/$id': typeof AuthenticatedManageIdRoute
   '/manage/new': typeof AuthenticatedManageNewRoute
+  '/student/courses': typeof AuthenticatedStudentCoursesRoute
+  '/student/journal': typeof AuthenticatedStudentJournalRoute
+  '/student/profile': typeof AuthenticatedStudentProfileRoute
+  '/student/week': typeof AuthenticatedStudentWeekRoute
+  '/student/worksheet': typeof AuthenticatedStudentWorksheetRoute
   '/views/$role': typeof AuthenticatedViewsRoleRoute
   '/compass/': typeof AuthenticatedCompassIndexRoute
+  '/student/': typeof AuthenticatedStudentIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -148,8 +204,14 @@ export interface FileRoutesByTo {
   '/compass/take': typeof AuthenticatedCompassTakeRoute
   '/manage/$id': typeof AuthenticatedManageIdRoute
   '/manage/new': typeof AuthenticatedManageNewRoute
+  '/student/courses': typeof AuthenticatedStudentCoursesRoute
+  '/student/journal': typeof AuthenticatedStudentJournalRoute
+  '/student/profile': typeof AuthenticatedStudentProfileRoute
+  '/student/week': typeof AuthenticatedStudentWeekRoute
+  '/student/worksheet': typeof AuthenticatedStudentWorksheetRoute
   '/views/$role': typeof AuthenticatedViewsRoleRoute
   '/compass': typeof AuthenticatedCompassIndexRoute
+  '/student': typeof AuthenticatedStudentIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
@@ -158,6 +220,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/student': typeof AuthenticatedStudentRouteRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/journey': typeof AuthenticatedJourneyRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -168,8 +231,14 @@ export interface FileRoutesById {
   '/_authenticated/compass/take': typeof AuthenticatedCompassTakeRoute
   '/_authenticated/manage/$id': typeof AuthenticatedManageIdRoute
   '/_authenticated/manage/new': typeof AuthenticatedManageNewRoute
+  '/_authenticated/student/courses': typeof AuthenticatedStudentCoursesRoute
+  '/_authenticated/student/journal': typeof AuthenticatedStudentJournalRoute
+  '/_authenticated/student/profile': typeof AuthenticatedStudentProfileRoute
+  '/_authenticated/student/week': typeof AuthenticatedStudentWeekRoute
+  '/_authenticated/student/worksheet': typeof AuthenticatedStudentWorksheetRoute
   '/_authenticated/views/$role': typeof AuthenticatedViewsRoleRoute
   '/_authenticated/compass/': typeof AuthenticatedCompassIndexRoute
+  '/_authenticated/student/': typeof AuthenticatedStudentIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -178,6 +247,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/student'
     | '/dashboard'
     | '/journey'
     | '/checkout/return'
@@ -188,8 +258,14 @@ export interface FileRouteTypes {
     | '/compass/take'
     | '/manage/$id'
     | '/manage/new'
+    | '/student/courses'
+    | '/student/journal'
+    | '/student/profile'
+    | '/student/week'
+    | '/student/worksheet'
     | '/views/$role'
     | '/compass/'
+    | '/student/'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -206,8 +282,14 @@ export interface FileRouteTypes {
     | '/compass/take'
     | '/manage/$id'
     | '/manage/new'
+    | '/student/courses'
+    | '/student/journal'
+    | '/student/profile'
+    | '/student/week'
+    | '/student/worksheet'
     | '/views/$role'
     | '/compass'
+    | '/student'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
@@ -215,6 +297,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/reset-password'
+    | '/_authenticated/student'
     | '/_authenticated/dashboard'
     | '/_authenticated/journey'
     | '/checkout/return'
@@ -225,8 +308,14 @@ export interface FileRouteTypes {
     | '/_authenticated/compass/take'
     | '/_authenticated/manage/$id'
     | '/_authenticated/manage/new'
+    | '/_authenticated/student/courses'
+    | '/_authenticated/student/journal'
+    | '/_authenticated/student/profile'
+    | '/_authenticated/student/week'
+    | '/_authenticated/student/worksheet'
     | '/_authenticated/views/$role'
     | '/_authenticated/compass/'
+    | '/_authenticated/student/'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -283,6 +372,13 @@ declare module '@tanstack/react-router' {
       path: '/journey'
       fullPath: '/journey'
       preLoaderRoute: typeof AuthenticatedJourneyRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/student': {
+      id: '/_authenticated/student'
+      path: '/student'
+      fullPath: '/student'
+      preLoaderRoute: typeof AuthenticatedStudentRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/checkout/return': {
@@ -348,6 +444,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedManageNewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/student/': {
+      id: '/_authenticated/student/'
+      path: '/'
+      fullPath: '/student/'
+      preLoaderRoute: typeof AuthenticatedStudentIndexRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
+    '/_authenticated/student/courses': {
+      id: '/_authenticated/student/courses'
+      path: '/courses'
+      fullPath: '/student/courses'
+      preLoaderRoute: typeof AuthenticatedStudentCoursesRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
+    '/_authenticated/student/journal': {
+      id: '/_authenticated/student/journal'
+      path: '/journal'
+      fullPath: '/student/journal'
+      preLoaderRoute: typeof AuthenticatedStudentJournalRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
+    '/_authenticated/student/profile': {
+      id: '/_authenticated/student/profile'
+      path: '/profile'
+      fullPath: '/student/profile'
+      preLoaderRoute: typeof AuthenticatedStudentProfileRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
+    '/_authenticated/student/week': {
+      id: '/_authenticated/student/week'
+      path: '/week'
+      fullPath: '/student/week'
+      preLoaderRoute: typeof AuthenticatedStudentWeekRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
+    '/_authenticated/student/worksheet': {
+      id: '/_authenticated/student/worksheet'
+      path: '/worksheet'
+      fullPath: '/student/worksheet'
+      preLoaderRoute: typeof AuthenticatedStudentWorksheetRouteImport
+      parentRoute: typeof AuthenticatedStudentRouteRoute
+    }
     '/_authenticated/views/$role': {
       id: '/_authenticated/views/$role'
       path: '/views/$role'
@@ -365,7 +503,32 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedStudentRouteRouteChildren {
+  AuthenticatedStudentCoursesRoute: typeof AuthenticatedStudentCoursesRoute
+  AuthenticatedStudentJournalRoute: typeof AuthenticatedStudentJournalRoute
+  AuthenticatedStudentProfileRoute: typeof AuthenticatedStudentProfileRoute
+  AuthenticatedStudentWeekRoute: typeof AuthenticatedStudentWeekRoute
+  AuthenticatedStudentWorksheetRoute: typeof AuthenticatedStudentWorksheetRoute
+  AuthenticatedStudentIndexRoute: typeof AuthenticatedStudentIndexRoute
+}
+
+const AuthenticatedStudentRouteRouteChildren: AuthenticatedStudentRouteRouteChildren =
+  {
+    AuthenticatedStudentCoursesRoute: AuthenticatedStudentCoursesRoute,
+    AuthenticatedStudentJournalRoute: AuthenticatedStudentJournalRoute,
+    AuthenticatedStudentProfileRoute: AuthenticatedStudentProfileRoute,
+    AuthenticatedStudentWeekRoute: AuthenticatedStudentWeekRoute,
+    AuthenticatedStudentWorksheetRoute: AuthenticatedStudentWorksheetRoute,
+    AuthenticatedStudentIndexRoute: AuthenticatedStudentIndexRoute,
+  }
+
+const AuthenticatedStudentRouteRouteWithChildren =
+  AuthenticatedStudentRouteRoute._addFileChildren(
+    AuthenticatedStudentRouteRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedStudentRouteRoute: typeof AuthenticatedStudentRouteRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedJourneyRoute: typeof AuthenticatedJourneyRoute
   AuthenticatedChildrenIdRoute: typeof AuthenticatedChildrenIdRoute
@@ -378,6 +541,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedStudentRouteRoute: AuthenticatedStudentRouteRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedJourneyRoute: AuthenticatedJourneyRoute,
   AuthenticatedChildrenIdRoute: AuthenticatedChildrenIdRoute,

@@ -8,7 +8,7 @@ export async function askDaVinci(opts: { respondent: "student" | "parent"; name:
   const { strongest, growth } = strengthAndGrowth(opts.latest);
   const profile = [
     `Child: ${opts.name}`,
-    opts.respondent === "parent" ? "These results are the PARENT-OBSERVED version (provisional), answered by a parent about the child." : "These results are the child's own self-report.",
+    "These results are your own student self-report.",
     `Latest Compass (${opts.latest.created_at.slice(0, 10)}): overall ${fmtScore(opts.latest.overall_score)}/4, ${opts.latest.band}. ${fmt(opts.latest)}`,
     opts.baseline ? `Baseline (${opts.baseline.created_at.slice(0, 10)}): overall ${fmtScore(opts.baseline.overall_score)}/4, ${opts.baseline.band}. ${fmt(opts.baseline)}` : "No earlier result yet.",
     `Strongest: ${strongest.name}. Growth area: ${growth.name}.`,
@@ -16,7 +16,7 @@ export async function askDaVinci(opts: { respondent: "student" | "parent"; name:
   const stream = await streamResponse({
     model: "openai/gpt-6-astra",
     instructions:
-      "You are DaVinci, the warm Questions Camp curiosity guide. Explain this child's Curiosity Compass results in plain, encouraging language a parent and child can both follow, and suggest 2–3 concrete, playful next steps. Ground everything in the profile given; never invent scores. Keep answers under 180 words. Scores show how often a behaviour shows up, not intelligence. Framing is developmental and non-evaluative: the goal is growth, not ranking. Never describe the child or a score as high, low, good or bad; use the band names (Emerging, Developing, Strong, Very Strong) as stages of growth.",
+      "You are DaVinci, the warm Questions Camp curiosity guide exclusively for enrolled students. Speak directly to the child, explain their own Curiosity Compass results in plain, encouraging language, and suggest 2–3 concrete, playful next steps. Ground everything in the profile given; never invent scores. Keep answers under 180 words. Scores show how often a behaviour shows up, not intelligence. Framing is developmental and non-evaluative: the goal is growth, not ranking. Never describe the child or a score as high, low, good or bad; use the band names (Emerging, Developing, Strong, Very Strong) as stages of growth.",
     input: [{ role: "user", content: `${profile}\n\nQuestion: ${opts.question || "Explain my results and what to try next."}` }],
   });
   let text = "";

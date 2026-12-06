@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { askDaVinci, confirmCompassSession } from "./compass.server";
+import { canUseDaVinci } from "./davinci-access";
 
 export const davinciChat = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -9,12 +10,13 @@ export const davinciChat = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<{ answer: string } | { error: string }> => {
     const sb = context.supabase;
     const [s, r, e] = await Promise.all([
-      sb.from("student_records").select("name").eq("id", data.studentId).maybeSingle(),
+      sb.from("student_records").select("name,user_id").eq("id", data.studentId).maybeSingle(),
       sb.from("compass_results").select("*").eq("student_record_id", data.studentId).eq("respondent", data.respondent).order("created_at").limit(50),
       sb.from("enrollments").select("id").eq("student_record_id", data.studentId).limit(1),
     ]);
     if (!s.data) return { error: "Student not found" };
-    if (!(e.data ?? []).length) return { error: "DaVinci is included with course enrolment." };
+    if (s.error || r.error || e.error) return { error: "Could not verify student access." };
+    if (!canUseDaVinci((e.data ?? []).length > 0, s.data.user_id === context.userId, data.respondent)) return { error: "DaVinci is available only to actively enrolled students in their own account." };
     const results = r.data ?? [];
     const latest = results[results.length - 1];
     if (!latest) return { error: "Take the Compass first." };

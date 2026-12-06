@@ -80,3 +80,11 @@
 - [x] Parent next-course cancellation and visible locked course prices
 - [x] Verify signed-in checkout, course-boundary test-clock charge, duplicate prevention, cancellation, unavailable-course pauses, and immutability
 - [x] Restore original test amounts, remove synthetic clock fixtures, stop verification subscriptions, and preserve the existing course's billing date
+
+# Prototype alignment — Stage 1
+- [x] Match global chrome and public welcome/catalogue with real sign-in and retained checkout
+- [x] Student home, My Courses, weekly mini-lesson, worksheet/Truth Test, and saved journal
+- [x] Connect My Curiosity Profile to real Compass and preserve the fixed Journey
+- [x] Verify saved student work, access rules, and desktop/mobile flows; do not publish
+- [ ] Parent, Teacher, Center, Admin prototype alignment — waiting for Stage 1 review
+- [x] Standing AI correction: no Ari in app source; DaVinci only for actively enrolled students, never parent/teacher AI access

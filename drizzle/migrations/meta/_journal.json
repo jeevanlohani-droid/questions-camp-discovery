@@ -141,6 +141,27 @@
       "when": 1796512137592,
       "tag": "0019_protect_enrolled_course_price",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796515187919,
+      "tag": "0020_student_learning_stage_one",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796515474322,
+      "tag": "0021_student_learning_owned_cleanup",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796515828801,
+      "tag": "0022_learning_lesson_assigned_teacher_read",
+      "breakpoints": true
     }
   ]
 }

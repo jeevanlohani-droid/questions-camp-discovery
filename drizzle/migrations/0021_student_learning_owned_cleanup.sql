@@ -1,0 +1,3 @@
+GRANT DELETE ON public.student_worksheets, public.student_journals TO authenticated;
+CREATE POLICY worksheet_delete ON public.student_worksheets FOR DELETE TO authenticated USING (student_record_id IN (SELECT id FROM public.student_records WHERE user_id=(SELECT auth.uid())));
+CREATE POLICY journal_delete ON public.student_journals FOR DELETE TO authenticated USING (student_record_id IN (SELECT id FROM public.student_records WHERE user_id=(SELECT auth.uid())));

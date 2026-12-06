@@ -37,7 +37,7 @@ export function StudentJourney({ id, readOnly = false }: { id: string; readOnly?
         />
       </div>
       <div className="mb-6"><CompassSummary studentId={id} canTake={!readOnly} enrolledOnly={!readOnly} /></div>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className={readOnly ? "grid gap-5 md:grid-cols-2" : "grid gap-3"}>
         {j.progress.map((p) => (
           <section
             key={p.level.number}
@@ -45,7 +45,7 @@ export function StudentJourney({ id, readOnly = false }: { id: string; readOnly?
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <p className="text-sm text-primary">Level {p.level.number}</p>
+                <p className={`level-badge level-tone-${p.level.number}`}>L{p.level.number}</p>
                 <h2 className="text-2xl font-semibold">{p.level.name}</h2>
               </div>
               <span className="text-sm font-medium">
@@ -56,9 +56,9 @@ export function StudentJourney({ id, readOnly = false }: { id: string; readOnly?
                     : "In progress"}
               </span>
             </div>
-            <ol className="mt-4 space-y-2">
+            <ol className={readOnly ? "mt-4 space-y-2" : "mt-4 flex flex-wrap gap-2"}>
               {p.courses.map((c) => (
-                <li key={c.id} className="flex items-center gap-3 rounded-md bg-muted p-3">
+                <li key={c.id} className={readOnly ? "flex items-center gap-3 rounded-md bg-muted p-3" : "flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-2 text-sm"}>
                   {c.done ? (
                     <CheckCircle2 className="size-5 shrink-0 text-primary" />
                   ) : p.status === "locked" ? (

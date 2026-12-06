@@ -1,6 +1,9 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { useState } from "react";
+import { CircleHelp, LogOut, Mail } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { brandImages } from "@/lib/brand";
 import { Button } from "@/components/ui/button";
 import { Notifications } from "@/components/notifications";
@@ -16,6 +19,7 @@ const ROLES = [
 ] as const;
 
 export function SiteHeader() {
+  const [help, setHelp] = useState(false);
   const { data: user } = useQuery(authUserQuery);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -35,7 +39,7 @@ export function SiteHeader() {
     onSuccess: (role) => {
       queryClient.invalidateQueries({ queryKey: ["profile", user?.id] });
       if (role === "parent") navigate({ to: "/dashboard" });
-      else if (role === "student") navigate({ to: "/journey" });
+      else if (role === "student") navigate({ to: "/student" });
       else navigate({ to: "/views/$role", params: { role } });
     },
   });
@@ -49,17 +53,30 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur">
-      <div className="mx-auto flex min-h-24 flex-wrap py-2 max-w-6xl items-center justify-between gap-3 px-4">
+      <div className="portal-topbar">
         <Link to="/" className="flex min-w-0 items-center gap-2 font-semibold">
-          <img src={brandImages.logo} alt="Questions Camp · Critical Thinking" className="h-20 w-28 object-contain" />
+          <img
+            src={brandImages.logo}
+            alt="Questions Camp · Critical Thinking"
+            className="h-12 w-20 object-contain"
+          />
+          <span className="text-base font-extrabold text-foreground">
+            Questions Camp<span className="text-accent">.</span>
+            <small className="block text-[9px] font-semibold text-muted-foreground">
+              CRITICAL THINKING
+            </small>
+          </span>
         </Link>
         <nav className="flex flex-wrap items-center gap-1 sm:gap-2">
           <Button variant="ghost" size="sm" asChild>
-            <Link to="/">Courses</Link>
+            <Link to="/">Browse courses</Link>
           </Button>
           {user ? (
             <>
               <Notifications userId={user.id} />
+              <span className="hidden text-xs text-muted-foreground lg:inline">
+                {profile?.display_name}
+              </span>
               <select
                 disabled={setRole.isPending}
                 aria-label="Preview view as"
@@ -69,25 +86,49 @@ export function SiteHeader() {
               >
                 {ROLES.map((r) => (
                   <option key={r.value} value={r.value}>
-                    View: {r.label}
+                    {r.label}
                   </option>
                 ))}
               </select>
-              <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex">
-                <Link to="/dashboard">Dashboard</Link>
+              <Button variant="ghost" size="sm" onClick={() => setHelp(true)}>
+                <CircleHelp className="size-4" />
+                Help
               </Button>
               <Button variant="outline" size="sm" onClick={signOut}>
+                <LogOut className="size-4" />
                 Sign out
               </Button>
             </>
           ) : (
             <>
-              <Button variant="outline" size="sm" asChild><Link to="/auth">Sign In</Link></Button>
-              <Button variant="gold" size="sm" asChild><Link to="/auth">Sign Up</Link></Button>
+              <Button variant="outline" size="sm" asChild>
+                <Link to="/auth">Sign In</Link>
+              </Button>
+              <Button variant="gold" size="sm" asChild>
+                <Link to="/auth" search={{ mode: "signup" }}>
+                  Sign Up
+                </Link>
+              </Button>
             </>
           )}
         </nav>
       </div>
+      <Dialog open={help} onOpenChange={setHelp}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Help & contact</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm text-muted-foreground">
+            Need a hand or have a question? Reach the Questions Camp team.
+          </p>
+          <Button asChild variant="secondary">
+            <a href="mailto:info@questionscamp.com">
+              <Mail className="size-4" />
+              Email Questions Camp
+            </a>
+          </Button>
+        </DialogContent>
+      </Dialog>
     </header>
   );
 }

@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { CompassRetakeControl } from "./compass-retake-control";
 import type { CompassAccess } from "@/lib/compass-retakes";
 import { davinciChat } from "@/lib/compass.functions";
+import { canUseDaVinci } from "@/lib/davinci-access";
 import { asRespondent, bandFor, fmtScore, GUIDANCE, readScores, strengthAndGrowth, strengthsAndGrowth, VERSION_LABEL, type CompassResult } from "@/lib/compass";
 
 import { CompassAbout, CuriosityRadar, DimensionBreakdown, OverallProfile } from "./compass-report-visuals";
@@ -54,7 +55,7 @@ export function CompassReport({ studentId, name, result, history: all, enrolled,
       {enrolled ? (
         <>
           <RetakeTracker history={history} />
-          <DaVinci studentId={studentId} respondent={respondent} />
+          {canUseDaVinci(enrolled, audience === "student", respondent) && <DaVinci studentId={studentId} respondent={respondent} />}
         </>
       ) : (
         <ConversionPlugs studentId={studentId} name={name} growthName={growth.name} courseSlug={growth.courseSlug} />
@@ -122,7 +123,7 @@ function ConversionPlugs({ studentId, name, growthName, courseSlug }: { studentI
       <section className="compass-card p-6">
         <h2 className="font-display text-xl font-semibold">What you'd unlock by enrolling</h2>
         <ul className="mt-3 space-y-2">
-          {["DaVinci, your AI curiosity guide", "A personalized Curiosity Journey", "Retake tracking: baseline → latest"].map((t) => (
+          {["DaVinci for enrolled students", "A personalized Curiosity Journey", "Retake tracking: baseline → latest"].map((t) => (
             <li key={t} className="flex items-center gap-2 rounded-md bg-muted p-3 text-muted-foreground"><Lock className="size-4 shrink-0" />{t}</li>
           ))}
         </ul>
