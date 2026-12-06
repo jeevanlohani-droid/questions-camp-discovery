@@ -49,8 +49,8 @@ use the editor.
 - Compass scoring runs in compass_compute (v9.0 28-item bank, 1–4 scale, item means, bands via compass_band); results inserted only via submit_compass; src/lib/compass.ts mirrors for tests. Why: untrusted clients; one paid Compass = one result.
 - Compass results carry respondent (student|parent); submit_compass validates parent/self and consumes payment_id atomically under a household lock, with unique indexes preventing credit reuse; compass_access supplies all UI eligibility. Why: independent respondent histories and paid retakes must not be bypassable or double-spent.
 - Compass tier (full vs report-only) is derived from enrollments at read time; DaVinci (src/lib/compass.server.ts) re-checks enrollment server-side. Why: entitlement follows enrollment, not result ownership.
-- Compass refresh notifications use one daily SQL job and recipient-only RLS, deduplicated by recipient, result, and phase. Why: reminders are time-based and must reach linked parent/student accounts without duplicate pings.
-- PageBack supplies global history fallback; Compass reports return to the list and the questionnaire owns previous-question navigation. Why: direct-entry screens need safe exits without re-entering completed questions.
+- Compass refresh notifications: one daily SQL job, recipient-only RLS, deduplicated. Why: no duplicate pings.
+- PageBack gives history fallback; the questionnaire owns previous-question navigation. Why: safe exits.
 - Compass reports share canonical modules; percentiles via compass_report_norms (authorized targets, distinct real respondents, separate cohorts). Why: no fabricated norms.
  - Parent report child selection reuses the RLS-scoped Compass home query and navigates to the latest saved report of the current respondent type, falling back to the other type or the child's Journey when no report exists. Why: each deep dive stays tied to one child and its existing access rules.
 - Standalone recommendations reuse shared course cards/catalogue queries and computeJourney for prerequisite checks; enrollment links carry a child ID resolved against the parent's own records. Why: real course options must not bypass the ladder or enroll the wrong child.
@@ -61,5 +61,5 @@ use the editor.
 - DaVinci/free Compass use active_course_enrollment. Why: access ends with the course.
 - Centers activate after QC auto-sign + Sign & activate; invoices are agreed monthly tuition × negotiated commission drafts. Why: no client-trusted activation/charges.
 - Admin AI agents are admin server functions; only reviewed current course revisions publish. Why: generated content needs approval.
-- Emails send only from approved admin_agent_drafts via Resend gateway (src/lib/email-send.server.ts); an hourly managed job sends due scheduled ones. Why: drafts need admin approval.
-- Booking inserts by families require a signed parent_agreements row (trigger); sign_parent_agreement writes all consents. Why: consent captured once at enrolment.
+- Emails send only from admin-approved drafts via Resend (email-send.server.ts); hourly job sends scheduled ones. Why: review first.
+- Family booking inserts need a signed parent_agreements row (trigger). Why: consent captured at enrolment.
