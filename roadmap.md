@@ -113,3 +113,17 @@
 - [x] Match shared chrome and page presentation across public and all five roles
 - [x] Align Center and Admin sections with the e2e reference using existing saved features, without importing course content or inventing records
 - [x] Verify role navigation and desktop/mobile presentation; preserve all existing access and payment rules; do not publish
+
+# Working e2e workflows
+Status: paused at the user's request until Claude returns with the existing template. Current additions are work in progress, not accepted as complete; student photo submission was verified, but teacher feedback did not save and needs diagnosis before resuming verification. Do not publish or add further features while paused.
+- [ ] Teacher attendance, session close-out, submitted-work rubric review, feedback, student questions and catch-up follow-ups
+- [ ] Child-selected parent weekly home, teacher-validated learning growth, attendance and class directions
+- [ ] Student week selection for loaded lessons, paper worksheet photos, teacher-selected support modes and earned evidence
+- [ ] Center rooms, endorsed-teacher assignment, screening records, invitations, staff access and attendance reports
+- [ ] Admin account recovery/deactivation, teacher hours and oversight audit
+- [ ] In-app support conversations, class notices and learning-event reminders
+- [ ] Await existing Claude agreement/consent template before enabling signing and activation; do not invent replacement terms
+- [ ] Invoice centers at a default negotiable 20% per student; record completed-class teacher hours only, with offline teacher payments and no seat subscriptions or Stripe payouts
+- [ ] Scheduled app emails — awaiting verified sending domain
+- [ ] Full student course content — deferred by user
+- [ ] Verify saved flows and privacy across roles; do not publish

@@ -92,6 +92,62 @@ export type Database = {
           },
         ]
       }
+      center_agreements: {
+        Row: {
+          agreement_text: string
+          center_id: string
+          issued_at: string
+          issued_by: string
+          signed_at: string | null
+          signed_by: string | null
+          signed_name: string | null
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          agreement_text: string
+          center_id: string
+          issued_at?: string
+          issued_by: string
+          signed_at?: string | null
+          signed_by?: string | null
+          signed_name?: string | null
+          version: string
+        }
+        Update: {
+          agreement_text?: string
+          center_id?: string
+          issued_at?: string
+          issued_by?: string
+          signed_at?: string | null
+          signed_by?: string | null
+          signed_name?: string | null
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "center_agreements_center_id_fkey"
+            columns: ["center_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "center_agreements_issued_by_fkey"
+            columns: ["issued_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "center_agreements_signed_by_fkey"
+            columns: ["signed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       center_branches: {
         Row: {
           address: string
@@ -118,6 +174,85 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "center_branches_center_id_fkey"
+            columns: ["center_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      center_documents: {
+        Row: {
+          center_id: string
+          created_at: string
+          id: string
+          kind: string
+          path: string
+          review_note: string
+          review_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          center_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          path: string
+          review_note?: string
+          review_status?: string
+        }
+        Update: {
+          center_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          path?: string
+          review_note?: string
+          review_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "center_documents_center_id_fkey"
+            columns: ["center_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      center_rooms: {
+        Row: {
+          branch_id: string
+          capacity: number
+          center_id: string
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          branch_id: string
+          capacity: number
+          center_id: string
+          id?: string
+          name: string
+        }
+        Update: {
+          branch_id?: string
+          capacity?: number
+          center_id?: string
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "center_rooms_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "center_branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "center_rooms_center_id_fkey"
             columns: ["center_id"]
             isOneToOne: false
             referencedRelation: "profiles"
@@ -155,6 +290,129 @@ export type Database = {
           },
           {
             foreignKeyName: "center_teachers_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      class_meetings: {
+        Row: {
+          join_url: string
+          listing_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          join_url?: string
+          listing_id: string
+          updated_at?: string
+        }
+        Update: {
+          join_url?: string
+          listing_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_meetings_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: true
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      class_notices: {
+        Row: {
+          created_at: string
+          id: string
+          listing_id: string
+          message: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          listing_id: string
+          message: string
+          sender_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          listing_id?: string
+          message?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_notices_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_notices_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      class_sessions: {
+        Row: {
+          completed_at: string | null
+          id: string
+          lesson_id: string | null
+          listing_id: string
+          minutes: number
+          session_date: string
+          summary: string
+          teacher_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          id?: string
+          lesson_id?: string | null
+          listing_id: string
+          minutes?: number
+          session_date: string
+          summary?: string
+          teacher_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          id?: string
+          lesson_id?: string | null
+          listing_id?: string
+          minutes?: number
+          session_date?: string
+          summary?: string
+          teacher_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_sessions_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "learning_lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_sessions_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_sessions_teacher_id_fkey"
             columns: ["teacher_id"]
             isOneToOne: false
             referencedRelation: "profiles"
@@ -433,6 +691,92 @@ export type Database = {
           },
         ]
       }
+      learning_notifications: {
+        Row: {
+          created_at: string
+          destination: string
+          event_key: string
+          id: string
+          message: string
+          read_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          destination?: string
+          event_key: string
+          id?: string
+          message: string
+          read_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          destination?: string
+          event_key?: string
+          id?: string
+          message?: string
+          read_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_support: {
+        Row: {
+          id: string
+          listing_id: string
+          mode: string
+          student_record_id: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          listing_id: string
+          mode?: string
+          student_record_id: string
+          updated_by: string
+        }
+        Update: {
+          id?: string
+          listing_id?: string
+          mode?: string
+          student_record_id?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_support_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_support_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_support_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       levels: {
         Row: {
           color: string
@@ -456,6 +800,7 @@ export type Database = {
         Row: {
           age_max: number | null
           age_min: number | null
+          assigned_teacher_id: string | null
           billing_months: number | null
           branch_id: string | null
           capacity: number | null
@@ -470,6 +815,7 @@ export type Database = {
           price_cents: number | null
           price_unit: string
           provider_id: string
+          room_id: string | null
           schedule: string | null
           start_date: string | null
           status: string
@@ -480,6 +826,7 @@ export type Database = {
         Insert: {
           age_max?: number | null
           age_min?: number | null
+          assigned_teacher_id?: string | null
           billing_months?: number | null
           branch_id?: string | null
           capacity?: number | null
@@ -494,6 +841,7 @@ export type Database = {
           price_cents?: number | null
           price_unit?: string
           provider_id: string
+          room_id?: string | null
           schedule?: string | null
           start_date?: string | null
           status?: string
@@ -503,6 +851,7 @@ export type Database = {
         Update: {
           age_max?: number | null
           age_min?: number | null
+          assigned_teacher_id?: string | null
           billing_months?: number | null
           branch_id?: string | null
           capacity?: number | null
@@ -517,6 +866,7 @@ export type Database = {
           price_cents?: number | null
           price_unit?: string
           provider_id?: string
+          room_id?: string | null
           schedule?: string | null
           start_date?: string | null
           status?: string
@@ -524,6 +874,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "listings_assigned_teacher_id_fkey"
+            columns: ["assigned_teacher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "listings_branch_id_fkey"
             columns: ["branch_id"]
@@ -543,6 +900,13 @@ export type Database = {
             columns: ["provider_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "listings_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "center_rooms"
             referencedColumns: ["id"]
           },
         ]
@@ -597,6 +961,39 @@ export type Database = {
           {
             foreignKeyName: "notifications_user_id_fkey"
             columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      operational_audit: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: string
+          target_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          target_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          target_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "operational_audit_actor_id_fkey"
+            columns: ["actor_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -772,6 +1169,49 @@ export type Database = {
           },
         ]
       }
+      session_attendance: {
+        Row: {
+          catch_up_done: boolean
+          catch_up_note: string
+          id: string
+          session_id: string
+          status: string
+          student_record_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          catch_up_done?: boolean
+          catch_up_note?: string
+          id?: string
+          session_id: string
+          status: string
+          student_record_id: string
+        }
+        Update: {
+          catch_up_done?: boolean
+          catch_up_note?: string
+          id?: string
+          session_id?: string
+          status?: string
+          student_record_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "session_attendance_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "class_sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "session_attendance_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       student_course_completions: {
         Row: {
           completed_at: string
@@ -907,6 +1347,7 @@ export type Database = {
           claim_example: string
           id: string
           lesson_id: string
+          photo_path: string | null
           proof_example: string
           student_record_id: string
           submitted: boolean
@@ -920,6 +1361,7 @@ export type Database = {
           claim_example?: string
           id?: string
           lesson_id: string
+          photo_path?: string | null
           proof_example?: string
           student_record_id: string
           submitted?: boolean
@@ -932,6 +1374,7 @@ export type Database = {
           claim_example?: string
           id?: string
           lesson_id?: string
+          photo_path?: string | null
           proof_example?: string
           student_record_id?: string
           submitted?: boolean
@@ -952,6 +1395,125 @@ export type Database = {
             columns: ["student_record_id"]
             isOneToOne: false
             referencedRelation: "student_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_messages: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          sender_id: string
+          thread_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          sender_id: string
+          thread_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          sender_id?: string
+          thread_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "support_messages_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "support_threads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_threads: {
+        Row: {
+          created_at: string
+          id: string
+          status: string
+          subject: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          status?: string
+          subject: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          status?: string
+          subject?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_threads_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teacher_admissions: {
+        Row: {
+          approval: string
+          background_check: string
+          center_id: string
+          id: string
+          note: string
+          screening: string
+          teacher_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approval?: string
+          background_check?: string
+          center_id: string
+          id?: string
+          note?: string
+          screening?: string
+          teacher_id: string
+        }
+        Update: {
+          approval?: string
+          background_check?: string
+          center_id?: string
+          id?: string
+          note?: string
+          screening?: string
+          teacher_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_admissions_center_id_fkey"
+            columns: ["center_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_admissions_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -1115,6 +1677,78 @@ export type Database = {
         }
         Relationships: []
       }
+      worksheet_reviews: {
+        Row: {
+          checkable_claim: string
+          claim_proof: string
+          evidence: string
+          feedback: string
+          lesson_id: string
+          reviewed_at: string
+          reviewed_by: string
+          student_record_id: string
+          teacher_reply: string
+          worksheet_id: string
+          worksheet_updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          checkable_claim: string
+          claim_proof: string
+          evidence: string
+          feedback?: string
+          lesson_id: string
+          reviewed_at?: string
+          reviewed_by: string
+          student_record_id: string
+          teacher_reply?: string
+          worksheet_id: string
+          worksheet_updated_at: string
+        }
+        Update: {
+          checkable_claim?: string
+          claim_proof?: string
+          evidence?: string
+          feedback?: string
+          lesson_id?: string
+          reviewed_at?: string
+          reviewed_by?: string
+          student_record_id?: string
+          teacher_reply?: string
+          worksheet_id?: string
+          worksheet_updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "worksheet_reviews_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "learning_lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "worksheet_reviews_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "worksheet_reviews_student_record_id_fkey"
+            columns: ["student_record_id"]
+            isOneToOne: false
+            referencedRelation: "student_records"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "worksheet_reviews_worksheet_id_fkey"
+            columns: ["worksheet_id"]
+            isOneToOne: true
+            referencedRelation: "student_worksheets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -1174,6 +1808,14 @@ export type Database = {
         Returns: number
       }
       compass_report_norms: { Args: { _result_ids: string[] }; Returns: Json }
+      eligible_center_teachers: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          center_id: string
+          display_name: string
+          teacher_id: string
+        }[]
+      }
       finish_test_price_change: {
         Args: { _change_id: string; _price_id: string }
         Returns: undefined
@@ -1221,11 +1863,17 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      read_learning_file: { Args: { _path: string }; Returns: boolean }
       remove_center_teacher: { Args: { _id: string }; Returns: undefined }
       request_teacher_certification: {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      review_is_current: {
+        Args: { _stamp: string; _worksheet: string }
+        Returns: boolean
+      }
+      sign_center_agreement: { Args: { _name: string }; Returns: undefined }
       start_my_journey: { Args: Record<PropertyKey, never>; Returns: string }
       stop_course_progression: {
         Args: { _payment_id: string }
@@ -1259,10 +1907,12 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      teaches_class: { Args: { _listing: string }; Returns: boolean }
       withdraw_teacher_onboarding: {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      write_learning_file: { Args: { _path: string }; Returns: boolean }
     }
     Enums: {
       app_role: "teacher" | "center" | "admin"

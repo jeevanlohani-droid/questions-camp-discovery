@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { FamilyPanel } from "@/components/family-panel";
+import { ParentWeeklyLearning } from "@/components/parent-weekly-learning";
 import { CourseRenewalControls } from "@/components/course-renewal-controls";
 import { supabase } from "@/integrations/supabase/client";
 import { ACCOUNT_TYPES, formatDates, myProfileQuery, type BookingRequest } from "@/lib/marketplace";
@@ -60,7 +61,7 @@ export function FamilyDashboard({
       </div>
       {profile && (
         <>
-          {(section === "home" || section === "children") && <FamilyPanel userId={userId} />}
+          {(section === "home" || section === "children") && <><ParentWeeklyLearning userId={userId}/><FamilyPanel userId={userId} /></>}
           {section === "home" && (
             <div className="mt-5 flex flex-wrap gap-2">
               <Button asChild size="sm">
@@ -73,7 +74,7 @@ export function FamilyDashboard({
               </Button>
             </div>
           )}
-          {section === "athome" && <AtHomeActivities />}
+          {section === "athome" && <><ParentWeeklyLearning userId={userId} atHome/><AtHomeActivities /></>}
           {section === "requests" && (
             <>
               <CourseRenewalControls userId={userId} />

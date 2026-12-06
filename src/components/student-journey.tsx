@@ -83,6 +83,7 @@ export function StudentJourney({ id, readOnly = false }: { id: string; readOnly?
                     levelName: p.level.name,
                     color: p.level.color,
                     courses: p.courses.map((c) => c.title),
+                    ...(!readOnly?{evidence:data.evidence.filter((e)=>p.courses.some((c)=>c.id===e.lesson?.course_id)).map((e)=>`${e.lesson?.worksheet_label}: Claim vs proof — ${e.claim_proof}; Checkable claim — ${e.checkable_claim}; Evidence — ${e.evidence}. Reviewed ${new Date(e.reviewed_at).toLocaleDateString()}.`)}:{}),
                   }).catch(() => toast.error("Could not download certificate"))
                 }
               >

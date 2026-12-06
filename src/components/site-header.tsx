@@ -122,6 +122,12 @@ export function SiteHeader() {
             Need a hand or have a question? Reach the Questions Camp team.
           </p>
           <Button asChild variant="secondary">
+            <Link to="/help" onClick={() => setHelp(false)}>
+              <CircleHelp className="size-4" />
+              Open Help conversation
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
             <a href="mailto:info@questionscamp.com">
               <Mail className="size-4" />
               Email Questions Camp

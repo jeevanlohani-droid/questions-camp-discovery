@@ -190,6 +190,34 @@
       "when": 1796520096077,
       "tag": "0026_teacher_onboarding_withdrawal",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796535740265,
+      "tag": "0027_classroom_workflows",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796535872382,
+      "tag": "0028_parent_weekly_learning_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796536008880,
+      "tag": "0029_support_and_center_operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796536138019,
+      "tag": "0030_class_assignment_and_seat_validation",
+      "breakpoints": true
     }
   ]
 }

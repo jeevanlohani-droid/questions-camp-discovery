@@ -6,6 +6,8 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Requests, Roster } from "@/components/role-dashboard";
 import { roleDataQuery } from "@/lib/role-data";
 import { supabase } from "@/integrations/supabase/client";
+import { ClassroomWorkflows, MeetingLink } from "@/components/classroom-workflows";
+import { ClassNoticeComposer } from "@/components/support-conversations";
 
 export const teacherClassLessonsQuery = (userId: string, id: string) =>
   queryOptions({
@@ -131,6 +133,14 @@ export function TeacherClassPage({ userId, id }: { userId: string; id: string })
             </Button>
           </section>
           <section className="mt-5">
+            {listing.format === "online" && <MeetingLink userId={userId} listingId={id} editable />}
+            <ClassroomWorkflows
+              userId={userId}
+              listingId={id}
+              lessons={lessons}
+              students={scoped.students}
+            />
+            <ClassNoticeComposer userId={userId} listings={[listing]} />
             <p className="portal-eyebrow mb-3">Roster — open a student's page</p>
             <Roster data={scoped} admin={false} />
           </section>

@@ -18,17 +18,30 @@ export const studentJourneyQuery = (id: string) =>
   queryOptions({
     queryKey: ["student-journey", id],
     queryFn: async () => {
-      const [s, c] = await Promise.all([
+      const [s, c, evidence] = await Promise.all([
         supabase.from("student_records").select("*").eq("id", id).maybeSingle(),
         supabase
           .from("student_course_completions")
           .select("course_id")
           .eq("student_record_id", id)
           .limit(15),
+        supabase
+          .from("worksheet_reviews")
+          .select(
+            "claim_proof,checkable_claim,evidence,reviewed_at,lesson:learning_lessons(course_id,worksheet_label)",
+          )
+          .eq("student_record_id", id)
+          .order("reviewed_at")
+          .limit(180),
       ]);
       if (s.error) throw s.error;
       if (c.error) throw c.error;
-      return { student: s.data, completed: (c.data ?? []).map((x) => x.course_id) };
+      if (evidence.error) throw evidence.error;
+      return {
+        student: s.data,
+        completed: (c.data ?? []).map((x) => x.course_id),
+        evidence: evidence.data ?? [],
+      };
     },
   });
 export const roleDataQuery = (userId: string, role: Role) =>
@@ -50,7 +63,10 @@ export const roleDataQuery = (userId: string, role: Role) =>
         .order("created_at", { ascending: false })
         .limit(100);
       if (role !== "admin") {
-        l = l.eq("provider_id", userId);
+        l =
+          role === "teacher"
+            ? l.or(`provider_id.eq.${userId},assigned_teacher_id.eq.${userId}`)
+            : l.eq("provider_id", userId);
         b = b.eq("provider_id", userId);
       }
       const [

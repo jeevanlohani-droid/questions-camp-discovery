@@ -7,6 +7,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ProfileForm } from "@/components/family-dashboard";
+import {
+  CenterRooms,
+  CenterAdmissions,
+  CenterDocuments,
+  OperationalReports,
+  OperationalAudit,
+} from "@/components/center-operations";
+import { SupportConversations, ClassNoticeComposer } from "@/components/support-conversations";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { formatDates, formatPrice } from "@/lib/marketplace";
@@ -40,17 +48,6 @@ export const workspacePaymentsQuery = (userId: string, role: Role) =>
       return data ?? [];
     },
   });
-
-function ContactAction({ subject }: { subject: string }) {
-  return (
-    <Button asChild variant="outline" size="sm" className="mt-3">
-      <a href={`mailto:info@questionscamp.com?subject=${encodeURIComponent(subject)}`}>
-        <Mail className="size-4" />
-        Contact Questions Camp
-      </a>
-    </Button>
-  );
-}
 
 export function WorkspaceSections({
   data,
@@ -98,10 +95,7 @@ export function WorkspaceSections({
         </div>
         <section className="portal-workspace-section">
           <h2>Documents & agreement</h2>
-          <p className="text-muted-foreground">
-            Center document uploads and agreement signing are not connected yet.
-          </p>
-          <ContactAction subject="Center onboarding" />
+          <CenterDocuments userId={userId} data={data} />
         </section>
       </>
     );
@@ -137,7 +131,7 @@ export function WorkspaceSections({
             <p className="p-4 text-muted-foreground">No classes scheduled yet.</p>
           )}
         </div>
-        <p className="mt-4 text-xs text-muted-foreground">Room management is not connected yet.</p>
+        <CenterRooms userId={userId} data={data} />
       </section>
     );
   if (section === "approvals")
@@ -162,14 +156,7 @@ export function WorkspaceSections({
             )}
           </div>
         </section>
-        <div className="portal-empty">
-          <h2>Background checks & admission review</h2>
-          <p>
-            This review workflow is not connected yet. Teacher certification remains reviewed by
-            Questions Camp.
-          </p>
-          <ContactAction subject="Teacher admission review" />
-        </div>
+        <CenterAdmissions userId={userId} data={data} />
       </>
     );
   if (section === "settings")
@@ -179,17 +166,11 @@ export function WorkspaceSections({
         <ProfileForm userId={userId} />
       </section>
     );
-  if (section === "documents")
-    return (
-      <div className="portal-empty">
-        <h2>Documents & partner agreement</h2>
-        <p>Center document uploads, renewals and agreement signing are not connected yet.</p>
-        <ContactAction subject="Center documents and partner agreement" />
-      </div>
-    );
+  if (section === "documents") return <CenterDocuments userId={userId} data={data} />;
   if (section === "reports")
     return (
       <>
+        <OperationalReports userId={userId} data={data} />
         <div className="portal-kpis">
           <div className="portal-kpi">
             <strong>{data.listings.length}</strong>
@@ -283,12 +264,13 @@ export function WorkspaceSections({
             <p className="p-4 text-muted-foreground">No enrolment correspondence yet.</p>
           )}
         </div>
-        <div className="portal-workspace-section">
-          <h2>Program notices</h2>
-          <p className="text-muted-foreground">
-            Bulk notices and scheduled messages are not connected yet.
-          </p>
-        </div>
+        <ClassNoticeComposer userId={userId} listings={data.listings} />
+        {role === "admin" && (
+          <section className="portal-workspace-section">
+            <h2>Help conversations</h2>
+            <SupportConversations userId={userId} admin />
+          </section>
+        )}
       </>
     );
   if (section === "email") return <EmailComposer />;
@@ -311,7 +293,8 @@ export function WorkspaceSections({
         <section className="portal-workspace-section">
           <h2>Between-session engagement</h2>
           <p className="text-muted-foreground">
-            Attendance triggers, worksheet nudges and cadence editing are not connected yet.
+            Completed sessions notify families, absences flag catch-up, and worksheet reviews send
+            feedback reminders. Scheduled email and cadence editing await email setup.
           </p>
         </section>
       </>
@@ -340,8 +323,10 @@ export function WorkspaceSections({
         <section className="portal-workspace-section">
           <h2>Consent & oversight</h2>
           <p className="text-muted-foreground">
-            A program-wide consent register and audit dashboard are not connected yet.
+            Consent wording must be approved before collecting new consent records.
           </p>
+          <OperationalAudit userId={userId} />
+          <CenterDocuments userId={userId} data={data} admin />
         </section>
       </>
     );
@@ -397,6 +382,7 @@ function WorkspaceBilling({
         </table>
       </div>
       <section className="portal-workspace-section">
+        <OperationalReports userId={userId} data={data} />
         <h2>
           {role === "center"
             ? "Center subscription & family invoices"

@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
+import { MeetingLink } from "@/components/classroom-workflows";
+import { isCurrentReview, openLearningFile, reviewedEvidence } from "@/lib/classroom";
 import { CompassSummary } from "@/components/compass-summary";
 import { CompassRetakeControl } from "@/components/compass-retake-control";
 import { CuriosityRadar } from "@/components/compass-report-visuals";
@@ -375,7 +377,21 @@ function CoursePicker({
 }
 
 function StudentWeek({ data, enrollmentId }: { data: StudentLearning; enrollmentId?: string }) {
-  const { enrollment, course, lesson } = chooseWeeklyCourse(data, enrollmentId);
+  const [weekNumber, setWeekNumber] = useState<number>();
+  const { enrollment, course, lesson } = chooseWeeklyCourse(data, enrollmentId, weekNumber);
+  const support =
+    data.classroom.support.find(
+      (s) => s.listing_id === enrollment?.listing?.id && s.student_record_id === data.student?.id,
+    )?.mode ?? "Core";
+  const catches = data.classroom.attendance.filter(
+    (a) =>
+      a.student_record_id === data.student?.id &&
+      a.status === "absent" &&
+      !a.catch_up_done &&
+      data.classroom.sessions.some(
+        (s) => s.id === a.session_id && s.listing_id === enrollment?.listing?.id,
+      ),
+  );
   return (
     <>
       <PortalHeading
@@ -393,6 +409,26 @@ function StudentWeek({ data, enrollmentId }: { data: StudentLearning; enrollment
         {...(enrollmentId ? { enrollmentId } : {})}
         target="/student/week"
       />
+      {course && (
+        <WeekPicker
+          data={data}
+          courseId={course.id}
+          selected={lesson?.week_number}
+          onChange={setWeekNumber}
+        />
+      )}
+      {enrollment?.listing?.format === "online" && (
+        <MeetingLink userId={data.student?.user_id ?? ""} listingId={enrollment.listing.id} />
+      )}
+      {catches.map((a) => (
+        <section key={a.id} className="portal-nudge">
+          <h2 className="font-bold">Catch-up before your next session</h2>
+          <p className="mt-2">
+            {data.classroom.sessions.find((s) => s.id === a.session_id)?.summary ||
+              "Review the lesson and worksheet from the session you missed. Your teacher can help you take the next step."}
+          </p>
+        </section>
+      ))}
       {!lesson ? (
         <NoLesson enrolled={!!enrollment} />
       ) : (
@@ -456,6 +492,9 @@ function StudentWeek({ data, enrollmentId }: { data: StudentLearning; enrollment
               ))}
             </div>
           </section>
+          <p className="my-3 text-sm text-muted-foreground">
+            {support} · learning support selected by your teacher
+          </p>
           <ConceptLesson concept={lesson.concept} />
           <Button asChild>
             <Link to="/student/worksheet" search={enrollment ? { enrollment: enrollment.id } : {}}>
@@ -466,6 +505,37 @@ function StudentWeek({ data, enrollmentId }: { data: StudentLearning; enrollment
         </>
       )}
     </>
+  );
+}
+function WeekPicker({
+  data,
+  courseId,
+  selected,
+  onChange,
+}: {
+  data: StudentLearning;
+  courseId: string;
+  selected: number | undefined;
+  onChange: (week: number) => void;
+}) {
+  const lessons = data.lessons.filter((l) => l.course_id === courseId);
+  if (lessons.length < 2) return null;
+  return (
+    <div className="my-4 max-w-md">
+      <Label htmlFor="choose-week">Weekly lesson</Label>
+      <select
+        id="choose-week"
+        className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm"
+        value={selected ?? ""}
+        onChange={(e) => onChange(Number(e.target.value))}
+      >
+        {lessons.map((l) => (
+          <option key={l.id} value={l.week_number}>
+            Week {l.week_number} · {l.title}
+          </option>
+        ))}
+      </select>
+    </div>
   );
 }
 function NoLesson({ enrolled }: { enrolled: boolean }) {
@@ -538,7 +608,8 @@ function StudentWorksheet({
   userId: string;
   enrollmentId?: string;
 }) {
-  const selected = chooseWeeklyCourse(data, enrollmentId);
+  const [weekNumber, setWeekNumber] = useState<number>();
+  const selected = chooseWeeklyCourse(data, enrollmentId, weekNumber);
   return (
     <>
       <PortalHeading
@@ -554,6 +625,14 @@ function StudentWorksheet({
         {...(enrollmentId ? { enrollmentId } : {})}
         target="/student/worksheet"
       />
+      {selected.course && (
+        <WeekPicker
+          data={data}
+          courseId={selected.course.id}
+          selected={selected.lesson?.week_number}
+          onChange={setWeekNumber}
+        />
+      )}
       {selected.lesson && data.student ? (
         <WorksheetForm
           key={selected.lesson.id}
@@ -581,6 +660,18 @@ function WorksheetForm({
 }) {
   const existing = data.worksheets.find((w) => w.lesson_id === lesson.id);
   const [paper, setPaper] = useState(false);
+  const [photoPath, setPhotoPath] = useState(existing?.photo_path ?? null);
+  const [uploading, setUploading] = useState(false);
+  const review = data.classroom.reviews.find((r) => r.worksheet_id === existing?.id);
+  const currentReview = review && existing && isCurrentReview(review, existing);
+  const mode =
+    data.classroom.support.find(
+      (s) =>
+        s.student_record_id === studentId &&
+        data.enrollments.some(
+          (e) => e.listing?.id === s.listing_id && e.listing.course_id === lesson.course_id,
+        ),
+    )?.mode ?? "Core";
   const [values, setValues] = useState({
     claim_example: existing?.claim_example ?? "",
     proof_example: existing?.proof_example ?? "",
@@ -593,18 +684,17 @@ function WorksheetForm({
     mutationFn: async (submitted: boolean) => {
       if (submitted && !validWorksheetClaim(values.truth_claim))
         throw new Error("Add your Truth Test claim first.");
-      const r = await supabase
-        .from("student_worksheets")
-        .upsert(
-          {
-            student_record_id: studentId,
-            lesson_id: lesson.id,
-            ...values,
-            submitted,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: "student_record_id,lesson_id" },
-        );
+      const r = await supabase.from("student_worksheets").upsert(
+        {
+          student_record_id: studentId,
+          lesson_id: lesson.id,
+          ...values,
+          photo_path: photoPath,
+          submitted,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "student_record_id,lesson_id" },
+      );
       if (r.error) throw r.error;
     },
     onSuccess: (_, submitted) => {
@@ -659,7 +749,47 @@ function WorksheetForm({
         </div>
         {paper && (
           <div className="portal-scaffold mt-4">
-            <p>Do it by hand, then type your final answers below.</p>
+            <p>Do it by hand, add a photo, and type your Truth Test claim below.</p>
+            <div className="my-3">
+              <Label htmlFor="worksheet-photo">
+                Paper worksheet photo · JPG, PNG or WebP, up to 10 MB
+              </Label>
+              <Input
+                id="worksheet-photo"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                disabled={uploading || save.isPending}
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  if (
+                    file.size > 10 * 1024 * 1024 ||
+                    !["image/jpeg", "image/png", "image/webp"].includes(file.type)
+                  ) {
+                    toast.error("Choose a JPG, PNG or WebP image no larger than 10 MB.");
+                    return;
+                  }
+                  setUploading(true);
+                  const ext =
+                    file.type === "image/jpeg" ? "jpg" : file.type === "image/png" ? "png" : "webp";
+                  const path = `worksheets/${studentId}/${lesson.id}/${crypto.randomUUID()}.${ext}`;
+                  const r = await supabase.storage.from("learning-files").upload(path, file);
+                  setUploading(false);
+                  if (r.error) {
+                    toast.error(r.error.message);
+                    return;
+                  }
+                  setPhotoPath(path);
+                  toast.success("Photo added — save or submit your worksheet to keep it.");
+                }}
+              />
+              {uploading && <p role="status">Uploading photo…</p>}
+              {photoPath && (
+                <p role="status" className="mt-2 text-sm text-primary">
+                  Photo attached
+                </p>
+              )}
+            </div>
             <Button
               size="sm"
               variant="secondary"
@@ -693,9 +823,17 @@ function WorksheetForm({
             </label>
           ))}
         </div>
-        <p className="portal-scaffold my-4">
-          Weak: “my friend said so.” → Strong: “three measurements all agree.”
-        </p>
+        {mode !== "Expert" && (
+          <p className="portal-scaffold my-4">
+            Weak: “my friend said so.” → Strong: “three measurements all agree.”
+          </p>
+        )}
+        {mode === "Supported" && (
+          <p className="portal-scaffold my-4">
+            Take one check at a time. What could you observe or measure? Who found out, and how?
+            Could you repeat the check or compare another source?
+          </p>
+        )}
         <h2 className="mb-3 font-bold">Claim or Proof?</h2>
         {(
           [
@@ -719,14 +857,14 @@ function WorksheetForm({
           </div>
         ))}
         <div className="flex flex-wrap items-center gap-3">
-          <Button type="submit" disabled={save.isPending}>
+          <Button type="submit" disabled={save.isPending || uploading}>
             Submit my work
             <Check className="size-4" />
           </Button>
           <Button
             type="button"
             variant="secondary"
-            disabled={save.isPending}
+            disabled={save.isPending || uploading}
             onClick={() => save.mutate(false)}
           >
             Save draft
@@ -742,6 +880,51 @@ function WorksheetForm({
           </span>
         </div>
       </form>
+      {existing?.photo_path && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() =>
+            openLearningFile(existing.photo_path ?? "").catch((e: Error) => toast.error(e.message))
+          }
+        >
+          View saved paper worksheet
+        </Button>
+      )}
+      {review && (
+        <section className="portal-panel">
+          <h2 className="portal-eyebrow mb-3">Teacher feedback</h2>
+          {!currentReview && (
+            <p className="mb-2 text-sm text-muted-foreground">
+              Feedback on an earlier version — your latest work is awaiting review.
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            {[
+              ["Claim vs proof", review.claim_proof],
+              ["Checkable claim", review.checkable_claim],
+              ["Evidence", review.evidence],
+            ].map(([label, value]) => (
+              <span className="portal-pill" key={label}>
+                {label}: {value}
+              </span>
+            ))}
+          </div>
+          {currentReview && reviewedEvidence(review) === 3 && (
+            <p className="mt-3 font-bold text-primary">
+              <Check className="mr-1 inline size-4" />
+              Evidence Builder · earned through teacher-reviewed work
+            </p>
+          )}
+          <p className="mt-3 whitespace-pre-line">{review.feedback}</p>
+          {review.teacher_reply && (
+            <>
+              <h3 className="mt-4 font-bold">Your teacher's answer</h3>
+              <p className="mt-2 whitespace-pre-line">{review.teacher_reply}</p>
+            </>
+          )}
+        </section>
+      )}
       {data.compass?.enrolled && latestSelf(data) && <StudentDaVinci studentId={studentId} />}
       <Button asChild variant="secondary">
         <Link to="/student/journal">
@@ -813,17 +996,15 @@ function StudentJournal({ data, userId }: { data: StudentLearning; userId: strin
   const save = useMutation({
     mutationFn: async () => {
       if (!data.student) throw new Error("Student account required.");
-      const r = await supabase
-        .from("student_journals")
-        .upsert(
-          {
-            student_record_id: data.student.id,
-            journal_date: date,
-            ...values,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: "student_record_id,journal_date" },
-        );
+      const r = await supabase.from("student_journals").upsert(
+        {
+          student_record_id: data.student.id,
+          journal_date: date,
+          ...values,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "student_record_id,journal_date" },
+      );
       if (r.error) throw r.error;
     },
     onSuccess: () => {

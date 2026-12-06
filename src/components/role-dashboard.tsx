@@ -13,6 +13,7 @@ import { computeJourney, ladderQuery } from "@/lib/program";
 import { CoursePriceEditor } from "@/components/course-price-editor";
 import { TeacherCertificationReview } from "@/components/teacher-certification-review";
 import { WorkspaceSections } from "@/components/workspace-sections";
+import { AccountControls } from "@/components/account-controls";
 import { sectionLabels, type WorkspaceSection } from "@/lib/portal-navigation";
 
 type Data = {
@@ -664,6 +665,7 @@ function UserManagement({ data }: { data: Data }) {
   const save = useSave();
   return (
     <div className="space-y-3">
+      <AccountControls allowedIds={data.profiles.map((p) => p.id)} />
       {data.profiles.map((p) => (
         <article key={p.id} className="rounded-lg border border-border bg-card p-5">
           <form

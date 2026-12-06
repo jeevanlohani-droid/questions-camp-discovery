@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { TeacherClassPage, teacherClassLessonsQuery } from "@/components/teacher-workspace";
 import { ladderQuery } from "@/lib/program";
+import { classroomQuery } from "@/lib/classroom";
 
 export const Route = createFileRoute("/_authenticated/teacher/classes/$id")({
   loader: async ({ context, params }) => {
     await Promise.all([
       context.queryClient.ensureQueryData(ladderQuery),
+      context.queryClient.ensureQueryData(classroomQuery(context.user.id)),
       context.queryClient.ensureQueryData(teacherClassLessonsQuery(context.user.id, params.id)),
     ]);
   },

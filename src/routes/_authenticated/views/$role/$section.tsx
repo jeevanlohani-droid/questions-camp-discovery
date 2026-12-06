@@ -4,6 +4,8 @@ import { roleDataQuery } from "@/lib/role-data";
 import { ladderQuery } from "@/lib/program";
 import { isWorkspaceSection, sectionLabels } from "@/lib/portal-navigation";
 import { workspacePaymentsQuery } from "@/components/workspace-sections";
+import { centerOperationsQuery } from "@/lib/center-operations";
+import { classroomQuery } from "@/lib/classroom";
 export const Route = createFileRoute("/_authenticated/views/$role/$section")({
   beforeLoad: ({ params }) => {
     if (!isWorkspaceSection(params.role, params.section)) throw notFound();
@@ -13,6 +15,8 @@ export const Route = createFileRoute("/_authenticated/views/$role/$section")({
     await Promise.all([
       context.queryClient.ensureQueryData(roleDataQuery(context.user.id, params.role)),
       context.queryClient.ensureQueryData(ladderQuery),
+      context.queryClient.ensureQueryData(centerOperationsQuery(context.user.id)),
+      context.queryClient.ensureQueryData(classroomQuery(context.user.id)),
       ...(params.section === "billing"
         ? [
             context.queryClient.ensureQueryData(
