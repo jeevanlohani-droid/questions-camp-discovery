@@ -167,4 +167,4 @@ Status: All remaining stages approved without review pauses. Preserve existing f
 
 # ETH / Moodle delivery
 - [x] Week delivery links, admin editor, student/teacher display, signed launch and results bridge
-- [ ] Connect real Moodle — waiting on Moodle site address, SSO secret and the existing moodle-sso signing format
+- [ ] Moodle not used (owner) — remove or repurpose the Moodle sign-in and results bridge once Claude confirms what ETH needs
