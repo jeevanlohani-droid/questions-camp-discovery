@@ -12,6 +12,7 @@ import { roleDataQuery, type Role } from "@/lib/role-data";
 import { computeJourney, ladderQuery } from "@/lib/program";
 import { CoursePriceEditor } from "@/components/course-price-editor";
 import { TeacherCertificationReview } from "@/components/teacher-certification-review";
+import { WorkspaceSections } from "@/components/workspace-sections";
 import { sectionLabels, type WorkspaceSection } from "@/lib/portal-navigation";
 
 type Data = {
@@ -73,7 +74,11 @@ export function RoleDashboard({
             ? role === "admin"
               ? "Action center"
               : data.profiles.find((p) => p.id === userId)?.display_name || "Learning Center"
-            : sectionLabels[section]}
+            : role === "admin" && section === "billing"
+              ? "Billing & invoices"
+              : section === "schedule"
+                ? "Locations, rooms & schedule"
+                : sectionLabels[section]}
         </h1>
         <p>
           {section === "home"
@@ -237,7 +242,9 @@ export function RoleDashboard({
             }}
           />
         ))}
-      {section === "branches" && <Branches data={data} userId={userId} />}
+      {(section === "branches" || section === "schedule") && (
+        <Branches data={data} userId={userId} />
+      )}
       {section === "users" && <UserManagement data={data} />}
       {section === "centers" && (
         <UserManagement
@@ -251,6 +258,7 @@ export function RoleDashboard({
       )}
       {section === "courses" && <CourseManagement />}
       {section === "certifications" && <TeacherCertificationReview />}
+      <WorkspaceSections data={data} userId={userId} role={role} section={section} />
     </div>
   );
 }
@@ -503,7 +511,7 @@ function Teachers({ data }: { data: Data }) {
   const save = useSave();
   return (
     <section>
-      <h2 className="text-2xl font-semibold">Center teachers</h2>
+      <h2 className="text-2xl font-semibold">Recruit</h2>
       <form
         className="my-5 flex flex-wrap gap-2"
         onSubmit={(e) => {
@@ -522,15 +530,24 @@ function Teachers({ data }: { data: Data }) {
         />
         <Button disabled={save.isPending}>Add teacher</Button>
       </form>
+      <h2 className="mb-3 font-semibold">Your teaching staff</h2>
       <div className="space-y-3">
         {data.teachers.map((t) => (
           <div
             key={t.id}
             className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card p-5"
           >
-            <p className="font-medium">
-              {data.profiles.find((p) => p.id === t.teacher_id)?.display_name ?? "Teacher"}
-            </p>
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="portal-avatar size-9 text-sm">
+                {(data.profiles.find((p) => p.id === t.teacher_id)?.display_name ?? "T").slice(
+                  0,
+                  1,
+                )}
+              </span>
+              <p className="font-medium">
+                {data.profiles.find((p) => p.id === t.teacher_id)?.display_name ?? "Teacher"}
+              </p>
+            </div>
             <Button
               variant="outline"
               size="sm"
@@ -544,6 +561,7 @@ function Teachers({ data }: { data: Data }) {
           </div>
         ))}
       </div>
+      {!data.teachers.length && <p className="portal-empty">No linked teaching staff yet.</p>}
     </section>
   );
 }
@@ -615,6 +633,16 @@ function Branches({ data, userId }: { data: Data; userId: string }) {
             />
             <Button variant="outline" disabled={save.isPending}>
               Save branch
+            </Button>
+            <Button asChild type="button" size="sm" variant="secondary">
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MapPin className="size-4" />
+                Map
+              </a>
             </Button>
             <Button
               type="button"

@@ -80,7 +80,7 @@ export function SiteHeader() {
               <select
                 disabled={setRole.isPending}
                 aria-label="Preview view as"
-                className="h-8 rounded-md border border-input bg-card px-2 text-sm"
+                className="portal-role-select h-8 rounded-md border border-input px-2 text-xs"
                 value={profile?.preview_role ?? "parent"}
                 onChange={(e) => setRole.mutate(e.target.value)}
               >

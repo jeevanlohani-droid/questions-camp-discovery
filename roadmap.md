@@ -86,14 +86,14 @@
 - [x] Student home, My Courses, weekly mini-lesson, worksheet/Truth Test, and saved journal
 - [x] Connect My Curiosity Profile to real Compass and preserve the fixed Journey
 - [x] Verify saved student work, access rules, and desktop/mobile flows; do not publish
-- [ ] Parent, Teacher, Center, Admin prototype alignment — waiting for Stage 1 review
+- [x] Parent, Teacher, Center, Admin presentation and navigation aligned in the all-profile passes
 - [x] Standing AI correction: no Ari in app source; DaVinci only for actively enrolled students, never parent/teacher AI access
 
 # Prototype teacher onboarding and certification stage
 - [x] Persist teacher profile and private onboarding documents from the uploaded e2e prototype
 - [x] Import the prototype's three training courses and 13 modules, graded quizzes, saved progress, course certificates, and admin-reviewed endorsement
 - [x] Verify saved teacher flow, all modules and certificates, private data, database guardrails, admin review, and desktop/mobile; do not publish
-- [ ] Remaining Parent, teacher classroom, Center, Admin prototype flows — held for staged review
+- [x] Remaining role navigation aligned; prototype-only operations visibly marked as not connected, without mock records or backend changes
 
 # Teacher dashboard clarity — e2e alignment
 - [x] Replace the generic dashboard with the prototype teacher navigation and My Classes list
@@ -108,3 +108,8 @@
 # Full certification course content
 - [x] Compare all three courses, lesson text, explainers and quizzes against the uploaded e2e reference — no missing modules; existing differences preserve portal terminology, quarterly refreshes and journal privacy
 - [x] Verify all 13 full lessons and 35 quiz questions; expose direct course links on teacher home, expanded lesson notes and refresh-safe course selection
+
+# Complete e2e experience alignment
+- [x] Match shared chrome and page presentation across public and all five roles
+- [x] Align Center and Admin sections with the e2e reference using existing saved features, without importing course content or inventing records
+- [x] Verify role navigation and desktop/mobile presentation; preserve all existing access and payment rules; do not publish

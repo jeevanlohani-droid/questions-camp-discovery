@@ -334,7 +334,7 @@ function MyListings({ userId }: { userId: string }) {
   );
 }
 
-function ProfileForm({ userId }: { userId: string }) {
+export function ProfileForm({ userId }: { userId: string }) {
   const { data: p } = useQuery(myProfileQuery(userId));
   const qc = useQueryClient();
   const save = useMutation({

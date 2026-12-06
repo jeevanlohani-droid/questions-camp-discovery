@@ -14,6 +14,14 @@ import {
   CircleHelp,
   Zap,
   HeartHandshake,
+  CalendarDays,
+  CreditCard,
+  Mail,
+  FileText,
+  BarChart3,
+  ShieldCheck,
+  Workflow,
+  Flag,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { authUserQuery, myProfileQuery } from "@/lib/marketplace";
@@ -32,6 +40,17 @@ const icons = {
   courses: BookOpen,
   certifications: GraduationCap,
   centers: Building2,
+  onboarding: Flag,
+  approvals: ShieldCheck,
+  schedule: CalendarDays,
+  billing: CreditCard,
+  messages: Mail,
+  documents: FileText,
+  reports: BarChart3,
+  settings: Settings,
+  automations: Workflow,
+  email: Mail,
+  compliance: ShieldCheck,
 };
 
 export function PortalShell({ children }: { children: ReactNode }) {
@@ -104,7 +123,9 @@ export function PortalShell({ children }: { children: ReactNode }) {
                       aria-current={current ? "page" : undefined}
                     >
                       <Icon className="size-4 shrink-0" />
-                      {sectionLabels[section]}
+                      {workspace === "admin" && section === "billing"
+                        ? "Billing & invoices"
+                        : sectionLabels[section]}
                     </Link>
                   </Button>
                 );
@@ -127,7 +148,15 @@ export function PortalShell({ children }: { children: ReactNode }) {
                 variant="ghost"
                 className={`student-nav ${path.startsWith("/children/") || path === "/parent/children" ? "is-current" : ""}`}
               >
-                <Link to="/parent/$section" params={{ section: "children" }}>
+                <Link
+                  to="/parent/$section"
+                  params={{ section: "children" }}
+                  aria-current={
+                    path.startsWith("/children/") || path === "/parent/children"
+                      ? "page"
+                      : undefined
+                  }
+                >
                   <Users className="size-4 shrink-0" />
                   Children's progress
                 </Link>
@@ -137,7 +166,11 @@ export function PortalShell({ children }: { children: ReactNode }) {
                 variant="ghost"
                 className={`student-nav ${path === "/parent/athome" ? "is-current" : ""}`}
               >
-                <Link to="/parent/$section" params={{ section: "athome" }}>
+                <Link
+                  to="/parent/$section"
+                  params={{ section: "athome" }}
+                  aria-current={path === "/parent/athome" ? "page" : undefined}
+                >
                   <HeartHandshake className="size-4 shrink-0" />
                   At-home activities
                 </Link>
@@ -147,7 +180,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
                 variant="ghost"
                 className={`student-nav ${path.startsWith("/compass") ? "is-current" : ""}`}
               >
-                <Link to="/compass">
+                <Link to="/compass" aria-current={path.startsWith("/compass") ? "page" : undefined}>
                   <Compass className="size-4 shrink-0" />
                   Curiosity profiles
                 </Link>
@@ -157,7 +190,11 @@ export function PortalShell({ children }: { children: ReactNode }) {
                 variant="ghost"
                 className={`student-nav ${path === "/parent/requests" ? "is-current" : ""}`}
               >
-                <Link to="/parent/$section" params={{ section: "requests" }}>
+                <Link
+                  to="/parent/$section"
+                  params={{ section: "requests" }}
+                  aria-current={path === "/parent/requests" ? "page" : undefined}
+                >
                   <ClipboardList className="size-4 shrink-0" />
                   Enrolments & requests
                 </Link>
@@ -167,7 +204,11 @@ export function PortalShell({ children }: { children: ReactNode }) {
                 variant="ghost"
                 className={`student-nav ${path === "/parent/settings" ? "is-current" : ""}`}
               >
-                <Link to="/parent/$section" params={{ section: "settings" }}>
+                <Link
+                  to="/parent/$section"
+                  params={{ section: "settings" }}
+                  aria-current={path === "/parent/settings" ? "page" : undefined}
+                >
                   <Settings className="size-4 shrink-0" />
                   Settings
                 </Link>

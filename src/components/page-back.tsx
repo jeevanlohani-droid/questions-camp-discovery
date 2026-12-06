@@ -8,8 +8,28 @@ export function PageBack() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   if (path === "/" || path.replace(/\/$/, "") === "/compass/take") return null;
   const compass = path.startsWith("/compass/");
-  return <div className="mx-auto w-full max-w-6xl px-4 pt-4">
-    {compass ? <Button asChild variant="ghost" size="sm"><Link to="/compass"><ArrowLeft className="size-4" />Back</Link></Button> :
-      <Button variant="ghost" size="sm" onClick={() => { if (router.history.canGoBack()) router.history.back(); else router.navigate({ to: "/" }); }}><ArrowLeft className="size-4" />Back</Button>}
-  </div>;
+  return (
+    <div className="portal-back w-full">
+      {compass ? (
+        <Button asChild variant="ghost" size="sm">
+          <Link to="/compass">
+            <ArrowLeft className="size-4" />
+            Back
+          </Link>
+        </Button>
+      ) : (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            if (router.history.canGoBack()) router.history.back();
+            else router.navigate({ to: "/" });
+          }}
+        >
+          <ArrowLeft className="size-4" />
+          Back
+        </Button>
+      )}
+    </div>
+  );
 }

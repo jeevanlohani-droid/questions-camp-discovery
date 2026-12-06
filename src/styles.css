@@ -240,15 +240,15 @@ body { font-family: var(--font-sans); letter-spacing: 0; }
 }
 
 /* Stage 1 prototype chrome and student learning vocabulary. Compass keeps its canonical styling. */
-:root { --portal-shadow: 0 2px 8px color-mix(in oklab, var(--foreground) 5%, transparent); --portal-notice: oklch(0.985 0.015 95); }
-.portal-topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:8px 18px; min-height:64px; }
-.student-shell { display:grid; grid-template-columns:210px minmax(0,1fr); min-height:calc(100vh - 100px); }
+:root { --portal-shadow: 0 2px 8px color-mix(in oklab, var(--foreground) 5%, transparent); --portal-notice: oklch(0.985 0.015 95); --portal-ink: oklch(0.328 0.012 157); --portal-title: var(--foreground); }
+.portal-topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:8px 18px; min-height:64px; font-family:"Trebuchet MS",-apple-system,Arial,sans-serif; }
+.student-shell { display:grid; grid-template-columns:210px minmax(0,1fr); min-height:calc(100vh - 100px); font-family:"Trebuchet MS",-apple-system,Arial,sans-serif; color:var(--portal-ink); }
 .student-rail { min-width:0; background:var(--card); border-right:1px solid var(--border); padding:14px 10px; }
-.student-rail nav { position:sticky; top:90px; }
+.student-rail nav { position:sticky; top:90px; max-height:calc(100dvh - 105px); overflow-y:auto; scrollbar-width:thin; }
 .student-nav { justify-content:flex-start; width:100%; font-family:"Trebuchet MS",sans-serif; font-size:13.5px; margin:2px 0; height:38px; }
 .student-nav.is-current { background:var(--secondary); color:var(--foreground); font-weight:700; }
 .student-content { max-width:1100px; width:100%; }
-.portal-page { max-width:980px; padding:20px 22px 70px; font-family:"Trebuchet MS",-apple-system,Arial,sans-serif; font-size:13.5px; line-height:1.5; }
+.portal-page { max-width:980px; padding:20px 22px 70px; font-family:"Trebuchet MS",-apple-system,Arial,sans-serif; font-size:13.5px; line-height:1.5; color:var(--portal-ink); }
 .portal-page h1,.portal-page h2,.portal-page h3 { font-family:inherit; }
 .portal-heading { background:var(--primary); color:var(--primary-foreground); border-radius:8px; padding:18px 22px; margin-bottom:16px; }
 .portal-heading h1 { font-size:21px; font-weight:700; margin-bottom:4px; }
@@ -281,7 +281,7 @@ body { font-family: var(--font-sans); letter-spacing: 0; }
 .portal-course-tab span { display:block; padding:8px 10px; }
 .portal-course-tab b,.portal-course-tab small { display:block; }
 .portal-course-tab small { color:var(--muted-foreground); font-size:11px; }
-.portal-public { max-width:960px; margin:0 auto; padding:20px 22px 70px; font-family:"Trebuchet MS",-apple-system,Arial,sans-serif; }
+.portal-public { max-width:960px; margin:0 auto; padding:20px 22px 70px; font-family:"Trebuchet MS",-apple-system,Arial,sans-serif; color:var(--portal-ink); }
 .portal-public h1,.portal-public h2,.portal-public h3 { font-family:inherit; }
 .portal-public-hero { position:relative; isolation:isolate; overflow:hidden; padding:24px 22px; color:var(--primary-foreground); background:var(--primary); margin-bottom:16px; min-height:200px; }
 .portal-public-hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
@@ -290,7 +290,7 @@ body { font-family: var(--font-sans); letter-spacing: 0; }
 .portal-public-hero p { font-size:13.5px; margin-top:8px; max-width:580px; }
 .portal-role-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:12px 0 24px; }
 .portal-role-grid article { padding:16px; border:1px solid var(--border); background:var(--card); border-radius:8px; }
-@media(max-width:820px) { .student-shell { grid-template-columns:1fr; } .student-rail { border-right:0; border-bottom:1px solid var(--border); padding:6px 10px; } .student-rail > p { display:none; } .student-rail nav { position:static; display:flex; overflow-x:auto; gap:4px; } .student-nav { width:auto; flex-shrink:0; font-size:12px; } .portal-role-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:820px) { .student-shell { grid-template-columns:1fr; } .student-rail { border-right:0; border-bottom:1px solid var(--border); padding:6px 10px; } .student-rail > p { display:none; } .student-rail nav { position:static; display:flex; overflow-x:auto; max-height:none; gap:4px; } .student-nav { width:auto; flex-shrink:0; font-size:12px; } .portal-role-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:560px) { .portal-page,.portal-public { padding:16px 14px 40px; } .portal-columns { grid-template-columns:1fr; gap:0; } .portal-topbar { padding:8px 12px; } .portal-course-row { flex-wrap:wrap; } .portal-course-row img { width:72px; } .portal-role-grid { grid-template-columns:1fr; } .portal-public-hero h1 { font-size:23px; } }
 @media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
 
@@ -330,3 +330,27 @@ body { font-family: var(--font-sans); letter-spacing: 0; }
 .portal-page progress::-webkit-progress-bar { background:var(--secondary); }
 .portal-page progress::-webkit-progress-value { background:var(--primary); }
 .portal-page progress::-moz-progress-bar { background:var(--primary); }
+
+/* E2e record lists and section chrome use the same compact rhythm in every role. */
+.student-content h1,.student-content h2,.student-content h3,.portal-public h2,.portal-public h3 { color:var(--portal-title); }
+.student-content .portal-heading h1,.student-content .portal-heading h2 { color:var(--primary-foreground); }
+.portal-back { max-width:980px; padding:12px 22px 0; }
+.portal-section-nav { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:16px; }
+.portal-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:18px; }
+.portal-kpi { border:1px solid var(--border); border-radius:8px; background:var(--card); padding:14px 12px; text-align:center; }
+.portal-kpi strong { display:block; color:var(--portal-title); font-size:24px; }
+.portal-kpi span { color:var(--muted-foreground); font-size:12px; }
+.portal-table-wrap { width:100%; overflow-x:auto; border:1px solid var(--border); border-radius:8px; background:var(--card); }
+.portal-table { width:100%; border-collapse:collapse; font-size:13px; }
+.portal-table th,.portal-table td { text-align:left; padding:11px 13px; border-bottom:1px solid var(--border); vertical-align:top; }
+.portal-table th { color:var(--muted-foreground); font-size:11px; font-weight:700; background:var(--secondary); }
+.portal-table tr:last-child td { border-bottom:0; }
+.portal-empty { border:1px dashed var(--border); border-radius:8px; padding:24px 18px; color:var(--muted-foreground); background:var(--card); }
+.portal-empty h2 { margin-bottom:6px; font-size:15px; }
+.portal-workspace-section { border-top:1px solid var(--border); padding:16px 0; }
+.portal-workspace-section h2 { margin-bottom:10px; font-weight:700; font-size:16px; }
+.portal-nav-divider { margin:12px 8px 6px; padding-top:10px; border-top:1px solid var(--border); color:var(--muted-foreground); font-size:10.5px; font-weight:700; text-transform:uppercase; }
+.role-workspace input,.role-workspace select,.role-workspace textarea,.family-workspace input,.family-workspace select,.family-workspace textarea { font:inherit; }
+.role-workspace article,.family-workspace article { box-shadow:var(--portal-shadow); }
+.portal-role-select { background:var(--secondary); color:var(--primary); font-weight:700; }
+@media(max-width:560px) { .portal-back { padding:10px 14px 0; } .portal-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } }

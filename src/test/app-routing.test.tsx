@@ -3,6 +3,7 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
+import { adminSections, centerSections, isWorkspaceSection } from "@/lib/portal-navigation";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
@@ -31,5 +32,22 @@ describe("App routing", () => {
   ])("resolves %s to its own content page", (path, routeId) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes(path).at(-1)?.routeId).toBe(routeId);
+  });
+
+  it.each([
+    ...centerSections.map((section) => ["center", section] as const),
+    ...adminSections.map((section) => ["admin", section] as const),
+  ])("opens the %s %s workspace section", (role, section) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(isWorkspaceSection(role, section)).toBe(true);
+    expect(router.matchRoutes(`/views/${role}/${section}`).at(-1)?.routeId).toBe(
+      "/_authenticated/views/$role/$section",
+    );
+  });
+
+  it("keeps Center and Admin section URLs separate from other roles", () => {
+    expect(isWorkspaceSection("parent", "billing")).toBe(false);
+    expect(isWorkspaceSection("center", "compliance")).toBe(false);
+    expect(isWorkspaceSection("admin", "onboarding")).toBe(false);
   });
 });

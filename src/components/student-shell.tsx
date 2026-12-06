@@ -48,9 +48,17 @@ export function StudentShell({
               asChild
               variant="ghost"
               key={entry.to}
-              className={`student-nav ${path === entry.to ? "is-current" : ""}`}
+              className={`student-nav ${path === entry.to || (entry.to === "/student/profile" && path.startsWith("/compass")) ? "is-current" : ""}`}
             >
-              <Link to={entry.to} aria-current={path === entry.to ? "page" : undefined}>
+              <Link
+                to={entry.to}
+                aria-current={
+                  path === entry.to ||
+                  (entry.to === "/student/profile" && path.startsWith("/compass"))
+                    ? "page"
+                    : undefined
+                }
+              >
                 <entry.icon aria-hidden className="size-4 shrink-0" />
                 {entry.label}
               </Link>
