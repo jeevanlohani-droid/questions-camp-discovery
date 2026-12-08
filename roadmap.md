@@ -1,3 +1,6 @@
+# Development status
+Paused at the owner's request on December 8, 2026. Do not resume development or publish without a new instruction.
+
 # Role dashboards
 - [x] Saved children and read-only parent journeys
 - [x] Teacher rosters, requests, and authorized completions
@@ -173,6 +176,6 @@ Status: Workflows built and tested with demo accounts. Preserve existing functio
 - [x] Demo admin account controls, 1 completed session/1.3 hours and child report-access audit exercised
 - [x] Parent Help message → admin reply → parent notification verified
 - [x] Phone checks at 390×844: parental agreement, consent settings, admin invoice and authoring pages fit without horizontal overflow
-- [ ] Compass parental review before initial payment — current checkout precedes child selection; consent is enforced before questionnaire submission, not before the $25 purchase
+- [x] Compass parental agreement and consent checked before initial purchase and retake, in the UI and server; $25 purchase and $15 retake paid with TEST cards and retake result saved
 - [ ] Lawyer-approved agreement/consent/T&C wording — awaiting owner-supplied approved text
 - [ ] Remaining twelve courses' full lessons — awaiting owner source content
